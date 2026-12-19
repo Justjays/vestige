@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.13 — Dec 19, 2026 · People
+- Contacts with birthdays, dates, keep-in-touch goals, gift ideas and contact history; Brief and ask bar; sample data
+
 ## 0.9.12 — Dec 19, 2026 · Learn
 - Courses (linkable to Career), reading list, flashcards with spaced review, study log, Brief and ask bar, sample data
 - Labs removed from the Life section
