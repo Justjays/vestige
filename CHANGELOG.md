@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.4 — Dec 19, 2026 · A sidebar with a choice of looks
+- Four desktop sidebar styles: Floating (default), Classic, Accent bar, Rail
+
 ## 0.9.3 — Dec 19, 2026 · Reports that tell you more
 - Month in Review, period trends with compare, spending treemap, 30/60/90-day forecast on Reports, age of money
 - Tags and per-transaction edit history
