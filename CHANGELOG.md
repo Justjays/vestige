@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.11 — Dec 19, 2026 · Health
+- Health hub: Food and Habits fold in as tabs; new Overview, Body (with sleep log) and Medications; Brief and ask bar integration; sample data
+
 ## 0.9.10 — Dec 19, 2026 · Play
 - Tonight picker, games shelf, goals (count or checklist), projects shelf, sessions, Brief integration, sample data
 
