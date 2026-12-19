@@ -1,4 +1,4 @@
-// Rampart sync relay: a private mailbox for one locked copy of your data.
+// Vestige sync relay: a private mailbox for one locked copy of your data.
 // It never sees your data or your pairing phrase. It only stores the scrambled copy your devices send it,
 // and only devices that know the phrase can read or replace it.
 //
@@ -21,7 +21,7 @@
 // The relay reads the page's published recipe data and returns only that (see recipeFromLink below).
 //
 // Abuse limits: the relay holds at most MAX_BOXES mailboxes (set MAX_BOXES in wrangler.toml to change it), each at
-// most 20 MB, and only accepts locked Rampart copies. A stranger who finds the address can't read anything, and
+// most 20 MB, and only accepts locked Vestige copies. A stranger who finds the address can't read anything, and
 // can't fill your Cloudflare storage with junk either.
 
 const MAX_BYTES = 20 * 1024 * 1024, CHUNK = 1024 * 1024;
@@ -85,7 +85,7 @@ export class Box {
       if (len > MAX_BYTES) return reply({ error: "size" }, 413);
       const buf = new Uint8Array(await req.arrayBuffer());
       if (!buf.length || buf.length > MAX_BYTES) return reply({ error: "size" }, 413);
-      if (buf.length < 32 || buf[0] !== 82 || buf[1] !== 83 || buf[2] !== 49) return reply({ error: "format" }, 400);   // must be a locked Rampart copy ("RS1")
+      if (buf.length < 32 || buf[0] !== 82 || buf[1] !== 83 || buf[2] !== 49) return reply({ error: "format" }, 400);   // must be a locked Vestige copy ("RS1")
       if (!meta && this.env.REG && !(await reg(this.env, "admit", boxId)).ok) return reply({ error: "full" }, 507);
       const n = Math.ceil(buf.length / CHUNK), put = {};
       for (let i = 0; i < n; i++) put["c" + i] = buf.slice(i * CHUNK, (i + 1) * CHUNK).buffer;
@@ -278,7 +278,7 @@ async function recipeFromLink(req) {
   let u = okUrl(body && body.url); if (!u) return reply({ error: "url" }, 400);
   let res;
   for (let hop = 0; hop < 5; hop++) {   // follow redirects by hand, checking every address on the way
-    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; RampartRecipe/1.0; +https://github.com/Justjays/rampart)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
+    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; VestigeRecipe/1.0; +https://github.com/Justjays/rampart)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
     catch (e) { return reply({ error: "site" }, 502); }
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) { const nu = okUrl(new URL(res.headers.get("location"), u).href); if (!nu) return reply({ error: "url" }, 400); u = nu; continue; }
     break;

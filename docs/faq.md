@@ -2,14 +2,14 @@
 
 ## General
 
-**Is Rampart really free?**
+**Is Vestige really free?**
 Yes. No ads, no paid tier, no tracking, and that won't change.
 
 **Do I need an account?**
 No. There's nothing to sign up for.
 
-**Does Rampart connect to my bank?**
-No. You enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import & export**. Rampart skips anything you already have.
+**Does Vestige connect to my bank?**
+No. You enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import & export**. Vestige skips anything you already have.
 
 **Does Marking a bill paid change my balance?**
 Not by default. It only checks the bill off. Your balances change when you update them from your bank. To have balances move with new transactions instead, see **Settings → Accounts & pay → How balances change**.
@@ -35,7 +35,7 @@ If none of these apply and the browser's website data was cleared, the data on t
 ## iPhone and Safari
 
 **Safari keeps clearing my data.**
-iOS can clear website data in a regular Safari tab after a week without visits. Add Rampart to your Home Screen (Share → Add to Home Screen) and always open it from there. Then restore your latest backup into the Home Screen app once.
+iOS can clear website data in a regular Safari tab after a week without visits. Add Vestige to your Home Screen (Share → Add to Home Screen) and always open it from there. Then restore your latest backup into the Home Screen app once.
 
 **Why can't I choose a save file on my iPhone or in Safari?**
 Only Chrome and Edge on a computer let a web app keep a file up to date. On iPhone and in Safari, save a backup now and then to iCloud Drive or Files, or use sync.
@@ -52,23 +52,23 @@ Check that both devices use the **same relay address** and that the phrase is ty
 Your relay holds 8 mailboxes by default, one per set of paired devices. **Make a new phrase** erases the old mailbox before starting a new one, so this usually only happens if several groups of devices share one relay. Turn sync off on devices you no longer use, or raise `MAX_BOXES` in `relay/wrangler.toml` and deploy the relay again.
 
 **Something I entered disappeared after syncing.**
-If both devices changed things before syncing, the newer change wins. On the device that lost the change, Rampart shows **Replaced by a newer change** in **Settings → Save & backup → Your devices**. Tap **Bring back this device's copy**.
+If both devices changed things before syncing, the newer change wins. On the device that lost the change, Vestige shows **Replaced by a newer change** in **Settings → Save & backup → Your devices**. Tap **Bring back this device's copy**.
 
 **Can I use someone else's relay?**
 You can, if you trust them to keep it running. They can't read your data without your phrase. But the guide assumes you run your own, so nobody else is involved.
 
 ## Moving to a new phone or computer
 
-- **Save file:** on Rampart's welcome screen, choose **Open my save file**.
+- **Save file:** on Vestige's welcome screen, choose **Open my save file**.
 - **Backup:** **Settings → Save & backup → Restore from backup…**
 - **Sync:** pair the new device with your phrase (see [Sync](sync.md)).
 
-Rampart opens files saved by any earlier version.
+Vestige opens files saved by any earlier version.
 
 ## Updates
 
 **How do I get updates?**
-On the official site, automatically. When a new version is out, Rampart shows **A new version of Rampart is ready**. Tap **Refresh**. Your data isn't touched, and a safety copy is saved before the new version runs for the first time.
+On the official site, automatically. When a new version is out, Vestige shows **A new version of Vestige is ready**. Tap **Refresh**. Your data isn't touched, and a safety copy is saved before the new version runs for the first time.
 
 **Where can I see what changed?**
 **Your menu → What's new**, then **See all patch notes**. Or read the [Changelog](../CHANGELOG.md).

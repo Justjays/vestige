@@ -14,7 +14,7 @@ PATH = "site/index.html"
 orig = open(PATH, encoding="utf-8").read()
 head, sep, body = orig.partition("<script>")          # only ever touch the page header, never the script
 head = re.sub(r'\n?<meta http-equiv="Content-Security-Policy"[^>]*>', '', head)
-head = re.sub(r'\n?<meta name="rampart-build"[^>]*>', '', head)
+head = re.sub(r'\n?<meta name="vestige-build"[^>]*>', '', head)
 s = head + sep + body
 scripts = re.findall(r'<script\b[^>]*>(.*?)</script\s*>', s, re.S | re.I)   # any spelling of a script tag counts, so none can slip past the count
 assert len(scripts) == 1, f"expected 1 inline script, found {len(scripts)}"
@@ -24,7 +24,7 @@ csp = ("default-src 'self'; script-src 'sha256-" + h + "' 'wasm-unsafe-eval'; st
        "media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'")
 stamp = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
 assert s.count('<meta charset="UTF-8">') == 1
-s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + f'\n<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="rampart-build" content="{stamp}">', 1)
+s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + f'\n<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="vestige-build" content="{stamp}">', 1)
 if "--check" in sys.argv:
     if s != orig:
         print("site/index.html changed without its security stamp being refreshed. Run: python3 tools/build.py"); sys.exit(1)

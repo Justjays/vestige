@@ -1,6 +1,6 @@
-# Using Rampart: a short tour
+# Using Vestige: a short tour
 
-Rampart has three money areas, **Today**, **Plan** and **Progress**, and under them **Life** (food, meals, habits and to-dos), with **Settings** for both at the bottom.
+Vestige has three money areas, **Today**, **Plan** and **Progress**, and under them **Life** (food, meals, habits and to-dos), with **Settings** for both at the bottom.
 
 - **On a phone**, the bar at the bottom has Today, Plan, the **+** button (add a transaction from anywhere), Progress and More. Each area's pages appear as tabs across the top.
 - **On a computer**, everything is in the sidebar on the left: your money pages, then Life. Settings sits on its own at the very bottom.
@@ -46,7 +46,7 @@ Bills has two views. Switch between them at the top, and Bills remembers the one
 Each paycheck in one simple list: what's coming in, the bills it has to cover, and what's left.
 
 - **Log paycheck** when it arrives.
-  - **By the hour:** enter the hours on it (regular, overtime, holiday). Rampart works out the take-home. If your bank shows a different amount, type the real one and Rampart learns your true deductions.
+  - **By the hour:** enter the hours on it (regular, overtime, holiday). Vestige works out the take-home. If your bank shows a different amount, type the real one and Vestige learns your true deductions.
   - **Salary:** just enter what reached your bank.
 - **Change hours** (hourly) or **Extra or less pay** (salary) plans a single upcoming paycheck, like a bonus or unpaid time off.
 - **Due date balancer**, at the bottom, shows how your bills land between paychecks and which due date to move to even things out.
@@ -80,7 +80,7 @@ A few tools sit at the bottom of the pages they belong to: **What would it take?
 
 ## Life
 
-Life is Rampart's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9.1**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+Life is Vestige's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9.1**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
 
 - **Today:** calories left, water, a quick check-in (mood, hours slept, tags and a note, with **Look back** for past days), your list with any routines at the top, and tonight's dinner.
 - **Recipes:** sorted into categories, with search and filters, **Cook mode** and ½× to 3× amounts.

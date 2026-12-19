@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for wanting to help. Rampart is small on purpose: one HTML file, no build tools, no frameworks, no servers that hold anyone's data.
+Thanks for wanting to help. Vestige is small on purpose: one HTML file, no build tools, no frameworks, no servers that hold anyone's data.
 
 ## What's where
 
@@ -8,7 +8,7 @@ Thanks for wanting to help. Rampart is small on purpose: one HTML file, no build
 | --- | --- |
 | `site/index.html` | **The whole app**: markup, styles and script in one self-contained file |
 | `site/sw.js` | The offline worker. It caches the app so it opens without internet |
-| `site/manifest.webmanifest`, `site/icon-*.png` | What makes Rampart installable, plus its icons |
+| `site/manifest.webmanifest`, `site/icon-*.png` | What makes Vestige installable, plus its icons |
 | `site/_headers` | Security headers for the hosting (no framing, no sniffing, strict referrer) |
 | `relay/` | The optional sync relay (a Cloudflare Worker). It stores only locked copies |
 | `tools/build.py` | Refreshes the app's security stamp. **Run it after every edit to `site/index.html`** |
@@ -27,8 +27,8 @@ Thanks for wanting to help. Rampart is small on purpose: one HTML file, no build
    ```
    cd site && python3 -m http.server 8080
    ```
-   Then open <http://localhost:8080>. **Test on a phone-sized window too.** Mobile is the main way people use Rampart. Check that nothing scrolls sideways.
-4. If you change cached files or ship a release, bump `CACHE` in `site/sw.js` (for example, `rampart-1-3` → `rampart-1-4`) so phones pick up the new version.
+   Then open <http://localhost:8080>. **Test on a phone-sized window too.** Mobile is the main way people use Vestige. Check that nothing scrolls sideways.
+4. If you change cached files or ship a release, bump `CACHE` in `site/sw.js` (for example, `vestige-0-9-1` → `vestige-0-9-2`) so phones pick up the new version.
 
 ## How deploys work
 

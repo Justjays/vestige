@@ -1,6 +1,6 @@
 # Host your own copy
 
-Most people should just use the official Rampart at **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)**. It updates itself, and your data stays on your device either way.
+Most people should just use the official Vestige at **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)**. It updates itself, and your data stays on your device either way.
 
 Hosting your own copy is for people who want full control: your own web address, choosing when updates arrive, or running a changed version. It's free on Cloudflare's free plan.
 
@@ -22,9 +22,9 @@ Hosting your own copy is for people who want full control: your own web address,
    ```
 3. Publish the `site` folder. The first time, Wrangler creates the project for you. Pick any project name:
    ```
-   npx wrangler pages deploy site --project-name my-rampart
+   npx wrangler pages deploy site --project-name my-vestige
    ```
-4. Wrangler prints your address, like `https://my-rampart.pages.dev`. Open it, add it to your Home Screen, and restore your backup.
+4. Wrangler prints your address, like `https://my-vestige.pages.dev`. Open it, add it to your Home Screen, and restore your backup.
 
 To update later, get the newer files and run the same `deploy` command again.
 
@@ -40,7 +40,7 @@ If you fork the repository on GitHub, every push to `main` can publish for you. 
 3. **Add both to your fork** in **Settings → Secrets and variables → Actions → New repository secret**:
    - `CLOUDFLARE_API_TOKEN`: the token from step 1
    - `CLOUDFLARE_ACCOUNT_ID`: the ID from step 2
-4. **Point the workflow at your project.** In `.github/workflows/deploy-site.yml`, change `--project-name=rampart` to your project's name, and `--branch=Rampart` to the branch Cloudflare treats as production for your project. That's usually `main`; you can check it in Cloudflare under **Workers & Pages → your project → Settings**.
+4. **Point the workflow at your project.** In `.github/workflows/deploy-site.yml`, change `--project-name=rampart` to your project's name, and `--branch=Vestige` to the branch Cloudflare treats as production for your project. That's usually `main`; you can check it in Cloudflare under **Workers & Pages → your project → Settings**.
 5. Push a change under `site/`, or run the workflow by hand from the **Actions** tab.
 
 Never put the token itself in a file in the repository. It belongs only in GitHub's secrets.

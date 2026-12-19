@@ -1,12 +1,12 @@
 # Sync between devices
 
-Sync keeps Rampart the same on your phone and computer. Change something on one, and it shows up on the other within a few seconds of opening Rampart.
+Sync keeps Vestige the same on your phone and computer. Change something on one, and it shows up on the other within a few seconds of opening Vestige.
 
-Sync is **optional** and **bring-your-own-relay**: you set up a small free relay on your own Cloudflare account, so your locked data only ever goes to a place you control. Rampart doesn't run a shared relay.
+Sync is **optional** and **bring-your-own-relay**: you set up a small free relay on your own Cloudflare account, so your locked data only ever goes to a place you control. Vestige doesn't run a shared relay.
 
 ## How it works
 
-1. On one device, Rampart creates a **pairing phrase** (16 characters, like `ABCD-EFGH-JKLM-NPQR`).
+1. On one device, Vestige creates a **pairing phrase** (16 characters, like `ABCD-EFGH-JKLM-NPQR`).
 2. Your data is **locked on the device** with a key made from that phrase, then sent to your relay.
 3. Your other device, paired with the same phrase, downloads the locked copy and unlocks it.
 
@@ -37,22 +37,22 @@ The relay runs on Cloudflare's free plan. A couple of people syncing a few devic
 
 ## Step 2: turn on sync on your first device
 
-1. Open Rampart and go to **Settings → Save & backup → Your devices**.
+1. Open Vestige and go to **Settings → Save & backup → Your devices**.
 2. Paste your relay address into **Your relay address**.
-3. Tap **Turn on sync**. Rampart shows your pairing phrase.
+3. Tap **Turn on sync**. Vestige shows your pairing phrase.
 
 <p align="center"><img src="images/sync-setup.png" width="300" alt="Sync setup in Settings"></p>
 
 ## Step 3: pair your other device
 
-1. On your other device, open Rampart. On iPhone, use the Home Screen app.
+1. On your other device, open Vestige. On iPhone, use the Home Screen app.
 2. Go to **Settings → Save & backup → Your devices**.
 3. Paste the **same relay address**.
 4. Under **Already have a phrase?**, type the phrase from your first device and tap **Pair this device**.
 
-That's it. Each device syncs when you open Rampart, after you make changes, and every so often while it's open. **Sync now** forces it.
+That's it. Each device syncs when you open Vestige, after you make changes, and every so often while it's open. **Sync now** forces it.
 
-> If both devices changed something before syncing, the newer change wins and Rampart tells you on the other device. You can tap **Bring back this device's copy** if something you entered went missing.
+> If both devices changed something before syncing, the newer change wins and Vestige tells you on the other device. You can tap **Bring back this device's copy** if something you entered went missing.
 
 ## Seeing your phrase again
 
@@ -68,7 +68,7 @@ Tap **Turn off on this device**. Syncing stops there, and your data stays on the
 
 ## Good to know about your relay
 
-- **Built-in limits:** it only accepts locked Rampart copies (anything else is refused), at most 20 MB each, and holds at most 8 mailboxes in total. One mailbox covers all devices paired with one phrase. So even if a stranger found your relay address, they couldn't read anything or fill your account with junk. To allow more, change `MAX_BOXES` in `relay/wrangler.toml` and run `npx wrangler deploy` again.
+- **Built-in limits:** it only accepts locked Vestige copies (anything else is refused), at most 20 MB each, and holds at most 8 mailboxes in total. One mailbox covers all devices paired with one phrase. So even if a stranger found your relay address, they couldn't read anything or fill your account with junk. To allow more, change `MAX_BOXES` in `relay/wrangler.toml` and run `npx wrangler deploy` again.
 - **Your own domain:** if your domain is on Cloudflare, you can give the relay an address like `https://sync.yourdomain.com`. In the Cloudflare dashboard, go to **Workers & Pages → rampart-relay → Settings → Domains & Routes → Add → Custom domain**. Then use that address on every device.
 - **Updating the relay:** run `npx wrangler deploy` again from the `relay` folder.
 - **Removing it:** in the Cloudflare dashboard, go to **Workers & Pages → rampart-relay → Settings → Delete**.
