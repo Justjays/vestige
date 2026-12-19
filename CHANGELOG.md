@@ -4,6 +4,18 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## Vestige 0.9.2 — Dec 19, 2026
+*A money flow you can follow* · Money
+
+### New
+- **Money flow was redone.** It now runs from where your money came in, through Essentials, Lifestyle and Saving & debt, down to each category, with glowing bands that fade from one color to the next.
+- **Hover or tap anything to follow it.** The rest fades, and a line below says how much it is and what share of your money in it was.
+- **Groups, Both or Categories.** A switch above the chart picks how much detail to show. Phones start on Groups and wide screens start on Both.
+- **A summary on top:** money in, spent, kept and the share you saved.
+
+### Changed
+- Up to 5 income sources and 9 categories show by name, and the smaller ones fold into a "More …" entry inside their own group so every group still adds up.
+
 ## Vestige 0.9.1 — Dec 19, 2026
 *A new name and look* · Money + Life
 
