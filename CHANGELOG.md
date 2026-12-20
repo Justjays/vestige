@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.24 — Dec 19, 2026 · Journal, Rewind and a tidier Reports
+- Life Today becomes Journal; journal sleep shares Health's log; Month in Review moves to Rewind; Reports split into tabs with repeats removed
+
 ## 0.9.23 — Dec 19, 2026 · Recipes in Health, one set of lists
 - Recipes moves into Health as a tab; Household Lists include Groceries (shared with Eat)
 
