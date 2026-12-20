@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-GWzCpsUkU7VOo8EKOP7h06HwydkojDKO42E8UT6pMTg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="179aedbc2d72">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-GDX9RBUckHKI/+SOW/tFqNK+AXe80mdT5zKmcgWwvxU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="64b9be9f6da5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2993,6 +2993,23 @@ body[data-side=rail] nav .navright::after{display:none}
 .rw-act.rwyr{display:flex;align-items:flex-end;gap:8px;height:120px}.rw-act.rwyr span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.rw-act.rwyr i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 35%,transparent))}.rw-act.rwyr em{font-style:normal;font-size:11px;color:var(--muted)}
 .rw-tile{position:relative;overflow:hidden}.rw-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tc,var(--accent));opacity:.85}.rw-tile .br-i{background:color-mix(in srgb,var(--tc,var(--accent)) 18%,transparent);color:var(--tc,var(--accent))}.rw-tile b{background:linear-gradient(var(--ink,#fff),color-mix(in srgb,var(--tc,var(--accent)) 55%,var(--ink,#fff)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .rw-sp{width:100%;height:28px;margin-top:10px}.rw-sp polyline{fill:none;stroke:var(--tc,var(--accent));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+/* ---- Tab style. New look is the default; "Classic pills" in Settings brings the old one back ---- */
+.rp-kind button svg{display:none}
+html[data-tabs=hud] .seg:has(> button){background:none;border:0;border-radius:0;padding:0;gap:24px;box-shadow:none;border-bottom:1px solid var(--line);width:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
+html[data-tabs=hud] .seg:has(> button)::-webkit-scrollbar{display:none}
+html[data-tabs=hud] .seg > button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:var(--muted);padding:10px 0;margin-bottom:-1px;font-weight:600;flex:none;transition:color .15s,border-color .15s}
+html[data-tabs=hud] .seg > button:hover{color:var(--ink)}
+html[data-tabs=hud] .seg > button.on{background:none;color:var(--ink);border-bottom-color:var(--accent);box-shadow:0 8px 14px -10px var(--accent)}
+html[data-tabs=hud] #view > .seg.act-tabs:has(> button:nth-child(2)){border-bottom:0;gap:10px;counter-reset:hudtab}
+html[data-tabs=hud] #view > .seg.act-tabs > button{counter-increment:hudtab;border-bottom:0;border-top:2px solid var(--line);padding:9px 30px 4px 0;min-width:104px;margin:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+html[data-tabs=hud] #view > .seg.act-tabs > button::before{content:counter(hudtab,decimal-leading-zero);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:var(--muted)}
+html[data-tabs=hud] #view > .seg.act-tabs > button.on{border-top-color:var(--accent);box-shadow:0 -10px 16px -12px var(--accent)}
+html[data-tabs=hud] #view > .seg.act-tabs > button.on::before{color:var(--accent)}
+html[data-tabs=hud] .seg.rp-kind:has(> button){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible;width:100%}
+html[data-tabs=hud] .seg.rp-kind > button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);text-align:left}
+html[data-tabs=hud] .seg.rp-kind > button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel-2));box-shadow:none}
+html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){ html[data-tabs=hud] #view > .seg.act-tabs > button{min-width:0;padding-right:18px} html[data-tabs=hud] .seg.rp-kind:has(> button){gap:8px} html[data-tabs=hud] .seg.rp-kind > button{padding:10px;font-size:13px} }
 .rw-sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 10px;font-weight:700}
 .rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.rw-tile{display:flex;flex-direction:column;gap:2px;padding:16px}.rw-tile .br-i{margin-bottom:8px}.rw-tile b{font-size:26px;letter-spacing:-.02em;line-height:1.1}.rw-tile small{color:var(--muted);font-size:13px;margin-top:4px}
 .rw-day{margin-top:14px}.rw-day:first-child{margin-top:0}.rw-day h2{flex-wrap:wrap}.rw-letter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.rw-letter .br-t{flex:1;min-width:180px}.rw-letter.ready{border:1px solid var(--accent)}.rw-letter.open{display:block}.rw-body{white-space:pre-wrap;line-height:1.55;margin:12px 0 0;font-size:15px}
@@ -7894,6 +7911,7 @@ views.settings = () => {
     ${pnSection("Display")}
     <div class="grid g2 st-grid">
       <div class="card st-card st-themes"><h2>Sidebar</h2><p class="note" style="margin:0">Choose how the menu on the left looks on a computer. It applies to this device.</p><div class="side-pick" role="group" aria-label="Sidebar style">${SIDE_STYLES.map(([k, n]) => `<button type="button" data-side-set="${k}" class="${curSide() === k ? "on" : ""}" aria-pressed="${curSide() === k}"><div class="sp-m ${k}"><i></i><u></u></div>${n}</button>`).join("")}</div></div>
+      <div class="card st-card st-themes"><h2>Tab style</h2><p class="note" style="margin:0">How the tabs at the top of each page look. Switch back to the old pills any time. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Tab style">${[["hud", "New: underline tabs"], ["classic", "Classic pills"]].map(([k, n]) => `<button type="button" class="btn small ${curTabs() === k ? "on" : ""}" data-tabs-set="${k}" aria-pressed="${curTabs() === k}">${n}</button>`).join("")}</div></div>
       <div class="card st-card st-themes"><h2>Color</h2><p class="note" style="margin:0">Pick the color for buttons, highlights and cards. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Color">${TONES.map(([k, n, c]) => `<button type="button" class="btn small ${curTone() === k ? "on" : ""}" data-tone-set="${k}" aria-pressed="${curTone() === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="card st-card st-themes"><h2>Font</h2><div class="pal-grid font-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="pal font-opt ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}"><span class="font-aa" ${F.fam ? `data-ff="${k}"` : ""}>Aa $1,284</span><b>${F.name}</b><span>${F.desc}</span></button>`).join("")}</div><p class="note small" style="margin:0">Saved on this device only. The fonts are built into Vestige, so they work offline.</p></div>
       <div class="card st-card st-themes"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
@@ -10591,8 +10609,9 @@ Object.assign(actions, {
 Object.assign(TITLES, {brief: "Brief", household: "Household"});
 Object.assign(SUBTITLES, {brief: "What needs you today, and answers from your own data", household: "Maintenance, things you own, lists and projects"});
 GROUP_OF.brief = "brief"; GROUP_OF.household = "household";
-views.brief = () => briefCard();
+views.brief = () => `<div class="card empty">The Brief page has been removed.</div>`;
 function briefStrip(){
+  return "";   // the Brief page was retired (Dec 2026); the rest of this code is unused and can be deleted later
   if (needsSetup() || S.briefOff) return "";
   const L = briefLines(), hot = L.filter(x => x.tone === "late" || x.tone === "soon"), top = (hot.length ? hot : L).slice(0, 2).map(x => x.text.replace(/<[^>]+>/g, "")).join(" · ");
   return `<button type="button" class="brief-strip" data-act="go" data-id="brief"><span class="br-i">${icon("sparkle", "i")}</span><div class="br-t"><b>Brief</b><small>${hot.length ? `${hot.length} thing${hot.length === 1 ? "" : "s"} for today · ` : "Nothing urgent · "}${top}</small></div><span class="btn small">Open</span></button>`;
@@ -11602,7 +11621,7 @@ GROUP_OF.ripple = "ripple"; GROUP_OF.rewind = "rewind";
 ICON.ripple = '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="9"/>';
 ICON.rewind = '<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6"/><path d="M3.2 4.6v4h4"/><path d="M12 7.6V12l3 2"/>';
 function RP(){ const d = S.rp = S.rp && typeof S.rp === "object" && !Array.isArray(S.rp) ? S.rp : {}; if (!Array.isArray(d.plans)) d.plans = []; return d; }
-const RP_KIND = {away: "Time away", buy: "A purchase", day: "A day or event"};
+const RP_KIND = {away: "Time away", buy: "A purchase", day: "A day or event"}, RP_ICON = {away: "plane", buy: "bag", day: "calendar"};
 const RP_SEC = [["money", "Money", "cash", "bills"], ["car", "Garage", "car", "garage"], ["health", "Health", "heart", "health"], ["people", "People", "people", "people"], ["home", "Household", "shield", "household"], ["work", "Career", "target", "career"], ["vault", "Vault", "lock", "vault"], ["plans", "Plans", "calendar", "plans"], ["grow", "Learn and play", "book", "learn"]];
 const rpBlank = kind => ({kind: kind || "away", name: "", start: "", end: "", cost: "", miles: "", car: ""});
 let rpDraft = rpBlank(), rpOpen = "", rpShow = false;
@@ -11689,7 +11708,7 @@ function rpResultHTML(p, saved){
 function rpFormHTML(){
   const d = rpDraft, cars = LBA("cars"), away = d.kind === "away";
   return `<div class="card rp-form"><h2>What are you planning?</h2>
-    <div class="seg st-theme rp-kind" role="group" aria-label="Kind of plan">${Object.entries(RP_KIND).map(([k, l]) => `<button type="button" class="${d.kind === k ? "on" : ""}" data-act="rpKind" data-id="${k}" aria-pressed="${d.kind === k}">${l}</button>`).join("")}</div>
+    <div class="seg st-theme rp-kind" role="group" aria-label="Kind of plan">${Object.entries(RP_KIND).map(([k, l]) => `<button type="button" class="${d.kind === k ? "on" : ""}" data-act="rpKind" data-id="${k}" aria-pressed="${d.kind === k}">${icon(RP_ICON[k], "rp-ki")}${l}</button>`).join("")}</div>
     <div class="rp-fields"><div class="field rp-wide"><label for="rpName">Name it</label><input id="rpName" maxlength="60" value="${esc(d.name)}" placeholder="${away ? "Beach week" : d.kind === "buy" ? "New TV" : "Sam's wedding"}"></div>
       <div class="field"><label for="rpStart">${away ? "Leave" : d.kind === "buy" ? "Buy on" : "Date"}</label><input type="date" id="rpStart" value="${esc(d.start)}"></div>
       ${away ? `<div class="field"><label for="rpEnd">Back</label><input type="date" id="rpEnd" value="${esc(d.end)}"></div>` : ""}
@@ -11888,7 +11907,7 @@ Object.assign(actions, {
 PAGE_ICON.ripple = "ripple"; PAGE_ICON.rewind = "rewind";
 // ================= SIDEBAR (desktop) =================
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
-const SIDENAV = [[null, [["dashboard", "Home", "home"], ["brief", "Brief", "sparkle"], ["plans", "Plans", "calendar"], ["ripple", "Ripple", "ripple"], ["rewind", "Rewind", "rewind"]]],
+const SIDENAV = [[null, [["dashboard", "Home", "home"], ["plans", "Plans", "calendar"], ["ripple", "Ripple", "ripple"], ["rewind", "Rewind", "rewind"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
   ["Progress", [["goals", "Progress", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
   ["Home base", [["household", "Household", "shield"], ["garage", "Garage", "car"], ["career", "Career", "target"], ["people", "People", "people"], ["vault", "Vault", "lock"]]],
@@ -14661,6 +14680,7 @@ const ACCENTS = {
 };const curAccent = () => "vestige";
 const TONE_KEY = "vestige-tone", TONES = [["ember","Ember","#E9A66F"],["verdigris","Verdigris","#7CCBB3"],["dusk","Dusk","#A9B2F2"],["rose","Rose","#EBA1B6"],["vellum","Vellum","#E4D5AE"]];   // the color choice, kept per device
 const SIDE_STYLES = [["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
+const curTabs = () => { try { return localStorage.getItem("vestige-tab-style") === "classic" ? "classic" : "hud"; } catch(e) { return "hud"; } };
 const curSide = () => { try { const v = localStorage.getItem("vestige-side-style"); return SIDE_STYLES.some(x => x[0] === v) ? v : "floating"; } catch(e) { return "floating"; } };
 const curTone = () => { try { const t = localStorage.getItem(TONE_KEY); return TONES.some(x => x[0] === t) ? t : "ember"; } catch(e) { return "ember"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
@@ -14677,6 +14697,7 @@ function applyTheme(){
   const p = curPalette(), P = PALETTES[p], root = document.documentElement;
   root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent(); root.dataset.tone = curTone();
   $$("[data-tone-set]").forEach(b => { b.classList.toggle("on", b.dataset.toneSet === curTone()); b.setAttribute("aria-pressed", b.dataset.toneSet === curTone()); });
+  root.dataset.tabs = curTabs(); $$("[data-tabs-set]").forEach(b => { b.classList.toggle("on", b.dataset.tabsSet === curTabs()); b.setAttribute("aria-pressed", b.dataset.tabsSet === curTabs()); });
   document.body.dataset.side = curSide(); $$("[data-side-set]").forEach(b => { b.classList.toggle("on", b.dataset.sideSet === curSide()); b.setAttribute("aria-pressed", b.dataset.sideSet === curSide()); });
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", P.meta);
   $$("[data-palette-set]").forEach(b => { b.classList.toggle("on", b.dataset.paletteSet === p); b.setAttribute("aria-pressed", b.dataset.paletteSet === p); });
@@ -14685,6 +14706,7 @@ function applyTheme(){
   $$(".avm-pal [data-palette-set]").forEach(b => { const k = b.dataset.paletteSet; b.style.background = `linear-gradient(135deg,${PALETTES[k].sw[0]} 50%,${accentFor(k)} 50%)`; });
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-accent-set]"); if (b) { try { localStorage.setItem(ACCENT_KEY, b.dataset.accentSet); } catch(err) {} applyTheme(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-tabs-set]"); if (b) { try { localStorage.setItem("vestige-tab-style", b.dataset.tabsSet); } catch(err) {} applyTheme(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-side-set]"); if (b) { try { localStorage.setItem("vestige-side-style", b.dataset.sideSet); } catch(err) {} applyTheme(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-tone-set]"); if (b) { try { localStorage.setItem(TONE_KEY, b.dataset.toneSet); } catch(err) {} applyTheme(); } });
 mq.addEventListener("change", applyTheme);
