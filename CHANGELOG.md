@@ -6,6 +6,7 @@ Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for whe
 
 ## 0.9.39 — Dec 20, 2026 · One new font
 - Nunito everywhere (built in); the font picker is removed
+- About: new By the numbers section (lines of code, saved edits, releases)
 
 ## 0.9.38 — Dec 19, 2026 · Sidebar regrouped
 - Sidebar regrouped into Money, Home, You and Growth; Progress renamed Goals.
