@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Fqssw539wnmHIsELtsJP/dKgFTxqTuGs+xKiMxch91I=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="190e70ab3a36">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oj/KWu3iDr0VwWgg8P4GvspdM0c5+/9lhm80UwoRT8E=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="93e50749e9be">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3011,16 +3011,17 @@ html[data-tabs=hud] .seg:has(> button)::-webkit-scrollbar{display:none}
 html[data-tabs=hud] .seg > button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:var(--muted);padding:10px 0;margin-bottom:-1px;font-weight:600;flex:none;transition:color .15s,border-color .15s}
 html[data-tabs=hud] .seg > button:hover{color:var(--ink)}
 html[data-tabs=hud] .seg > button.on{background:none;color:var(--ink);border-bottom-color:var(--accent);box-shadow:0 8px 14px -10px var(--accent)}
-html[data-tabs=hud] #view > .seg.act-tabs:has(> button:nth-child(2)){border-bottom:0;gap:10px;counter-reset:hudtab}
-html[data-tabs=hud] #view > .seg.act-tabs > button{counter-increment:hudtab;border-bottom:0;border-top:2px solid var(--line);padding:9px 30px 4px 0;min-width:104px;margin:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-html[data-tabs=hud] #view > .seg.act-tabs > button::before{content:counter(hudtab,decimal-leading-zero);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:var(--muted)}
-html[data-tabs=hud] #view > .seg.act-tabs > button.on{border-top-color:var(--accent);box-shadow:0 -10px 16px -12px var(--accent)}
-html[data-tabs=hud] #view > .seg.act-tabs > button.on::before{color:var(--accent)}
+html[data-tabs=hud] #view > .seg.act-tabs:has(> button:nth-child(2)){width:auto !important;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px}
+html[data-tabs=hud] #view > .seg.act-tabs > button{position:relative;flex:1 1 0;min-width:max-content;padding:12px 18px 13px;margin:0 0 -1px;border:0;text-align:center;font-weight:600;letter-spacing:.01em;color:var(--muted);background:none}
+html[data-tabs=hud] #view > .seg.act-tabs > button::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:2px;border-radius:2px;background:var(--accent);opacity:0;transform:scaleX(.3);transition:opacity .2s,transform .25s}
+html[data-tabs=hud] #view > .seg.act-tabs > button.on{color:var(--ink);background:linear-gradient(to top,color-mix(in srgb,var(--accent) 22%,transparent),transparent 75%);box-shadow:none;border-radius:10px 10px 0 0}
+html[data-tabs=hud] #view > .seg.act-tabs > button.on::after{opacity:1;transform:none;box-shadow:0 0 10px var(--accent),0 0 2px var(--accent)}
+html[data-tabs=hud] #view > .seg.act-tabs > button:hover:not(.on){color:var(--ink);background:linear-gradient(to top,color-mix(in srgb,var(--ink) 5%,transparent),transparent 70%)}
 html[data-tabs=hud] .seg.rp-kind:has(> button){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;overflow:visible;width:100%}
 html[data-tabs=hud] .seg.rp-kind > button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);text-align:left}
 html[data-tabs=hud] .seg.rp-kind > button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel-2));box-shadow:none}
 html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:600px){ html[data-tabs=hud] #view > .seg.act-tabs > button{min-width:0;padding-right:18px} html[data-tabs=hud] .seg.rp-kind:has(> button){gap:8px} html[data-tabs=hud] .seg.rp-kind > button{padding:10px;font-size:13px} }
+@media (max-width:600px){ html[data-tabs=hud] #view > .seg.act-tabs > button{padding:11px 12px 12px} html[data-tabs=hud] .seg.rp-kind:has(> button){gap:8px} html[data-tabs=hud] .seg.rp-kind > button{padding:10px;font-size:13px} }
 .rw-sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 10px;font-weight:700}
 .rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.rw-tile{display:flex;flex-direction:column;gap:2px;padding:16px}.rw-tile .br-i{margin-bottom:8px}.rw-tile b{font-size:26px;letter-spacing:-.02em;line-height:1.1}.rw-tile small{color:var(--muted);font-size:13px;margin-top:4px}
 .rw-day{margin-top:14px}.rw-day:first-child{margin-top:0}.rw-day h2{flex-wrap:wrap}.rw-letter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.rw-letter .br-t{flex:1;min-width:180px}.rw-letter.ready{border:1px solid var(--accent)}.rw-letter.open{display:block}.rw-body{white-space:pre-wrap;line-height:1.55;margin:12px 0 0;font-size:15px}
@@ -7922,7 +7923,7 @@ views.settings = () => {
     ${pnSection("Display")}
     <div class="grid g2 st-grid">
       <div class="card st-card st-themes"><h2>Sidebar</h2><p class="note" style="margin:0">Choose how the menu on the left looks on a computer. It applies to this device.</p><div class="side-pick" role="group" aria-label="Sidebar style">${SIDE_STYLES.map(([k, n]) => `<button type="button" data-side-set="${k}" class="${curSide() === k ? "on" : ""}" aria-pressed="${curSide() === k}"><div class="sp-m ${k}"><i></i><u></u></div>${n}</button>`).join("")}</div></div>
-      <div class="card st-card st-themes"><h2>Tab style</h2><p class="note" style="margin:0">How the tabs at the top of each page look. Switch back to the old pills any time. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Tab style">${[["hud", "New: underline tabs"], ["classic", "Classic pills"]].map(([k, n]) => `<button type="button" class="btn small ${curTabs() === k ? "on" : ""}" data-tabs-set="${k}" aria-pressed="${curTabs() === k}">${n}</button>`).join("")}</div></div>
+      <div class="card st-card st-themes"><h2>Tab style</h2><p class="note" style="margin:0">How the tabs at the top of each page look. Switch back to the old pills any time. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Tab style">${[["hud", "New: glow tabs"], ["classic", "Classic pills"]].map(([k, n]) => `<button type="button" class="btn small ${curTabs() === k ? "on" : ""}" data-tabs-set="${k}" aria-pressed="${curTabs() === k}">${n}</button>`).join("")}</div></div>
       <div class="card st-card st-themes"><h2>Color</h2><p class="note" style="margin:0">Pick the color for buttons, highlights and cards. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Color">${TONES.map(([k, n, c]) => `<button type="button" class="btn small ${curTone() === k ? "on" : ""}" data-tone-set="${k}" aria-pressed="${curTone() === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
       <div class="card st-card st-themes"><h2>Font</h2><div class="pal-grid font-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="pal font-opt ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}"><span class="font-aa" ${F.fam ? `data-ff="${k}"` : ""}>Aa $1,284</span><b>${F.name}</b><span>${F.desc}</span></button>`).join("")}</div><p class="note small" style="margin:0">Saved on this device only. The fonts are built into Vestige, so they work offline.</p></div>
       <div class="card st-card st-themes"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
