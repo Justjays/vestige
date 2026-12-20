@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.28 — Dec 19, 2026 · Journal, just the journal
+- Journal redesigned as journal-only (prompt, streak, week, month, patterns, history); Today's list moves to Health > Today
+
 ## 0.9.27 — Dec 19, 2026 · A new sample family
 - New sample family persona (from the sample-data work), combined with everything through 0.9.26
 
