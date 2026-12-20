@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.32 — Dec 19, 2026 · Money flow: months, compare and colors
+- Money flow: month arrows, compare two months, color schemes; Where it went treemap removed
+
 ## 0.9.31 — Dec 19, 2026 · Net worth, tidier
 - Net worth layout: chart full width, Own and Owe side by side, compact rows
 
