@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-y18f9T4Nf0UmxHSkD3rVSdi+gG9x1e9XdliVwr/vzeI=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="562a326abd9d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fy+uujT9gDuoGAmvZa2klwyhyuyOsLMXahzeAjL4INQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="ae99267b91f5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3035,6 +3035,7 @@ html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fil
 .lpx-tr,.lpx-fl{fill:none;stroke-width:13}.lpx-tr{stroke:var(--line)}.lpx-fl{stroke:var(--accent);stroke-linecap:round;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 55%,transparent));transition:stroke-dasharray .5s}
 .lpx-ring.over .lpx-fl{stroke:#e07a7a;filter:drop-shadow(0 0 7px #e07a7a88)}
 .lpx-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.lpx-c b{font-size:36px;letter-spacing:-.03em;line-height:1}.lpx-c small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.lpx-ring.static{cursor:default}.lpx-big{font-size:48px !important;letter-spacing:-.03em}.lpx-big small{font-size:16px;color:var(--muted);font-weight:500}
 .lpx-ring:focus-visible{outline:2px solid var(--accent);border-radius:50%}
 .lpx-info{flex:1;min-width:200px}.lpx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .lpx-stats div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel-2) 70%,transparent)}.lpx-stats span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.lpx-stats b{font-size:20px;letter-spacing:-.02em}
@@ -12090,6 +12091,10 @@ const lpBar = (v, of, cls = "") => `<div class="lp-bar"><i class="${v > of * 1.0
 const LP_MEAL_ICO = {breakfast: "coffee", lunch: "dining", dinner: "dining", snack: "bag"};
 const lpCheck = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 // The hero: calories left in the big number, eaten vs left in the bar (like bills vs free to spend), and a side list
+function lpxRing(frac, big, small, opt = {}){ const R = 74, C = 2 * Math.PI * R, f = Math.max(0, Math.min(1, frac || 0));
+  const tag = opt.act ? "button" : "div";
+  return `<${tag} ${opt.act ? `type="button" data-act="${opt.act}" ${opt.id ? `data-id="${opt.id}"` : ""}` : ""} class="lpx-ring${opt.over ? " over" : ""}${opt.act ? "" : " static"}" ${opt.label ? `aria-label="${esc(opt.label)}"` : ""}><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/><circle cx="90" cy="90" r="${R}" class="lpx-fl" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/></svg><span class="lpx-c"><b>${big}</b><small>${small}</small></span></${tag}>`; }
+const lpxStats = arr => `<div class="lpx-stats">${arr.map(([l, v, cls]) => `<div><span>${l}</span><b class="${cls || ""}">${v}</b></div>`).join("")}</div>`;
 function lpHero(day, sideLabel, side){
   const t = lpTargets(), tot = lpTotals(day), left = t ? t.cal - tot.cal : 0, td = day === todayISO();
   const pct = t ? Math.min(100, tot.cal / Math.max(t.cal, tot.cal, 1) * 100) : 0;
@@ -12753,10 +12758,8 @@ function lifeHabitsView(){
   const side = lpHs("go", "lifehabits", "check", "Done today", due.length ? (dn === due.length ? "All done ✓" : `${due.length - dn} still to do`) : "Nothing due today", `${dn} <small>/ ${due.length}</small>`)
     + lpHs("go", "lifehabits", "trend", "Best streak", best ? "Keep it going" : "Check something off today", `${best} <small>days</small>`)
     + lpHs("go", "lifehabits", "list", "Open to-dos", late.length ? `${late.length} late` : open.length ? "None late" : "All clear", `${open.length}`);
-  const hero = `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Habits this week</div><div class="nw-big">${pct}<small class="lp-pct">%</small></div>
-    <div class="nw-sub">${week.due ? `${week.done} of ${week.due} check-offs in the last 7 days` : "Add a habit to start tracking"}</div>
-    <div class="ps-bar nw-bar"><i class="ps-free" style="width:${pct}%"></i>${pct < 100 ? `<i class="lp-miss" style="width:${100 - pct}%"></i>` : ""}</div>
-    <div class="nw-legend"><span><i class="ps-free"></i>Done <b>${week.done}</b></span><span><i class="lp-miss"></i>Missed <b>${week.due - week.done}</b></span></div></div>
+  const hero = `<div class="card lpx-hero lp-hhero"><div class="hh-main"><div class="lpx-top">${lpxRing(pct / 100, `${pct}%`, "this week", {act: "go", id: "lifehabits", label: `${pct}% of habits done this week`})}
+    <div class="lpx-info"><div class="label">Habits this week</div>${week.due ? lpxStats([["Done", week.done], ["Missed", week.due - week.done, week.due - week.done ? "neg" : ""], ["Due", week.due]]) : `<p class="note" style="margin:10px 0 0">Add a habit to start tracking.</p>`}</div></div></div>
     <div class="hh-side"><div class="label">Today</div><div class="hs-list">${side}</div></div></div>`;
   const habits = d.habits.length ? `<div class="nw-list lp-list">${d.habits.map(h => { const s = lpStreak(h);
     return `<div class="lp-row lp-habit"><span class="cat-ico lp-hico">${icon(lpHabitIcon(h.name))}</span><div class="lp-main"><b>${esc(h.name)}</b><span>${lpDaysText(h)}${s ? ` · <b class="lp-streak">${s}-day streak</b>` : ""}${lpgFor(h)}${typeof lpmRowTags === "function" ? lpmRowTags(h) : ""}</span></div>
@@ -13184,7 +13187,7 @@ function lplAdaptView(){
   const a = lplAdapt(), goal = (LP_GOAL.find(g => g[0] === LP().me.goal) || LP_GOAL[2])[1];
   if (!a.ready) return `<div class="card">${lplHead("Not enough to go on yet")}<p class="note" style="margin:0">${a.odd ? "The numbers don't add up yet, usually because some days are only partly logged. Keep logging whole days and it will settle." : `It needs at least 10 logged days and 3 weigh-ins in the last 3 weeks. You have <b>${a.logged}</b> logged day${a.logged === 1 ? "" : "s"} and <b>${a.weighs}</b> weigh-in${a.weighs === 1 ? "" : "s"}.`}</p>
     <div class="d-acts" style="margin-top:12px"><button type="button" class="btn small" data-act="lpWeigh">Log weight</button><button type="button" class="btn small" data-act="go" data-id="lifefood">Open Food</button></div></div>`;
-  return `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Suggested daily target</div><div class="nw-big">${kc(a.sug)}</div>
+  return `<div class="card lpx-hero lp-hhero"><div class="hh-main"><div class="label">Suggested daily target</div><div class="nw-big lpx-big">${kc(a.sug)}<small> cal</small></div>
     <div class="nw-sub">${a.cur ? (a.sug === a.cur ? `Your target is already ${kc(a.cur)}` : `${kc(Math.abs(a.sug - a.cur))} ${a.sug > a.cur ? "more" : "less"} than your target now (${kc(a.cur)})`) : "You don't have a target yet"} · goal: ${goal.toLowerCase()}</div>
     <div class="d-acts" style="margin-top:14px">${a.sug !== a.cur ? `<button type="button" class="btn small primary" data-act="lplAdaptUse">Use ${kc(a.sug)}</button>` : ""}<button type="button" class="btn small" data-act="lpSetup">Change goal</button></div></div>
     <div class="hh-side"><div class="label">Last 3 weeks</div><div class="hs-list">
@@ -13545,10 +13548,9 @@ function lplWeekData(){
 function lplWeekView(){
   const w = lplWeekData(), L = LPL(), wk = lplWeekStart(todayISO()), note = L.notes[wk] || {};
   const row = (ico, name, sub, amt, act = "", id = "") => lpHs(act || "lplNoop", id || null, ico, name, sub, amt);
-  return `<div class="card nw-hero home-hero lp-hhero"><div class="hh-main"><div class="label">Your week · ${shortDate(w.days[0])} to ${shortDate(w.days[6])}</div>
-    <div class="nw-big">${w.logged ? kc(w.cal) : "—"}<small class="lp-pct"> cal a day</small></div>
-    <div class="nw-sub">${w.logged ? `${w.logged} of 7 days logged${w.t ? ` · ${w.cal <= w.t.cal ? `${kc(w.t.cal - w.cal)} under` : `${kc(w.cal - w.t.cal)} over`} your ${kc(w.t.cal)} target` : ""}` : "Nothing logged last week"}</div>
-    <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small primary" data-act="lplPlanNext">${w.next ? `Next week: ${w.next} of 7 dinners planned` : "Plan next week's dinners"}</button></div></div>
+  return `<div class="card lpx-hero lp-hhero"><div class="hh-main"><div class="lpx-top">${lpxRing(w.logged / 7, w.logged ? kc(w.cal) : "—", "cal a day", {over: !!(w.logged && w.t && w.cal > w.t.cal)})}
+    <div class="lpx-info"><div class="label">Your week · ${shortDate(w.days[0])} to ${shortDate(w.days[6])}</div>${lpxStats([["Days logged", `${w.logged}/7`], ...(w.t && w.logged ? [[w.cal <= w.t.cal ? "Under target" : "Over target", kc(Math.abs(w.t.cal - w.cal)), w.cal > w.t.cal ? "neg" : ""], ["Target", kc(w.t.cal)]] : [])])}
+    <div class="d-acts" style="margin-top:14px"><button type="button" class="btn small primary" data-act="lplPlanNext">${w.next ? `Next week: ${w.next} of 7 dinners planned` : "Plan next week's dinners"}</button></div></div></div></div>
     <div class="hh-side"><div class="label">At a glance</div><div class="hs-list">
       ${row("scale", "Weight", w.wch == null ? "Log two weigh-ins to see this" : w.wch === 0 ? "No change" : `${w.wch < 0 ? "Down" : "Up"} over the week`, w.wch == null ? "—" : `${w.wch > 0 ? "+" : w.wch < 0 ? "−" : ""}${Math.abs(w.wch)} <small>lb</small>`, "lpWeighList")}
       ${row("check", "Habits", w.due ? `${w.done} of ${w.due} check-offs` : "No habits due", w.due ? `${Math.round(w.done / w.due * 100)}<small>%</small>` : "—", "go", "lifehabits")}
