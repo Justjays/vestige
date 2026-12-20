@@ -4,8 +4,8 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.39 — Dec 20, 2026 · Font pairings
-- Font picker gains heading + body pairings: Signal, Orbit, Ledger, Bloom and Studio (the four single fonts remain)
+## 0.9.39 — Dec 20, 2026 · New font choices
+- Font picker replaced with seven rounded and futuristic fonts and pairings (Comfortaa + Nunito, Quicksand, Nunito, Exo 2, Chakra Petch + Nunito, Oxanium + Saira, Saira)
 
 ## 0.9.38 — Dec 19, 2026 · Sidebar regrouped
 - Sidebar regrouped into Money, Home, You and Growth; Progress renamed Goals.
