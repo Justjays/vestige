@@ -4,6 +4,10 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.39 — Dec 20, 2026 · Phone tabs and sample Net worth
+- Phone bottom bar matches the new groups: Home, Money, You and More; More lists Plans, Rewind, Home and Growth pages.
+- Sample data: Net worth no longer counts the sample loans and card twice.
+
 ## 0.9.38 — Dec 19, 2026 · Sidebar regrouped
 - Sidebar regrouped into Money, Home, You and Growth; Progress renamed Goals.
 
