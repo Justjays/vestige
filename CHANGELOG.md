@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.35 — Dec 19, 2026 · No more page title headers
+- Remove the icon-and-title page headers on every page
+
 ## 0.9.34 — Dec 19, 2026 · Bills, simpler
 - Bills drops its List/Calendar switch; header links to the Plans calendar
 
