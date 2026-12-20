@@ -7510,6 +7510,10 @@ const HandleDB = (() => {
 const SAVE_TYPES = [{description: "Vestige save file", accept: {"application/json": [".json"]}}];
 const hasData = () => !!(S.transactions.length || S.bills.length || S.goals.length || S.plans.length || (S.accounts || []).length || S.categories.some(c => c.budget) || H.checking.rows.length || H.savings.rows.length);
 const isDirty = () => (SF.meta.rev || 0) > (SF.meta.savedRev || 0);
+// the encrypted relay copy already has every change, so nothing is at risk even without a save file
+const syncCovers = () => { try { return syncLive() && !!SY.pushedMod && SY.pushedMod >= (rootSnapshot().modifiedAt || 0); } catch(e) { return false; } };
+// only worth nagging about when changes exist that no file and no synced device has
+const unsavedNow = () => isDirty() && !syncCovers();
 const whenStr = ts => { const d = new Date(ts), t = d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString([], {month: "short", day: "numeric"}) + ", " + t; };
 
 async function buildPackage(){
@@ -7758,7 +7762,7 @@ Object.assign(actions, {
     try { await HandleDB.del(); } catch(e) {}
     SF.meta = {rev: SF.meta.rev || 0, savedRev: SF.meta.rev || 0}; saveMeta(); render();
   },
-  snoozeFileBar(){ SF.meta.snooze = Date.now(); saveMeta(); updateFileUI(); }
+  snoozeFileBar(){ SF.meta.snooze = Date.now(); SF.meta.snoozeRev = SF.meta.rev || 0; saveMeta(); updateFileUI(); }
 });
 
 function fileBarHTML(){
@@ -7768,12 +7772,13 @@ function fileBarHTML(){
   const later = `<button class="btn small ghost" data-act="snoozeFileBar">Not now</button>`;
   if (SF.status === "reconnect") return `<div class="banner filebar"><span><b>Reconnect your save file.</b> For your privacy, the browser asks once each time Vestige opens before it can update <b>${name}</b>.</span><div class="fbtns"><button class="btn small primary" data-act="reconnectFile">Reconnect</button></div></div>`;
   if (SF.status === "error") return `<div class="banner filebar warn"><span><b>Not saving to your file.</b> ${esc(SF.error)} Your data is still safe in this browser.</span><div class="fbtns"><button class="btn small primary" data-act="openSaveFile">Find it</button><button class="btn small" data-act="chooseSaveFile">New save file</button></div></div>`;
+  if (view !== "dashboard") return "";   // reminders about saving live on Home and in the sidebar chip, not on every tab; broken-save warnings above still show everywhere
   if (SF.status === "none" && !snoozed) return hasData()
     ? `<div class="banner filebar"><span><b>Keep your data safe.</b> Right now it only lives in this browser. Pick a save file and Vestige will keep it updated automatically.</span><div class="fbtns"><button class="btn small primary" data-act="chooseSaveFile">Choose save file</button><button class="btn small" data-act="openSaveFile">Open existing</button>${later}</div></div>`
     : `<div class="banner filebar"><span><b>Starting fresh?</b> If you already have a Vestige save file or backup, open it to pick up where you left off.</span><div class="fbtns"><button class="btn small primary" data-act="openSaveFile">Open save file</button>${later}</div></div>`;
   if (SF.status === "manual") {
     if (!hasData() && !snoozed) return `<div class="banner filebar"><span><b>Starting fresh?</b> If you have a Vestige save file or backup, open it to pick up where you left off.</span><div class="fbtns"><button class="btn small primary" data-act="openSaveFile">Open save file</button>${later}</div></div>`;
-    if (isDirty() && hasData() && !snoozed) return `<div class="banner filebar"><span><b>Unsaved changes.</b> Save them to your file so they're there next time${SF.meta.savedAt ? ` (last saved ${whenStr(SF.meta.savedAt)})` : ""}.</span><div class="fbtns"><button class="btn small primary" data-act="saveFileNow">Save to file</button>${later}</div></div>`;
+    if (unsavedNow() && hasData() && SF.meta.snoozeRev !== (SF.meta.rev || 0)) return `<div class="banner filebar"><span><b>Unsaved changes.</b> Save them to your file so they're there next time${SF.meta.savedAt ? ` (last saved ${whenStr(SF.meta.savedAt)})` : ""}.</span><div class="fbtns"><button class="btn small primary" data-act="saveFileNow">Save to file</button>${later}</div></div>`;
   }
   return "";
 }
@@ -7783,10 +7788,10 @@ function fileChipHTML(){
   if (SF.status === "linked") { cls = "ok"; top = SF.busy || SF.timer ? "Saving…" : "Saved to file"; sub = `${name}${SF.meta.savedAt && !SF.busy && !SF.timer ? " · " + whenStr(SF.meta.savedAt) : ""}`; }
   else if (SF.status === "reconnect") { cls = "warn"; top = "Save file paused"; sub = "Click to reconnect"; }
   else if (SF.status === "error") { cls = "bad"; top = "Not saving to file"; sub = "Click to fix"; }
-  else if (SF.status === "manual" && SF.meta.savedAt && !isDirty()) { cls = "ok"; top = "Saved to file"; sub = whenStr(SF.meta.savedAt); }
+  else if (SF.status === "manual" && SF.meta.savedAt && !unsavedNow()) { cls = "ok"; top = "Saved to file"; sub = whenStr(SF.meta.savedAt); }
   else if (SF.status === "manual" && SF.meta.savedAt) { cls = "warn"; top = "Unsaved changes"; sub = "Click to save to file"; }
   else { cls = "warn"; top = "Browser only"; sub = "Set up a save file"; }
-  const act = SF.status === "reconnect" ? `data-act="reconnectFile"` : SF.status === "manual" && isDirty() && SF.meta.savedAt ? `data-act="saveFileNow"` : `data-act="go" data-id="settings"`;
+  const act = SF.status === "reconnect" ? `data-act="reconnectFile"` : SF.status === "manual" && unsavedNow() && SF.meta.savedAt ? `data-act="saveFileNow"` : `data-act="go" data-id="settings"`;
   return `<button class="filechip ${cls}" ${act}><i></i><span><b>${top}</b><small>${sub}</small></span></button>`;
 }
 function updateFileUI(){
@@ -7799,7 +7804,7 @@ function saveFileStatus(){
   if (SF.status === "linked") return `<span class="pill paid">On</span> Saving every change to <b>${name}</b>${SF.meta.savedAt ? ` · last saved ${whenStr(SF.meta.savedAt)}` : ""}`;
   if (SF.status === "reconnect") return `<span class="pill soon">Paused</span> Click <b>Reconnect</b> to keep saving to <b>${name}</b>`;
   if (SF.status === "error") return `<span class="pill over">Problem</span> ${esc(SF.error)}`;
-  if (SF.status === "manual") return SF.meta.savedAt ? `${isDirty() ? `<span class="pill soon">Unsaved changes</span>` : `<span class="pill paid">Up to date</span>`} Last saved to file ${whenStr(SF.meta.savedAt)}` : `<span class="pill soon">Not set up</span> Nothing saved to a file yet`;
+  if (SF.status === "manual") return SF.meta.savedAt ? `${unsavedNow() ? `<span class="pill soon">Unsaved changes</span>` : `<span class="pill paid">Up to date</span>`} Last saved to file ${whenStr(SF.meta.savedAt)}` : `<span class="pill soon">Not set up</span> Nothing saved to a file yet`;
   return `<span class="pill soon">Not set up</span> Your data only lives in this browser`;
 }
 function saveFileCard(){
@@ -10000,7 +10005,7 @@ async function syncNow(why){
       let p = await syncPush();
       if (p === "conflict") { res = await syncPull({}); if (res !== "applied") p = await syncPush(); }
     }
-    syncSet("ok");
+    syncSet("ok"); try { updateFileUI(); } catch(e) {}
   } catch(e) { syncSet("error", e && e.message && !/fetch|network|load/i.test(e.message) ? e.message : "Check your internet connection."); }
   finally { _syBusy = false; if (_syAgain) { _syAgain = false; setTimeout(() => syncNow("again"), 300); } }
 }
