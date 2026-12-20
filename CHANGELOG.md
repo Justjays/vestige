@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.17 — Dec 19, 2026 · Roomier on phones
+- Task rows wrap on phones (title and details above, status and buttons below), across Household, Garage, Career and the other lists
+- Garage history stacks each entry on phones, so Receipt and Edit stay on screen
+- Tab and toggle buttons center their labels (patch notes tabs, Text size, flow detail)
+- Removed the Price in hours of work Labs feature
+
 ## 0.9.16 — Dec 19, 2026 · Health, redesigned
 - Health redesigned: Today rings and checklists, patterns, 30-day trends, sleep times and goal, medication dose schedule and supply
 
