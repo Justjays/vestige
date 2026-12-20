@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XddJuYpEPKCbF863VaDbp2AKHRWf7heCqvZolTjHXbA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="4cc333ec31e3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Fqssw539wnmHIsELtsJP/dKgFTxqTuGs+xKiMxch91I=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="190e70ab3a36">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14731,6 +14731,8 @@ try { const a = localStorage.getItem("vestige-active"); if (a && a !== "me" && (
 applyTheme();
 try { applyFont(); } catch(e) {}
 $$("nav button[data-view]").forEach(b => { const t = b.querySelector("span"); if (t && !b.title) b.title = t.textContent; });
+// Eat and Habits are tabs of Health: put the Health tab bar on top of them (later Life code rebuilt these views without it)
+{ const _f = views.lifefood, _h = views.lifehabits; views.lifefood = () => hlBar() + _f(); views.lifehabits = () => hlBar() + _h(); }
 render();
 initSaveFile();
 try { pushSoon(); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pushSoon(); }); } catch(e) {}
