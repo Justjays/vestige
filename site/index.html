@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+pVb3EVZuirwpmv2tHDLs6Y1VdhtgcCTyKLH6XiDMjM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="6560973621af">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-EwfuV5g4ampiSh7GGvHXrv0z+9Kgu0sFtWs/5jJZ3oU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="0915ae7b2a51">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8104,7 +8104,7 @@ function avMenuHTML(){
       <button type="button" data-act="avGo" data-id="vault">${icon("lock", "i")}<b>Vault</b><small>Locked documents</small></button>
       <button type="button" data-act="avGo" data-id="people">${icon("people", "i")}<b>People</b><small>Birthdays and gifts</small></button>
       <button type="button" data-act="avGo" data-id="play">${icon("game", "i")}<b>Play</b><small>Goals and sessions</small></button>
-      <button type="button" data-act="avGo" data-id="career">${icon("target", "i")}<b>Career</b><small>Credentials and dates</small></button>
+      <button type="button" data-act="avGo" data-id="career">${icon("briefcase", "i")}<b>Career</b><small>Credentials and dates</small></button>
       <button type="button" data-act="avGo" data-id="garage">${icon("car", "i")}<b>Garage</b><small>Cars and service</small></button>
       <button type="button" data-act="avGo" data-id="household">${icon("shield", "i")}<b>Household</b><small>Upkeep and lists</small></button>
       ${ROOT().lifeOff ? "" : `<button type="button" data-act="avGo" data-id="lifetoday">${icon("sun", "i")}<b>Life</b><small>Food, meals, habits</small></button>`}
@@ -8115,7 +8115,7 @@ function avMenuHTML(){
       <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
       <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span></button>
-      <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings</span></button>
+      <button type="button" data-act="avGo" data-id="settings">${icon("cog", "i")}<span>Settings</span></button>
     </div>
     <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:linear-gradient(135deg,${P.sw[0]} 50%,${accentFor(k)} 50%)" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}<span class="avm-sep" aria-hidden="true"></span>${Object.entries(ACCENTS).map(([k, A]) => `<button type="button" data-accent-set="${k}" class="acc-dot ${curAccent() === k ? "on" : ""}" style="background:linear-gradient(135deg,${A.sw[0]} 50%,${A.sw[1]} 50%)" title="${A.name} accent" aria-label="${A.name} accent"></button>`).join("")}</div>`;
 }
@@ -11926,15 +11926,22 @@ Object.assign(actions, {
     ...(debt ? [{id: "demo-rw2", title: `The day ${debt.name} hits zero`, body: "You did it. Go get the good steak.", made: addDays(t, -30), cond: "goal", goalId: debt.id, base: r2(Number(debt.current) * 1.15), opened: ""}] : [])]}; } catch(e) {} return d; }; }
 
 PAGE_ICON.ripple = "ripple"; PAGE_ICON.rewind = "rewind";
+// Distinct icons so no two sidebar items share a look
+ICON.ripple = '<path d="M3 9c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/><path d="M3 14c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/><path d="M3 19c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0 3 1.6 4.5 0"/>';
+ICON.briefcase = '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/><path d="M11 12.5v1.5h2v-1.5"/>';
+ICON.flag = '<path d="M5 21V4"/><path d="M5 4.5c2-1.2 4-1.2 6 0s4 1.2 6 0v8.5c-2 1.2-4 1.2-6 0s-4-1.2-6 0"/>';
+ICON.cog = '<path d="M10.3 3.2h3.4l.5 2.4 1.7.9 2.3-.9 1.7 2.9-1.8 1.6v2l1.8 1.6-1.7 2.9-2.3-.9-1.7.9-.5 2.4h-3.4l-.5-2.4-1.7-.9-2.3.9-1.7-2.9 1.8-1.6v-2L3.9 9.5l1.7-2.9 2.3.9 1.7-.9z"/><circle cx="12" cy="12" r="2.8"/>';
+PAGE_ICON.career = "briefcase"; PAGE_ICON.goals = "flag"; PAGE_ICON.settings = "cog";
+
 // ================= SIDEBAR (desktop) =================
 // Every page in one list with its own icon. Phones keep the bottom tab bar and the section tabs.
 const SIDENAV = [[null, [["dashboard", "Home", "home"], ["plans", "Plans", "calendar"], ["ripple", "Ripple", "ripple"], ["rewind", "Rewind", "rewind"]]],
   ["Plan", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"]]],
-  ["Progress", [["goals", "Progress", "target"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
-  ["Home base", [["household", "Household", "shield"], ["garage", "Garage", "car"], ["career", "Career", "target"], ["people", "People", "people"], ["vault", "Vault", "lock"]]],
+  ["Progress", [["goals", "Progress", "flag"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
+  ["Home base", [["household", "Household", "shield"], ["garage", "Garage", "car"], ["career", "Career", "briefcase"], ["people", "People", "people"], ["vault", "Vault", "lock"]]],
   ["Life", [["lifetoday", "Today", "sun"], ["liferecipes", "Recipes", "book"], ["health", "Health", "heart"], ["learn", "Learn", "learn"], ["play", "Play", "game"]]]];   // Meals lives at the bottom of Food (Life 1.1)   // Life, then Life Labs (added below)
 // One Settings for money and Life, pinned to the bottom of the sidebar above your menu
-const SIDE_FOOT = [["settings", "Settings", "gear"]];
+const SIDE_FOOT = [["settings", "Settings", "cog"]];
 const SIDE_OF = {lifefood: "health", lifemeals: "health", lifehabits: "health", transactions: "dashboard", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 const sideItem = (v, l, ic, cur, n) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`;
 const sideFootHTML = () => SIDE_FOOT.map(([v, l, ic]) => sideItem(v, l, ic, SIDE_OF[view] || view, 0)).join("");
