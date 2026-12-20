@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.26 — Dec 19, 2026 · Pages in a better order
+- Budget drops repeated paycheck list; Bills folds the balancer; Habits, Eat and Garage reordered
+
 ## 0.9.25 — Dec 19, 2026 · Old Labs tools retired
 - Wish list, Holiday fund and Insurance list data move into Dreams, People/Plans and Vault; Car costs already lives in Garage
 
