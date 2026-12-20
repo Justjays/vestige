@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XddJuYpEPKCbF863VaDbp2AKHRWf7heCqvZolTjHXbA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="6853c17256e2">
+<meta name="vestige-build" content="4cc333ec31e3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1387,6 +1387,10 @@ tr.pausedrow td b{color:var(--muted)}
 .avm-util{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding-top:10px}
 .avm-util button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:10px;font-size:11.5px;text-align:center;color:var(--muted)}
 .avm-util button:hover,.avm-util button:focus-visible{background:var(--hover);color:var(--ink)}.avm-util button.on{color:var(--accent)}.avm-util svg.i{width:18px;height:18px}
+.avmenu{max-height:calc(100dvh - 110px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.avm-grid button{flex-direction:row !important;align-items:center;gap:10px !important;padding:10px 12px !important}
+.avm-grid button svg.i{margin:0 !important;flex:none}
+.avm-grid button b{display:block}.avm-grid button small{display:none}
 .avm-theme{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
 .avm-theme button{all:unset;cursor:pointer;text-align:center;padding:6px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
 .avm-theme button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
