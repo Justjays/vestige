@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.21 — Dec 19, 2026 · Ripple joins Plans
+- Ripple moved into Plans as the What if tab
+
 ## 0.9.20 — Dec 19, 2026 · Cleaner scrolling
 - Hide scrollbars in the sidebar and tab rows
 
