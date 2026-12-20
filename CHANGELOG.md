@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.19 — Dec 19, 2026 · Rewind
+- Story of your month or year from your own logs, On this day look-backs, and sealed letters to future you that open on a date, a goal or a credential
+
+## 0.9.18 — Dec 19, 2026 · Ripple
+- Enter a plan and see everything it touches across Money, Garage, Health, People, Household, Career, Vault and Plans; save it as a checklist or a trip
+
 ## 0.9.17 — Dec 19, 2026 · Roomier on phones
 - Task rows wrap on phones (title and details above, status and buttons below), across Household, Garage, Career and the other lists
 - Garage history stacks each entry on phones, so Receipt and Edit stay on screen
