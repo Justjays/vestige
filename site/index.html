@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fy+uujT9gDuoGAmvZa2klwyhyuyOsLMXahzeAjL4INQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="ae99267b91f5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ILVL4Xe72HZfTyGY6/dFMbDsAWiWhrSoy7uBEBf0RWs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="37ba77e440d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3035,7 +3035,7 @@ html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fil
 .lpx-tr,.lpx-fl{fill:none;stroke-width:13}.lpx-tr{stroke:var(--line)}.lpx-fl{stroke:var(--accent);stroke-linecap:round;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--accent) 55%,transparent));transition:stroke-dasharray .5s}
 .lpx-ring.over .lpx-fl{stroke:#e07a7a;filter:drop-shadow(0 0 7px #e07a7a88)}
 .lpx-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.lpx-c b{font-size:36px;letter-spacing:-.03em;line-height:1}.lpx-c small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.lpx-ring.static{cursor:default}.lpx-big{font-size:48px !important;letter-spacing:-.03em}.lpx-big small{font-size:16px;color:var(--muted);font-weight:500}
+.lpx-ring.static{cursor:default}.lpx-c b.md{font-size:28px}.lpx-c b.sm{font-size:21px}.lpx-hero > .lpx-top{margin:0}.lpx-foot{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}.lpx-foot a{color:var(--ink)}.lpx-big{font-size:48px !important;letter-spacing:-.03em}.lpx-big small{font-size:16px;color:var(--muted);font-weight:500}
 .lpx-ring:focus-visible{outline:2px solid var(--accent);border-radius:50%}
 .lpx-info{flex:1;min-width:200px}.lpx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .lpx-stats div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel-2) 70%,transparent)}.lpx-stats span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.lpx-stats b{font-size:20px;letter-spacing:-.02em}
@@ -3046,7 +3046,9 @@ html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fil
 .lpx-hero .hs-row:hover{border-color:var(--accent)}.lpx-hero .hs-ico{grid-area:ico;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .lpx-hero .hs-ico svg.i{width:19px;height:19px}.lpx-hero .hs-amt{grid-area:amt;justify-self:end;font-size:20px;font-weight:700;letter-spacing:-.02em}.lpx-hero .hs-amt small{font-size:12px;font-weight:500;color:var(--muted)}
 .lpx-hero .hs-name{grid-area:name;display:flex;flex-direction:column;gap:2px}.lpx-hero .hs-name b{font-size:14px}.lpx-hero .hs-name em{font-style:normal;font-size:12px;color:var(--muted)}
-@media (max-width:600px){.lpx-top{justify-content:center;gap:18px}.lpx-info{min-width:100%}.lpx-hero .hs-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lpx-hero .hs-row{grid-template-columns:1fr;grid-template-areas:"ico" "amt" "name";padding:12px;gap:6px}.lpx-hero .hs-amt{justify-self:start;font-size:18px}}
+@media (max-width:600px){.lpx-stats{gap:6px}.lpx-stats div{padding:8px 9px;min-width:0}.lpx-stats b{font-size:15px;display:block;overflow-wrap:anywhere}.lpx-stats span{font-size:10px}.lpx-top{justify-content:center;gap:18px}.lpx-info{min-width:100%}.lpx-hero .hs-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lpx-hero .hs-row{grid-template-columns:1fr;grid-template-areas:"ico" "amt" "name";padding:12px;gap:6px}.lpx-hero .hs-amt{justify-self:start;font-size:18px}}
+.ctx-hero.ctx-ring{display:flex;align-items:center;gap:18px;margin-bottom:14px;background:radial-gradient(110% 120% at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 55%),var(--panel) !important}.ctx-ring .lpx-ring{width:120px;height:120px}.ctx-ring .lpx-c b{font-size:20px}.ctx-ring .lpx-c small{font-size:10px}.ctx-ring .ctx-big{display:none}
+.lpx-split{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;margin-top:12px}.lpx-split i{display:block}
 .rw-sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 10px;font-weight:700}
 .rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.rw-tile{display:flex;flex-direction:column;gap:2px;padding:16px}.rw-tile .br-i{margin-bottom:8px}.rw-tile b{font-size:26px;letter-spacing:-.02em;line-height:1.1}.rw-tile small{color:var(--muted);font-size:13px;margin-top:4px}
 .rw-day{margin-top:14px}.rw-day:first-child{margin-top:0}.rw-day h2{flex-wrap:wrap}.rw-letter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.rw-letter .br-t{flex:1;min-width:180px}.rw-letter.ready{border:1px solid var(--accent)}.rw-letter.open{display:block}.rw-body{white-space:pre-wrap;line-height:1.55;margin:12px 0 0;font-size:15px}
@@ -4296,12 +4298,9 @@ networth(){
       <div class="d-body"><div class="d-facts"><div><span>Own</span>${money(s.assets)}</div><div><span>Owe</span>${money(s.liab)}</div><div><span>Net worth</span>${money(s.net)}</div></div>
         <div class="d-acts"><button class="btn small ghost" data-act="delSnap" data-id="${esc(s.date)}">Delete this update</button></div></div></details>`;
   const hasItems = S.accounts.length || debtsTotal || live.tr.rows.length;
-  let html = `<div class="card nw-hero">
-      <div class="label">Net worth today</div>
-      <div class="nw-big ${has && live.net < 0 ? "neg" : ""}">${has ? money(live.net) : "—"}</div>
-      <div class="nw-sub">${has ? (chg === null ? "No earlier update to compare yet" : `${chg >= 0 ? "+" : ""}${money(chg)} since ${shortDate(before.date)}`) : "Update balances to start"}</div>
-      ${has ? `<div class="ps-bar nw-bar"><i class="ps-free" style="width:${share}%"></i><i class="ps-bills" style="width:${100 - share}%"></i></div>
-      <div class="nw-legend"><span><i class="ps-free"></i>Own <b>${money(live.assets)}</b></span><span><i class="ps-bills"></i>Owe <b>${money(live.liab)}</b></span></div>` : ""}
+  let html = `<div class="card lpx-hero"><div class="lpx-top">${lpxRing(has ? share / 100 : 0, has ? money(live.net) : "—", "net worth", {over: has && live.net < 0})}
+      <div class="lpx-info"><div class="label">Net worth today</div>${has ? lpxStats([["Own", money(live.assets)], ["Owe", money(live.liab), live.liab ? "neg" : ""], ["Change", chg === null ? "—" : `${chg >= 0 ? "+" : "−"}${money(Math.abs(chg))}`, chg < 0 ? "neg" : ""]]) : ""}
+        <div class="lpx-din">${has ? (chg === null ? "No earlier update to compare yet" : `Since ${shortDate(before.date)}`) : "Update balances to start"}</div></div></div>
     </div>
     <div class="grid g2" style="margin-top:16px"><div class="card"><h2>What you own &amp; owe <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small primary" data-act="addAcct">+ Add item</button></span></h2>
     ${hasItems ? `
@@ -4329,11 +4328,10 @@ reports(){
       <div class="d-bar"><i class="${r.c > r.a ? "" : "acc"}" style="width:${r.c / max * 100}%"></i></div></summary>
       <div class="d-body"><div class="d-facts"><div><span>This month</span>${money(r.c)}</div><div><span>${monthLabel(prevM, {month: "long"})}</span>${money(r.p)}</div><div><span>3-month average</span>${money(r.a)}</div><div><span>Change</span>${d ? `${d > 0 ? "+" : "−"}${money(Math.abs(d))}` : "None"}</div></div>
         <div class="d-acts"><button class="btn small primary" data-act="catTx" data-id="${esc(r.id)}">See transactions</button></div></div></details>`; };
-  return repSeg() + `<div class="card nw-hero">
-      <div class="label">Spent in ${monthLabel(month, {month: "long"})}</div>
-      <div class="nw-big">${money(cur.spent)}</div>
-      <div class="nw-sub">${summary}</div>
-      ${cur.spent || cur.income ? `<div style="margin-top:12px"><button class="btn small" data-act="mir">Month in Review</button></div>` : ""}
+  return repSeg() + `<div class="card lpx-hero"><div class="lpx-top">${lpxRing(cur.income ? cur.spent / cur.income : cur.spent ? 1 : 0, money(cur.spent), "spent", {over: !!(cur.income && cur.spent > cur.income)})}
+      <div class="lpx-info"><div class="label">${monthLabel(month, {month: "long"})}</div>${lpxStats([["Came in", money(cur.income || 0)], ["Spent", money(cur.spent)], [(cur.income || 0) >= cur.spent ? "Kept" : "Overspent", money(Math.abs((cur.income || 0) - cur.spent)), (cur.income || 0) < cur.spent ? "neg" : ""]])}
+        ${cur.spent || cur.income ? `<div style="margin-top:12px"><button class="btn small" data-act="mir">Month in Review</button></div>` : ""}</div></div>
+      <div class="lpx-foot">${summary}</div>
     </div>
   ${!rows.length ? "" : `<div class="card" style="margin-top:16px"><h2>By category</h2><div class="nw-list">${rows.map(catRow).join("")}</div></div>`}
   ${trendCard()}${treemapCard(cur)}
@@ -5963,8 +5961,7 @@ function catTxModal(id){
       <div class="d-body">${t.note || (t.orig && t.orig !== t.desc) ? `<p class="d-notes">${esc(t.note || "")}${t.orig && t.orig !== t.desc ? `${t.note ? " · " : ""}Bank says: ${esc(t.orig)}` : ""}</p>` : ""}<div class="d-acts"><button type="button" class="btn small primary" data-act="${esc(ed)}" data-id="${esc(eid)}">Edit</button></div></div></details>`; };
   const rowsDrow = list.map(drowTx).join("");
   modal(`${name} · ${monthLabel(month)}`, `
-    <div class="card nw-hero ctx-hero"><div class="label">${c && avail ? (spent > avail ? "Over budget by" : "Left to spend") : "Spent this month"}</div><div class="ctx-big ${c && avail && spent > avail ? "neg" : ""}">${c && avail ? money(Math.abs(avail - spent)) : money(spent)}</div><div class="ctx-sub">${c && avail ? `${money(spent)} spent of ${money(avail)} limit` : `${list.length} item${list.length === 1 ? "" : "s"}`}</div></div>
-    ${c && avail ? `<div class="bar" style="margin:4px 0 14px"><i class="${barClass(p)}" style="width:${Math.min(100, p * 100)}%"></i></div>` : ""}
+    <div class="card nw-hero ctx-hero${c && avail ? " ctx-ring" : ""}">${c && avail ? lpxRing(spent / avail, money(Math.abs(avail - spent)), spent > avail ? "over" : "left", {over: spent > avail}) : ""}<div class="ctx-t"><div class="label">${c && avail ? (spent > avail ? "Over budget by" : "Left to spend") : "Spent this month"}</div><div class="ctx-big ${c && avail && spent > avail ? "neg" : ""}">${c && avail ? money(Math.abs(avail - spent)) : money(spent)}</div><div class="ctx-sub">${c && avail ? `${money(spent)} spent of ${money(avail)} limit` : `${list.length} item${list.length === 1 ? "" : "s"}`}</div></div></div>
     ${top.length > 1 ? `<p class="note" style="margin:0 0 10px">Most went to ${top.map(([k, v]) => `<b>${esc(k)}</b> (${money(v)})`).join(", ")}.</p>` : ""}
     ${picking ? `<div class="ctx-pickbar"><b id="ctxPickMsg">${ctxMerge.picked.length ? "Now tap the other one" : "Tap the two that are the same payment"}</b><button type="button" class="btn small" data-act="ctxMergeCancel" data-id="${id || ""}">Cancel</button></div>` : ""}
     ${list.length ? `<div class="${picking ? "ctx-list" : "nw-list"}">${picking ? rows : rowsDrow}</div>${picking ? "" : `<div class="ctx-foot"><p class="note small" style="margin:0">Open a transaction to edit it.</p>${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxBulkStart" data-id="${id || ""}">Select several</button>` : ""}${list.length > 1 ? `<button type="button" class="btn small" data-act="ctxMergeStart" data-id="${id || ""}">⇄ Merge two</button>` : ""}</div>`}` : `<div class="empty">Nothing in ${esc(name)} for ${monthLabel(month)} yet.</div>`}
@@ -6229,11 +6226,9 @@ budget(){
       ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", freeBody, free < 0)}
     </div>
     ${at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""}` : "";
-  return `<div class="card nw-hero bud-hero">
-      <div class="label">${F.left < 0 ? "Over your limits" : "Left in your budget"} · ${monthLabel(month)}</div>
-      <div class="nw-big">${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}</div>
-      <div class="nw-sub">${money(F.spent)} spent of ${money(F.avail)}${rolled ? " (with roll over)" : ""}</div>
-      ${S.pay || inc.income ? `<div class="nw-bar">${[["ps-bills", bills], ["ps-every", sh.everyday], ["ps-goals", sh.goals], ["ps-free", Math.max(0, free)]].filter(x => x[1] > 0).map(([c, v]) => `<i class="${c}" style="width:${v / tot * 100}%"></i>`).join("")}</div>` : ""}
+  return `<div class="card lpx-hero bud-hero"><div class="lpx-top">${lpxRing(F.avail ? F.spent / F.avail : 0, `${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}`, F.left < 0 ? "over" : "left", {over: F.left < 0})}
+      <div class="lpx-info"><div class="label">Budget · ${monthLabel(month)}</div>${lpxStats([["Spent", money(F.spent)], [rolled ? "Limit (rolled)" : "Limit", money(F.avail)], [F.left < 0 ? "Over" : "Left", money(Math.abs(F.left)), F.left < 0 ? "neg" : ""]])}
+      ${S.pay || inc.income ? `<div class="nw-bar lpx-split">${[["ps-bills", bills], ["ps-every", sh.everyday], ["ps-goals", sh.goals], ["ps-free", Math.max(0, free)]].filter(x => x[1] > 0).map(([c, v]) => `<i class="${c}" style="width:${v / tot * 100}%"></i>`).join("")}</div>` : ""}</div></div>
       <div class="bud-hero-foot"><span>${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}${inc.logged ? ` · ${inc.logged} logged` : ""}` : inc.income ? `${money(inc.income)} income logged` : "Income not set up"} · <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Paychecks ↓</a>` : ""}</span>${status}</div>
     </div>
     ${strip}
@@ -12093,7 +12088,7 @@ const lpCheck = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
 // The hero: calories left in the big number, eaten vs left in the bar (like bills vs free to spend), and a side list
 function lpxRing(frac, big, small, opt = {}){ const R = 74, C = 2 * Math.PI * R, f = Math.max(0, Math.min(1, frac || 0));
   const tag = opt.act ? "button" : "div";
-  return `<${tag} ${opt.act ? `type="button" data-act="${opt.act}" ${opt.id ? `data-id="${opt.id}"` : ""}` : ""} class="lpx-ring${opt.over ? " over" : ""}${opt.act ? "" : " static"}" ${opt.label ? `aria-label="${esc(opt.label)}"` : ""}><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/><circle cx="90" cy="90" r="${R}" class="lpx-fl" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/></svg><span class="lpx-c"><b>${big}</b><small>${small}</small></span></${tag}>`; }
+  return `<${tag} ${opt.act ? `type="button" data-act="${opt.act}" ${opt.id ? `data-id="${opt.id}"` : ""}` : ""} class="lpx-ring${opt.over ? " over" : ""}${opt.act ? "" : " static"}" ${opt.label ? `aria-label="${esc(opt.label)}"` : ""}><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/>${f > 0 ? `<circle cx="90" cy="90" r="${R}" class="lpx-fl" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/>` : ""}</svg><span class="lpx-c"><b class="${String(big).replace(/<[^>]+>/g, "").length > 8 ? "sm" : String(big).replace(/<[^>]+>/g, "").length > 5 ? "md" : ""}">${big}</b><small>${small}</small></span></${tag}>`; }
 const lpxStats = arr => `<div class="lpx-stats">${arr.map(([l, v, cls]) => `<div><span>${l}</span><b class="${cls || ""}">${v}</b></div>`).join("")}</div>`;
 function lpHero(day, sideLabel, side){
   const t = lpTargets(), tot = lpTotals(day), left = t ? t.cal - tot.cal : 0, td = day === todayISO();
