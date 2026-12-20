@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pzqw7HkkDzhSXq8IoswepUKM2bdzUqd428FmgBDJakM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="1d9f2705c25e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+pVb3EVZuirwpmv2tHDLs6Y1VdhtgcCTyKLH6XiDMjM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6560973621af">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1713,6 +1713,8 @@ select[data-ttag]{max-width:190px}
 td.c-name > .cat-ico{vertical-align:-8px}
 .act-ico.cat{background:var(--accent-soft);color:var(--accent-text,var(--accent))}
 .act-ico svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty-txt{display:block;line-height:1.55}.empty kbd.kb{font:600 12px var(--sys,inherit);padding:1px 7px;margin:0 2px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--panel-2);color:var(--ink)}
+.tap-only{display:none}@media (hover:none),(max-width:600px){.kb-only{display:none}.tap-only{display:inline}}
 .empty.has-art{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .empty-art{position:relative;width:64px;height:64px;border-radius:22px;background:var(--accent-soft);color:var(--accent-text,var(--accent));display:grid;place-items:center;margin-top:4px;flex:none}
 .empty-art .ico{width:30px;height:30px;stroke-width:1.6}
@@ -6750,7 +6752,7 @@ dashboard(){
     <div class="card"><h2>Where it's going <span class="muted small-h">${monthLabel(ym, {month: "long"})}</span></h2>
       ${cats.length ? cats.map(({c, s, a}) => `<div class="catrow clickrow" data-act="catTx" data-id="${esc(c.id)}" role="button" tabindex="0"><div>${esc(c.name)}</div><div class="bar"><i class="${a ? barClass(s / a) : "acc"}" style="width:${Math.min(100, a ? s / a * 100 : 100)}%"></i></div><div class="amt">${money(s)}${a ? ` <span class="muted">/ ${money(a)}</span>` : ""}</div></div>`).join("") : `<div class="empty">No spending yet this month.</div>`}</div>
     <div class="card"><h2>Recent <a href="#" class="btn small" data-act="go" data-id="transactions">Search all activity</a></h2>
-      ${recent.length ? `<div class="t-recent">${recent.map(x => `<div class="t-rec" data-act="${x.fromHist ? "editBankTx" : "editTx"}" data-id="${esc(x.fromHist ? x.acct + "|" + x.id : x.id)}" role="button" tabindex="0"><span class="t-d">${shortDate(x.date)}</span><span class="t-n">${esc(x.desc) || "—"}<small>${x.type === "income" ? "Deposit" : esc(catName(x.catId))}</small></span><b class="${x.type === "income" ? "pos" : ""}">${x.type === "income" ? "+" : "−"}${money(x.amount)}</b></div>`).join("")}</div>` : `<div class="empty">Nothing yet. Press <b>N</b> or tap + to add one.</div>`}</div>
+      ${recent.length ? `<div class="t-recent">${recent.map(x => `<div class="t-rec" data-act="${x.fromHist ? "editBankTx" : "editTx"}" data-id="${esc(x.fromHist ? x.acct + "|" + x.id : x.id)}" role="button" tabindex="0"><span class="t-d">${shortDate(x.date)}</span><span class="t-n">${esc(x.desc) || "—"}<small>${x.type === "income" ? "Deposit" : esc(catName(x.catId))}</small></span><b class="${x.type === "income" ? "pos" : ""}">${x.type === "income" ? "+" : "−"}${money(x.amount)}</b></div>`).join("")}</div>` : `<div class="empty">Nothing logged yet. <span class="kb-only">Press <kbd class="kb">N</kbd> or tap</span><span class="tap-only">Tap</span> <b>+</b> to add your first one.</div>`}</div>
   </div>`;
 }
 });
@@ -11607,7 +11609,7 @@ function decorate(){
     if (h.firstChild && h.firstChild.nodeType === 3 && h.firstChild.textContent.trim()) { const w = document.createElement("span"); w.className = "h-title"; w.innerHTML = `<span class="h-ico">${icon(m[1])}</span>`; w.appendChild(document.createTextNode(h.firstChild.textContent)); h.replaceChild(w, h.firstChild); }
     else h.insertAdjacentHTML("afterbegin", `<span class="h-ico">${icon(m[1])}</span>`); });
   const lt = v.querySelector(".labs-title"), fh = v.querySelector(".labs-body h2"); if (lt && fh && fh.textContent.trim().startsWith(lt.textContent.trim())) lt.classList.add("dup");
-  v.querySelectorAll(".empty").forEach(el => { if (el.querySelector(".empty-art") || el.offsetParent === null && !el.closest("details")) return; if ((el.textContent || "").trim().length < 12) return; const m = EMPTY_ICON.find(([re]) => re.test(el.textContent)); el.insertAdjacentHTML("afterbegin", `<span class="empty-art" aria-hidden="true"><i></i><i></i>${icon(m ? m[1] : "sparkle")}</span>`); el.classList.add("has-art"); });
+  v.querySelectorAll(".empty").forEach(el => { if (el.querySelector(".empty-art") || el.offsetParent === null && !el.closest("details")) return; if ((el.textContent || "").trim().length < 12) return; const m = EMPTY_ICON.find(([re]) => re.test(el.textContent)); if (![...el.children].some(c => c.classList.contains("empty-txt")) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) { const w = document.createElement("span"); w.className = "empty-txt"; while (el.firstChild) w.appendChild(el.firstChild); el.appendChild(w); } el.insertAdjacentHTML("afterbegin", `<span class="empty-art" aria-hidden="true"><i></i><i></i>${icon(m ? m[1] : "sparkle")}</span>`); el.classList.add("has-art"); });
 }
 // ---- Splash: the logo for a moment while Vestige opens
 function hideSplash(){ const s = document.getElementById("splash"); if (!s) return; s.classList.add("out"); setTimeout(() => s.remove(), 450); }
