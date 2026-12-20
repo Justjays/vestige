@@ -2,12 +2,11 @@
 
 <h1 align="center">Vestige</h1>
 
-<p align="center"><b>A free budget and life planner that plans your money one paycheck at a time.</b><br>
-No accounts, no bank logins, no subscription. Your data stays on your own device.</p>
+<p align="center"><b>A free money and life planner that keeps everything on your own device.</b><br>
+No accounts, no bank logins, no subscription.</p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Vestige-1.9.1-2f6fed" alt="Vestige 1.9.1"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Life-1.9.1-2e9e6a" alt="Life 1.9.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Vestige-0.9.38%20pre--release-2f6fed" alt="Vestige 0.9.38 pre-release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-555" alt="License: AGPL-3.0"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security%20headers-A%2B-2e9e6a" alt="Security headers: A+"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/CodeQL-weekly%20%2B%20every%20change-555" alt="CodeQL scans every change and weekly"></a>
@@ -15,81 +14,118 @@ No accounts, no bank logins, no subscription. Your data stays on your own device
 
 <p align="center"><a href="https://rampart-mgy.pages.dev"><b>Open Vestige</b></a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a> · <a href="CHANGELOG.md">What's new</a></p>
 
-> **Status: early.** Vestige is a few weeks old, built by one person with a lot of help from AI, and it has **not had an independent security review**. It's designed so that a bug can't expose anyone else's data (there's no server or database holding it), but please treat it as early software and keep backups. Security reviews are very welcome; see [SECURITY.md](SECURITY.md).
+<p align="center"><img src="docs/images/home-desktop.png" width="760" alt="Vestige Home page on a computer, with checking, savings and bills before payday"></p>
+
+> **Status: pre-release.** Vestige is new, built by one person with a lot of help from AI, and it has **not had an independent security review**. It's designed so a bug can't expose anyone else's data (there's no server or database holding it), but please treat it as early software and keep backups. Security reviews are welcome; see [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Why it exists
 
-Every good budgeting app I tried started out helpful and then put the features that mattered behind a subscription. The people who need help with money the most are the ones who can least afford another monthly bill. So I built a free one. AI helped write most of the code, which is one more reason Vestige will never charge a cent.
+Every good budgeting app I tried started out helpful and then put the features that mattered behind a subscription. The people who need help with money the most are the ones who can least afford another monthly bill. So I built a free one, and then kept going until it covered the rest of everyday life too. AI helped write most of the code, which is one more reason Vestige will never charge a cent.
 
-## What it does
+## What's inside
 
-Vestige has two sides that share one app and one save file: **Money** and **Life**.
+Everything lives in one app and one save file. The sidebar is grouped like this:
 
-### Money
+**Start here**
+- **Home:** what's in checking and savings, what's due before payday, what's free to spend, and anything that needs you today.
+- **Plans:** one calendar for paydays, bills, to-dos, birthdays and renewals, plus to-dos, trips, dreams and **What if** (see how one plan would touch the rest of your life).
+- **Rewind:** the story of your month or year, "on this day", sealed letters to future you, and a Month in Review you can play back.
 
-- **Plans around your paychecks.** See which bills each paycheck has to cover and what's left after them.
-- **Works for hourly pay.** Paid by the hour? Vestige works out each paycheck from your hours, overtime and holiday pay, and learns your real deductions as you log paychecks. On salary, you just enter your take-home.
-- **Handles real-life bills.** Grace periods, payment plans, buy-now-pay-later, bills paid early, and moving a bill to a different paycheck.
-- **Shows what's coming.** A 60-day look ahead at your checking balance, a calendar of the month, and "Can I afford it?" before you buy.
-- **Tracks goals and debts.** Savings goals, sinking funds for yearly costs, a debt payoff plan, and a monthly money health checkup.
+**Money**
+- **Budget:** your month's plan by paycheck, category limits, rollover, and month-by-month history.
+- **Bills:** recurring bills grouped by payday, payment plans, buy now pay later, subscriptions, and money coming back to you.
+- **Goals:** savings goals and a debt payoff plan with a date on it.
+- **Net worth:** what you own minus what you owe, over time.
+- **Reports:** how this month compares, and where your money flows.
 
-### Life
+**Home**
+- **Household:** home maintenance, things you own, shared lists and projects.
+- **Garage:** your vehicles, with service reminders, costs, specs and receipts.
+- **Vault:** important documents and details, locked with a passcode only you know.
 
-- **Today at a glance.** Calories left, water, a quick check-in (mood, sleep and a note), your to-do list and tonight's dinner.
-- **Food and meals.** A food log with barcode scanning, meal planning, and a grocery list sorted by aisle with a pantry.
-- **Recipes.** Categories, search, cook mode, ½× to 3× amounts, and recipes saved from a link.
-- **Habits and goals.** Kind habits with rest days, routines, and goals like a target weight or a 5K, with milestones.
-- **Optional, like everything else.** Don't want it? Turn Life off in Settings and nothing you logged is deleted.
+**You**
+- **Journal:** a daily prompt, mood and sleep, your streak, and patterns over time.
+- **Health:** today at a glance, food and recipes, habits, body, sleep, medications and trends.
+- **People:** birthdays, keeping in touch, and gift ideas.
+
+**Growth**
+- **Career:** credentials to earn, renewals, and dates you can't miss.
+- **Learn:** courses, reading, flashcards and study time.
+- **Play:** long-grind game goals, your sessions, and what to play next.
+
+Only want the money side? Turn Life off in Settings and Health, Learn and Play leave the sidebar. Nothing you logged is deleted.
+
+## Screenshots
+
+All pictures use Vestige's built-in sample family, not anyone's real data.
 
 <p align="center">
-  <img src="docs/images/today-phone.png" width="200" alt="Today page on a phone">
-  <img src="docs/images/bills-calendar-phone.png" width="200" alt="Bills calendar on a phone">
-  <img src="docs/images/paychecks-phone.png" width="200" alt="Paychecks page on a phone">
+  <img src="docs/images/home-phone.png" width="220" alt="Home on a phone">
+  <img src="docs/images/bills-phone.png" width="220" alt="Bills on a phone">
+  <img src="docs/images/health-phone.png" width="220" alt="Health Today on a phone">
 </p>
-<p align="center"><img src="docs/images/today-desktop.png" width="720" alt="Today page on a computer"></p>
 
-## Why people switch to it
+<table>
+  <tr>
+    <td><img src="docs/images/budget-desktop.png" alt="Budget: what's left this month, spent and limit"></td>
+    <td><img src="docs/images/plans-desktop.png" alt="Plans: a month calendar with paydays, bills and to-dos"></td>
+  </tr>
+  <tr>
+    <td align="center">Budget</td>
+    <td align="center">Plans</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/health-desktop.png" alt="Health Today: calories, protein, water, habits, sleep and meds"></td>
+    <td><img src="docs/images/rewind-desktop.png" alt="Rewind: the story of your month"></td>
+  </tr>
+  <tr>
+    <td align="center">Health</td>
+    <td align="center">Rewind</td>
+  </tr>
+</table>
 
-- **Free forever.** No subscription, so no price hikes either.
-- **No bank links to break.** Nothing to reconnect, no logins to hand over.
-- **Your data is in your own files.** If you keep a save file or backups, nobody can take your history away, even if this project ended tomorrow.
-- **Open source.** Anyone can check what it does.
-- **Money and life in one place.** Budget, meals and habits share one app, so you don't need three subscriptions.
-- **Couples and families:** add a partner with their own separate money, and split the bills you share.
+## Why people use it
+
+- **Free.** No subscription, no ads, no paid tier, no tracking.
+- **No bank links to break.** Nothing to reconnect and no logins to hand over.
+- **Plans around your paychecks.** See which bills each paycheck covers and what's left, including hourly pay with overtime.
+- **Your data is in your own files.** Keep a save file or backups and nobody can take your history away, even if this project ended tomorrow.
+- **Money and life in one place.** Budget, calendar, meals, habits and the car share one app.
+- **Couples and families:** add a partner with their own money and split the bills you share.
 
 ## Your privacy, in plain words
 
 - Everything you enter is saved **on your device**, in your browser. There is no Vestige account and no Vestige server holding your data.
 - Vestige never asks for your bank login. You add transactions yourself or import a file you downloaded from your bank.
 - Nothing is sent anywhere unless you switch it on:
-  - **Sync** between your own devices sends a **locked (encrypted) copy** to a relay that **you** set up. The key to unlock it never leaves your devices.
-  - In Life, **barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to your own relay.
+  - **Sync** between your own devices sends a **locked (encrypted) copy** through a relay that **you** set up. The key to unlock it never leaves your devices.
+  - **Barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to your own relay.
 
-  See [Data and privacy](docs/data-and-privacy.md).
+See [Data and privacy](docs/data-and-privacy.md) for the details.
 
 ## Try it
 
-Open **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. You can also look around with sample data before entering your own.
+Open **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Look around first** to explore with the sample family before entering your own numbers.
 
 ## What's new
 
-**Latest: Vestige 1.9.1 and Life 1.9.1** (Dec 12, 2026)
+**Latest: Vestige 0.9.38** (Dec 19, 2026)
 
-- **Life goals** (new in Life 1.9): a target weight or any goal, with milestones and the habits tied to it.
-- **Recipe costs** (in Life Labs, off until you switch it on): the real cost per serving from your ingredient prices.
-- **Mark paid can update a balance** (in Labs, off until you switch it on): marking a bill paid can take it out of checking, savings or a card.
-- Opening a damaged or tampered backup is safer.
+- The sidebar is regrouped into Money, Home, You and Growth, and Progress is now called Goals.
+- Bills and Budget use slim rows, with problems sorted first.
+- Page title headers are gone, so there's more room for what matters.
+- Journal is just the journal now. Today's list lives in Health, and Month in Review moved to Rewind.
 
-Every release is in the [Changelog](CHANGELOG.md), and in the app under **your menu → What's new**.
+Vestige is in pre-release (0.x), and 1.0 is saved for when it's ready for everyone. Every release is in the [Changelog](CHANGELOG.md), and in the app under **your menu → What's new**.
 
 ## The guide
 
 | Page | What's in it |
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Opening Vestige, adding it to your Home Screen, and first-time setup |
-| [Using Vestige](docs/using-vestige.md) | A short tour of every page |
+| [Using Vestige](docs/using-vestige.md) | A short tour of the pages |
 | [Data and privacy](docs/data-and-privacy.md) | Where your data lives, save files, backups, and what clearing your browser does |
 | [Sync between devices](docs/sync.md) | Setting up your own relay and pairing your phone and computer |
 | [Host your own copy](docs/host-your-own.md) | Running Vestige and the relay on your own free Cloudflare account |
@@ -97,6 +133,6 @@ Every release is in the [Changelog](CHANGELOG.md), and in the app under **your m
 
 For people working on the code: [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-## Cost
+## Cost and license
 
-Vestige is free and always will be. There are no ads, no paid tier and no tracking.
+Vestige is free and always will be: no ads, no paid tier and no tracking. It's open source under the [AGPL-3.0](LICENSE).
