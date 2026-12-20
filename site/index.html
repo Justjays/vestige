@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-EljlUZUvLq4ZToqKyi3Pb0PpT/pcyx+GJlgyCGJfsyU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="ab9a221dfd38">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rjrZh4omB/NZTR3NT+kvZmiieB5pIdkDBtWUrpZYcQA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="d57e3e82f79c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2983,6 +2983,16 @@ body[data-side=rail] nav .navright::after{display:none}
 .rp-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.rp-sec h2+.rp-row,.rw-day h2+.rp-row{border-top:0}.rp-row .br-t{flex:1;min-width:0}.rp-row.done .br-t{opacity:.5}.rp-row.done b{text-decoration:line-through}
 .rp-dot{flex:none;width:10px;height:10px;border-radius:50%;margin:6px 9px 0}
 .rw-per{margin-bottom:14px}.rw-hero{margin-top:0}.rw-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.rw-hero h2{font-size:34px;margin:4px 0 10px;letter-spacing:-.02em}.rw-hero p{margin:6px 0;font-size:17px;line-height:1.45}
+.rw-hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),var(--card,transparent)}.rw-ht{flex:1;min-width:240px}
+.rw-ring{position:relative;width:132px;height:132px;flex:none}.rw-ring svg{width:100%;height:100%}.rw-rt,.rw-rf{fill:none;stroke-width:12}.rw-rt{stroke:var(--line)}.rw-rf{stroke:var(--accent);stroke-linecap:round;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 50%,transparent))}
+.rw-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rw-ring b{font-size:28px;letter-spacing:-.02em}.rw-ring span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.rw-viz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}.rw-vc{padding:18px}.rw-vt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:700;display:flex;justify-content:space-between}.rw-vt small{text-transform:none;letter-spacing:0;font-weight:500}
+.rw-stack{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:12px}.rw-stack i{display:block;min-width:4px}.rw-bar{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}.rw-bn{display:flex;align-items:center;gap:8px;min-width:0}.rw-bn u{width:10px;height:10px;border-radius:3px;flex:none}.rw-bv{font-variant-numeric:tabular-nums;font-weight:600}
+.rw-act.rwmo{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.rw-act.rwmo span{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);background:var(--line)}
+.rw-act.rwmo .lv1{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--ink,inherit)}.rw-act.rwmo .lv2{background:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink,inherit)}.rw-act.rwmo .lv3{background:color-mix(in srgb,var(--accent) 70%,transparent);color:#111}.rw-act.rwmo .lv4{background:var(--accent);color:#111;font-weight:700}.rw-act.rwmo .fut{opacity:.35}
+.rw-act.rwyr{display:flex;align-items:flex-end;gap:8px;height:120px}.rw-act.rwyr span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.rw-act.rwyr i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 35%,transparent))}.rw-act.rwyr em{font-style:normal;font-size:11px;color:var(--muted)}
+.rw-tile{position:relative;overflow:hidden}.rw-tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tc,var(--accent));opacity:.85}.rw-tile .br-i{background:color-mix(in srgb,var(--tc,var(--accent)) 18%,transparent);color:var(--tc,var(--accent))}.rw-tile b{background:linear-gradient(var(--ink,#fff),color-mix(in srgb,var(--tc,var(--accent)) 55%,var(--ink,#fff)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rw-sp{width:100%;height:28px;margin-top:10px}.rw-sp polyline{fill:none;stroke:var(--tc,var(--accent));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rw-sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:24px 0 10px;font-weight:700}
 .rw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.rw-tile{display:flex;flex-direction:column;gap:2px;padding:16px}.rw-tile .br-i{margin-bottom:8px}.rw-tile b{font-size:26px;letter-spacing:-.02em;line-height:1.1}.rw-tile small{color:var(--muted);font-size:13px;margin-top:4px}
 .rw-day{margin-top:14px}.rw-day:first-child{margin-top:0}.rw-day h2{flex-wrap:wrap}.rw-letter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.rw-letter .br-t{flex:1;min-width:180px}.rw-letter.ready{border:1px solid var(--accent)}.rw-letter.open{display:block}.rw-body{white-space:pre-wrap;line-height:1.55;margin:12px 0 0;font-size:15px}
@@ -11726,13 +11736,16 @@ function rwRange(k){ const t = todayISO(), ym = thisMonth(), long = m => monthLa
   if (k === "year") return {a: t.slice(0, 4) + "-01-01", b: t, label: t.slice(0, 4), unit: "year"};
   return {a: ym + "-01", b: t, label: long(ym), unit: "month"}; }
 function rwStats(a, b){
-  const T = [], H = [], inR = d => !!d && d >= a && d <= b, safe = f => { try { f(); } catch(e) {} }, add = (sec, ic, big, label, sub) => T.push({sec, ic, big: String(big), label, sub: sub || ""});
+  const V = {cats: [], weights: [], days: {}, got: 0, spent: 0}, T = [], H = [], inR = d => !!d && d >= a && d <= b, safe = f => { try { f(); } catch(e) {} }, add = (sec, ic, big, label, sub) => T.push({sec, ic, big: String(big), label, sub: sub || ""});
   safe(() => { const tx = S.transactions.filter(x => inR(x.date) && !x.hidden), sp = tx.filter(x => x.type === "expense"), inc = tx.filter(x => x.type === "income");
     const spent = r2(sp.reduce((s, x) => s + (Number(x.amount) || 0), 0)), got = r2(inc.reduce((s, x) => s + (Number(x.amount) || 0), 0));
     let saved = 0, paid = 0; (S.goals || []).forEach(g => (g.log || []).forEach(l => { if (inR(l.date)) { if (g.type === "debt") paid += Number(l.amount) || 0; else saved += Number(l.amount) || 0; } }));
+    V.got = got; V.spent = spent;
     if (paid > 0) { add("money", "target", money(r2(paid)), "of debt paid off"); H.push(`You paid off <b>${money(r2(paid))}</b> of debt.`); }
     if (got > spent && spent > 0) { add("money", "piggy", money(r2(got - spent)), "kept", `of ${money(got)} that came in`); H.push(`You kept <b>${money(r2(got - spent))}</b> of what came in.`); }
-    if (spent) { const by = {}; sp.forEach(x => by[x.catId] = (by[x.catId] || 0) + Number(x.amount)); const top = Object.entries(by).sort((p, q) => q[1] - p[1])[0], cat = top && ((S.categories || []).find(c => c.id === top[0]) || {}).name;
+    if (spent) { const by = {}; sp.forEach(x => by[x.catId] = (by[x.catId] || 0) + Number(x.amount));
+      V.cats = Object.entries(by).sort((p, q) => q[1] - p[1]).slice(0, 6).map(([id, amt]) => ({name: ((S.categories || []).find(c => c.id === id) || {}).name || "Other", amt: r2(amt)}));
+      const top = Object.entries(by).sort((p, q) => q[1] - p[1])[0], cat = top && ((S.categories || []).find(c => c.id === top[0]) || {}).name;
       add("money", "cash", money(spent), "spent", cat ? `Most went to ${cat}` : rpPl(sp.length, "purchase")); }
     if (saved > 0) add("money", "piggy", money(r2(saved)), "put toward goals"); });
   safe(() => { let mi = 0, gal = 0, fills = 0, svc = 0, cost = 0;
@@ -11751,7 +11764,7 @@ function rwStats(a, b){
       const bd = Object.entries(byD).map(([k, v]) => [k, v.reduce((s, y) => s + y, 0) / v.length]).sort((p, q) => q[1] - p[1])[0];
       add("health", "clock", `${Math.round(avg * 10) / 10} h`, "average sleep", bd && Object.keys(byD).length >= 3 ? `You slept best on ${["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][bd[0]]}` : rpPl(sl.length, "night") + " logged"); }
     let doses = 0; HL().meds.forEach(m => (m.taken || []).forEach(x => { if (inR(String(x).slice(0, 10))) doses++; })); if (doses) add("health", "heart", doses, doses === 1 ? "medication dose taken" : "medication doses taken");
-    const w = (Lp.weights || []).filter(x => inR(x.date)).sort((p, q) => p.date.localeCompare(q.date)); if (w.length > 1) { const dl = Math.round((w[w.length - 1].lb - w[0].lb) * 10) / 10; if (dl) add("health", "scale", `${dl > 0 ? "+" : ""}${dl} lb`, "weight change", `${w[0].lb} to ${w[w.length - 1].lb} lb`); }
+    const w = (Lp.weights || []).filter(x => inR(x.date)).sort((p, q) => p.date.localeCompare(q.date)); if (w.length > 1) { const dl = Math.round((w[w.length - 1].lb - w[0].lb) * 10) / 10; if (dl) { add("health", "scale", `${dl > 0 ? "+" : ""}${dl} lb`, "weight change", `${w[0].lb} to ${w[w.length - 1].lb} lb`); T[T.length - 1].spark = w.map(x => Number(x.lb)); } }
     const fd = Object.keys(Lp.log || {}).filter(inR).length; if (fd) add("health", "groceries", fd, fd === 1 ? "day of meals logged" : "days of meals logged"); });
   safe(() => { const S1 = LN().sessions.filter(x => inR(x.date)), m = S1.reduce((s, x) => s + (Number(x.mins) || 0), 0);
     if (m) { add("grow", "book", plFmt(m), "of study", rpPl(S1.length, "session")); if (m >= 120) H.push(`You studied for <b>${plFmt(m)}</b>.`); } });
@@ -11763,14 +11776,35 @@ function rwStats(a, b){
     if (bd) add("people", "gift", bd, bd === 1 ? "birthday" : "birthdays", "among your people"); });
   safe(() => { const C = CR().certs.filter(c => inR(c.earned)); if (C.length) { add("work", "target", C.length, C.length === 1 ? "credential earned or renewed" : "credentials earned or renewed", C.map(c => c.name).join(", ")); H.push(`You earned <b>${esc(C[0].name)}</b>${C.length > 1 ? ` and ${rpPl(C.length - 1, "more")}` : ""}.`); } });
   safe(() => { const t = todayISO(), Tr = PN().trips.filter(x => x.start && x.start <= b && (x.end || x.start) >= a && x.start <= t); if (Tr.length) add("plans", "plane", Tr.length, Tr.length === 1 ? "trip" : "trips", Tr.map(x => x.name).join(", ")); });
-  return {tiles: T, lines: H};
+  safe(() => { const A = V.days, hit = d => { if (inR(d)) A[d] = (A[d] || 0) + 1; };
+    S.transactions.forEach(x => { if (!x.hidden) hit(x.date); }); Object.keys(LP().done || {}).forEach(hit); Object.keys(LP().log || {}).forEach(hit);
+    LN().sessions.forEach(x => hit(x.date)); PL().sessions.forEach(x => hit(x.date)); });
+  return {tiles: T, lines: H, viz: V};
 }
+const RW_COL = ["var(--accent)", "#5fb3a1", "#8a8fd6", "#d98f8f", "#cbb36b", "#7aa7d9"];
+const RW_SEC_COL = {money: "#5fb3a1", car: "var(--accent)", home: "#8a8fd6", health: "#d98f8f", grow: "#cbb36b", people: "#7aa7d9", work: "#5fb3a1", plans: "#8a8fd6"};
+function rwRing(p, big, small){ const r = 48, c = 2 * Math.PI * r, d = Math.max(0, Math.min(1, p)) * c;
+  return `<div class="rw-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="rw-rt"/><circle cx="60" cy="60" r="${r}" class="rw-rf" stroke-dasharray="${d.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div><b>${big}</b><span>${small}</span></div></div>`; }
+function rwSpark(v){ if (!v || v.length < 2) return ""; const mn = Math.min(...v), mx = Math.max(...v), rg = mx - mn || 1;
+  return `<svg class="rw-sp" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map((y, i) => `${(i / (v.length - 1) * 100).toFixed(1)},${(26 - (y - mn) / rg * 24).toFixed(1)}`).join(" ")}"/></svg>`; }
+function rwCatsHTML(V){ if (!V.cats.length) return ""; const tot = V.cats.reduce((a, c) => a + c.amt, 0) || 1;
+  return `<div class="card rw-vc"><h3 class="rw-vt">Where it went</h3><div class="rw-stack">${V.cats.map((c, i) => `<i style="width:${(c.amt / tot * 100).toFixed(1)}%;background:${RW_COL[i % RW_COL.length]}" title="${esc(c.name)}"></i>`).join("")}</div>`
+    + V.cats.map((c, i) => `<div class="rw-bar"><span class="rw-bn"><u style="background:${RW_COL[i % RW_COL.length]}"></u>${esc(c.name)}</span><span class="rw-bv">${money(c.amt)}</span></div>`).join("") + `</div>`; }
+function rwActHTML(R, V){ const A = V.days, ks = Object.keys(A); if (!ks.length) return "";
+  if (R.unit === "year") { const M = Array(12).fill(0); ks.forEach(d => M[+d.slice(5, 7) - 1] += A[d]); const mx = Math.max(...M, 1);
+    return `<div class="card rw-vc"><h3 class="rw-vt">Your busiest months</h3><div class="rw-act rwyr">${M.map((n, i) => `<span title="${n} entries"><i style="height:${Math.max(n ? 6 : 0, Math.round(n / mx * 100))}%"></i><em>${"JFMAMJJASOND"[i]}</em></span>`).join("")}</div></div>`; }
+  const ym = R.a.slice(0, 7), nd = daysInMonth(ym), mx = Math.max(...Object.values(A), 1); let h = "";
+  for (let i = 1; i <= nd; i++) { const d = `${ym}-${pad(i)}`, n = A[d] || 0; h += `<span class="lv${n ? Math.min(4, 1 + Math.floor(n / mx * 3.99)) : 0}${d > R.b ? " fut" : ""}" title="${d}: ${n} logged">${i}</span>`; }
+  return `<div class="card rw-vc"><h3 class="rw-vt">Days you showed up <small>${ks.length} of ${R.unit === "month" && R.b < `${ym}-${pad(nd)}` ? +R.b.slice(8) : nd}</small></h3><div class="rw-act rwmo">${h}</div></div>`; }
 function rwStoryHTML(){
   const R = rwRange(rwPer), st = rwStats(R.a, R.b);
   const seg = `<div class="seg st-theme rw-per" role="group" aria-label="Time period">${[["month", "This month"], ["last", "Last month"], ["year", "This year"]].map(([k, l]) => `<button type="button" class="${rwPer === k ? "on" : ""}" data-act="rwPer" data-id="${k}" aria-pressed="${rwPer === k}">${l}</button>`).join("")}</div>`;
   if (!st.tiles.length) return seg + `<div class="card empty" style="margin-top:14px">Not much logged for ${esc(R.label)} yet. As you log spending, gas, habits, study and time with people, your story fills in here.</div>`;
-  return seg + `<div class="card rw-hero"><span class="rw-k">Your ${R.unit} in Vestige</span><h2>${esc(R.label)}</h2>${st.lines.slice(0, 3).map(l => `<p>${l}</p>`).join("") || `<p>Here's what you logged.</p>`}</div>`
-    + RW_SECS.filter(s => st.tiles.some(x => x.sec === s[0])).map(([k, l]) => `<h3 class="rw-sec">${l}</h3><div class="rw-grid">${st.tiles.filter(x => x.sec === k).map(x => `<div class="card rw-tile"><span class="br-i">${icon(x.ic, "i")}</span><b>${esc(x.big)}</b><span class="rw-l">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</div>`).join("")}</div>`).join("");
+  const V = st.viz, kept = V.got > V.spent && V.spent > 0 ? rwRing((V.got - V.spent) / V.got, Math.round((V.got - V.spent) / V.got * 100) + "%", "kept") : "";
+  const vz = rwCatsHTML(V) + rwActHTML(R, V);
+  return seg + `<div class="card rw-hero"><div class="rw-ht"><span class="rw-k">Your ${R.unit} in Vestige</span><h2>${esc(R.label)}</h2>${st.lines.slice(0, 3).map(l => `<p>${l}</p>`).join("") || `<p>Here's what you logged.</p>`}</div>${kept}</div>`
+    + (vz ? `<div class="rw-viz">${vz}</div>` : "")
+    + RW_SECS.filter(s => st.tiles.some(x => x.sec === s[0])).map(([k, l]) => `<h3 class="rw-sec">${l}</h3><div class="rw-grid">${st.tiles.filter(x => x.sec === k).map(x => `<div class="card rw-tile" style="--tc:${RW_SEC_COL[x.sec] || "var(--accent)"}"><span class="br-i">${icon(x.ic, "i")}</span><b>${esc(x.big)}</b><span class="rw-l">${esc(x.label)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}${rwSpark(x.spark)}</div>`).join("")}</div>`).join("");
 }
 function rwMemories(){
   const t = todayISO(), want = new Map(), out = {}, safe = f => { try { f(); } catch(e) {} };
