@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-GDX9RBUckHKI/+SOW/tFqNK+AXe80mdT5zKmcgWwvxU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="64b9be9f6da5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XddJuYpEPKCbF863VaDbp2AKHRWf7heCqvZolTjHXbA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6853c17256e2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1380,6 +1380,13 @@ tr.pausedrow td b{color:var(--muted)}
 .avm-list button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;font-size:14px}
 .avm-list button:hover,.avm-list button:focus-visible{background:var(--hover)}
 .avm-list svg.i{width:18px;height:18px;color:var(--muted)} .avm-list span{flex:1} .avm-list em{font-style:normal;font-size:12px;color:var(--muted)}
+.avm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.avm-grid button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);transition:border-color .15s,background .15s}
+.avm-grid button:hover,.avm-grid button:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel-2))}
+.avm-grid svg.i{width:20px;height:20px;color:var(--accent);margin-bottom:6px}.avm-grid b{font-size:14px}.avm-grid small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.avm-util{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding-top:10px}
+.avm-util button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:10px;font-size:11.5px;text-align:center;color:var(--muted)}
+.avm-util button:hover,.avm-util button:focus-visible{background:var(--hover);color:var(--ink)}.avm-util button.on{color:var(--accent)}.avm-util svg.i{width:18px;height:18px}
 .avm-theme{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
 .avm-theme button{all:unset;cursor:pointer;text-align:center;padding:6px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
 .avm-theme button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -8078,23 +8085,25 @@ function avMenuHTML(){
   const people = allProfiles();
   return `<div class="avm-head"><i class="av-i" style="background:${esc(profileColor(ACTIVE))}">${esc((activeName() || "M").slice(0, 1).toUpperCase())}</i><div><b>${esc(activeName() || "Me")}</b><span>${people.length > 1 ? `${people.length} people in this save file` : "Just you"}</span></div><button type="button" class="btn small" data-act="avPeople">${people.length > 1 ? "Switch" : "Add partner"}</button></div>
     <div class="avm-file">${fileChipHTML()}</div>
-    <div class="avm-list">
-      <button type="button" data-act="avGo" data-id="plans">${icon("calendar", "i")}<span>Plans</span><em>Calendar, trips, dreams</em></button>
-      <button type="button" data-act="avGo" data-id="ripple">${icon("ripple", "i")}<span>Ripple</span><em>See how a plan touches everything</em></button>
-      <button type="button" data-act="avGo" data-id="rewind">${icon("rewind", "i")}<span>Rewind</span><em>Your month, on this day, letters</em></button>
-      <button type="button" data-act="avGo" data-id="vault">${icon("lock", "i")}<span>Vault</span><em>Locked documents and expiry dates</em></button>
-      <button type="button" data-act="avGo" data-id="people">${icon("people", "i")}<span>People</span><em>Birthdays, keeping in touch, gifts</em></button>
-      <button type="button" data-act="avGo" data-id="play">${icon("game", "i")}<span>Play</span><em>Goals, sessions, projects</em></button>
-      <button type="button" data-act="avGo" data-id="career">${icon("target", "i")}<span>Career</span><em>Credentials and key dates</em></button>
-      <button type="button" data-act="avGo" data-id="garage">${icon("car", "i")}<span>Garage</span><em>Cars, service, receipts</em></button>
-      <button type="button" data-act="avGo" data-id="household">${icon("shield", "i")}<span>Household</span><em>Maintenance, lists, projects</em></button>
-      ${ROOT().lifeOff ? "" : `<button type="button" data-act="avGo" data-id="lifetoday">${icon("sun", "i")}<span>Life</span><em>Food, meals, habits</em></button>`}
-      <button type="button" data-act="avPrivacy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>${priv ? "Show amounts" : "Hide amounts"}</span><em>${priv ? "On" : ""}</em></button>
-      ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install Vestige</span><em>${installEvt ? "Ready" : ""}</em></button>`}
-      <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Phone notifications</span></button>
+    <div class="avm-grid">
+      <button type="button" data-act="avGo" data-id="plans">${icon("calendar", "i")}<b>Plans</b><small>Calendar and trips</small></button>
+      <button type="button" data-act="avGo" data-id="ripple">${icon("ripple", "i")}<b>Ripple</b><small>What a plan touches</small></button>
+      <button type="button" data-act="avGo" data-id="rewind">${icon("rewind", "i")}<b>Rewind</b><small>Your month and year</small></button>
+      <button type="button" data-act="avGo" data-id="vault">${icon("lock", "i")}<b>Vault</b><small>Locked documents</small></button>
+      <button type="button" data-act="avGo" data-id="people">${icon("people", "i")}<b>People</b><small>Birthdays and gifts</small></button>
+      <button type="button" data-act="avGo" data-id="play">${icon("game", "i")}<b>Play</b><small>Goals and sessions</small></button>
+      <button type="button" data-act="avGo" data-id="career">${icon("target", "i")}<b>Career</b><small>Credentials and dates</small></button>
+      <button type="button" data-act="avGo" data-id="garage">${icon("car", "i")}<b>Garage</b><small>Cars and service</small></button>
+      <button type="button" data-act="avGo" data-id="household">${icon("shield", "i")}<b>Household</b><small>Upkeep and lists</small></button>
+      ${ROOT().lifeOff ? "" : `<button type="button" data-act="avGo" data-id="lifetoday">${icon("sun", "i")}<b>Life</b><small>Food, meals, habits</small></button>`}
+    </div>
+    <div class="avm-util">
+      <button type="button" data-act="avPrivacy" class="${priv ? "on" : ""}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>${priv ? "Show amounts" : "Hide amounts"}</span></button>
+      ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install</span></button>`}
+      <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
-      <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span><em>${APP_VERSION}</em></button>
-      <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings and backups</span></button>
+      <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span></button>
+      <button type="button" data-act="avGo" data-id="settings">${icon("gear", "i")}<span>Settings</span></button>
     </div>
     <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:linear-gradient(135deg,${P.sw[0]} 50%,${accentFor(k)} 50%)" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}<span class="avm-sep" aria-hidden="true"></span>${Object.entries(ACCENTS).map(([k, A]) => `<button type="button" data-accent-set="${k}" class="acc-dot ${curAccent() === k ? "on" : ""}" style="background:linear-gradient(135deg,${A.sw[0]} 50%,${A.sw[1]} 50%)" title="${A.name} accent" aria-label="${A.name} accent"></button>`).join("")}</div>`;
 }
