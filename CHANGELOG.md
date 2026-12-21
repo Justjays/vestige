@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.60 — Dec 21, 2026 · Find missing transactions
+- Find missing transactions, next to Sync now, asks your bank for the last 30 days again and tells you what it sent. Ones you already have are skipped.
+
 ## 0.9.59 — Dec 21, 2026 · Bank sync key fix
 - Your bank sync key stays out of backup files even if another of your devices is still on an older version.
 
