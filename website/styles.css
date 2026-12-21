@@ -52,7 +52,14 @@ img{max-width:100%;height:auto}
 
 /* ---- added: window-size scaling + Security & privacy pages ---- */
 .wrap{max-width:1240px;padding:0 clamp(20px,4vw,48px)}
-@media (min-width:1600px){.wrap{max-width:1360px}}
+/* big screens: scale the whole page up so it fills the window instead of leaving wide empty edges */
+@media (min-width:1600px){body{zoom:1.12}}
+@media (min-width:1800px){body{zoom:1.24}}
+@media (min-width:2000px){body{zoom:1.36}}
+@media (min-width:2250px){body{zoom:1.5}}
+@media (min-width:2550px){body{zoom:1.68}}
+@media (min-width:2900px){body{zoom:1.9}}
+@media (min-width:3400px){body{zoom:2.2}}
 /* headings and big numbers grow and shrink smoothly with the window */
 h1[style*="font-size: 68px"]{font-size:clamp(40px,6.2vw,68px)!important;letter-spacing:clamp(-2.5px,-.18vw,-1px)!important}
 h1[style*="font-size: 60px"]{font-size:clamp(38px,5.6vw,60px)!important;letter-spacing:clamp(-2px,-.16vw,-1px)!important}
