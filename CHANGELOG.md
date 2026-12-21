@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.55 — Dec 21, 2026 · Colors to match the website
+- Vestige now wears the same colors as vestige.help: midnight navy, bright ember, teal and dusk.
+- Main buttons are ember. Other buttons are navy with a thin outline and easier to read.
+- Late and past due are a pinker red, so they never look like a button.
+- The other colors in Settings, App & display still work and sit on the same navy.
+
 ## 0.9.54 — Dec 21, 2026 · A simpler start
 - Vestige opens with one question: what do you want help with first? Pick Recipes, Money, Home and car, or Everything, and you go straight there.
 - Every section stays in the menu. Money questions wait until you open Money.
