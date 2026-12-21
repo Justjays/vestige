@@ -4,6 +4,13 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.57 — Dec 21, 2026 · One look for every top bar
+- Every page with a bar across the top now uses the same look: an icon over a word, with an ember outline on where you are.
+- Settings, Vault, the accounts on Transactions, and the section bar on phones all got it.
+- Each tab has an icon that fits its page: a wrench for Maintenance, a moon for Tonight, a car for each car.
+- On a phone, Settings shows all eight sections at once instead of a row you had to scroll.
+- In the Vault, Lock now sits in the bar with your items and emergency sheet.
+
 ## 0.9.56 — Dec 21, 2026 · Colors to match the website
 - Vestige now wears the same colors as vestige.help: midnight navy, bright ember, teal and dusk.
 - Main buttons are ember. Other buttons are navy with a thin outline and easier to read.
