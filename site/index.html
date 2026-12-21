@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-EnWRM4XDZKdJWlgQmlJ7/qH14WCud1lTDCLwI8yVEP0=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="33efaa968382">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-D96SZhepjkqYjTTWdIUU3Wr2QLzf2XVdmI8H5NOs5PU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="f11ffe0783f5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14791,7 +14791,7 @@ Object.assign(views, {
   },
   security(){
     const shot = (img, name, grade, what, alt) => `<figure class="card sec-shot"><figcaption><span class="sec-grade">${grade}</span><span><b>${name}</b><small>${what}</small></span></figcaption>
-      <a href="security/${img}.webp" target="_blank" rel="noopener" aria-label="Open the full ${esc(name)} result"><img src="security/${img}.webp" alt="${esc(alt)}" width="${img === "observatory" ? 756 : 966}" height="${img === "observatory" ? 713 : 626}" loading="lazy" decoding="async"></a></figure>`;
+      <a href="security/${img}.webp" target="_blank" rel="noopener" aria-label="Open the full ${esc(name)} result"><img src="security/${img}.webp" alt="${esc(alt)}" width="${img === "observatory" ? 756 : 966}" height="${img === "observatory" ? 713 : 832}" loading="lazy" decoding="async"></a></figure>`;
     const grp = (title, items) => `<div class="card ab-text sec-grp"><h4>${title}</h4><ul>${items.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
     return `<div class="card ab-hero sec-hero"><span class="sec-ico">${icon("shield")}</span>
         <div><h2>Private by design</h2><p class="note" style="margin:2px 0 0">What protects your data, how it's tested, and what outside scanners found.</p></div></div>
