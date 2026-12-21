@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.52 — Dec 21, 2026 · Home opens properly again
+- Home no longer shows "This page couldn't load" when you first open Vestige. Your data was never affected.
+
 ## 0.9.51 — Dec 21, 2026 · A new home at app.vestige.help
 - Vestige now lives at app.vestige.help. The old address still works for now.
 - Each address keeps its own data. To move, save a backup at the old address and open it at the new one.

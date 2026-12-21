@@ -235,6 +235,13 @@ async def main():
             print(f"  {'pass' if ok else 'FAIL'}  {name}" + ("" if ok else f"\n        {json.dumps(detail, default=str)[:400]}"))
             await pg.close()
 
+        print("Home draws on a fresh open")
+        pg, errs = await fresh(390, 844)
+        await pg.evaluate("S.setupDone = true; view = 'dashboard'; save();"); await pg.wait_for_timeout(500)
+        await pg.reload(); await pg.wait_for_timeout(1500)
+        t = await pg.evaluate("document.querySelector('#view').innerText")
+        good = len(t) > 150 and "couldn't load" not in t and not errs; failed += 0 if good else 1
+        print(f"  {'pass' if good else 'FAIL'}  Home loads after closing and reopening"); await pg.close()
         print("Every Labs tool and its new home opens without errors")
         homes = ["dashboard", "reports", "bills", "goals", "budget", "lifetoday", "lifefood", "lifehabits", "lifeimport", "lifecalc", "lifecosts", "lifepantry", "lifesaved", "lifeburn", "lifekind", "lifeweek", "liferecipes", "lifelabs", "lifegoals"]
         for w, h, label in [(1400, 900, "computer"), (390, 844, "phone")]:
