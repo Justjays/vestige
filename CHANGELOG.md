@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.43 — Dec 20, 2026 · Sync fix
+- Goals no longer fails without a current pay period, which made sync refuse a copy as damaged.
+
 ## 0.9.42 — Dec 20, 2026 · Bank sync
 - Optional paid bank sync (early): connect a bank through Plaid; new transactions wait in To review.
 
