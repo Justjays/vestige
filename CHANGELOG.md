@@ -4,6 +4,13 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.58 — Dec 21, 2026 · Faster bank sync
+- Sync now has your bank checked right then, instead of only picking up what was already waiting. Up to once every 15 minutes.
+- Vestige also syncs on its own every 30 minutes while it's open, instead of every 4 hours.
+- Unlocking only asks for your key. No more server address.
+- Unlock one device and the others you sync with unlock too.
+- After you sign in to your bank, Vestige notices when you come back.
+
 ## 0.9.57 — Dec 21, 2026 · One look for every top bar
 - Every page with a bar across the top now uses the same look: an icon over a word, with an ember outline on where you are.
 - Settings, Vault, the accounts on Transactions, and the section bar on phones all got it.
