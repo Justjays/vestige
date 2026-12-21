@@ -11,6 +11,7 @@ Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for whe
 - Used Vestige before? I already use Vestige opens your save file or pairs with your other device.
 - Until your money is set up, Home shows ways to start instead of an empty balance.
 - With no recipes yet, the paste box is right on the Recipes page.
+- Previewing sample data now sets recipes, cars and other non-money entries aside safely too.
 
 ## 0.9.53 — Dec 21, 2026 · Recipe links just work
 - Saving a recipe from a link needs no setup. Paste the link and it's saved.
