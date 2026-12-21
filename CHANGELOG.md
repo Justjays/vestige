@@ -4,7 +4,11 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.55 — Dec 21, 2026 · Save recipes from Safari
+## 0.9.55 — Dec 21, 2026 · New colors, and recipes from Safari
+- Vestige now wears the same colors as vestige.help: midnight navy, bright ember, teal and dusk.
+- Main buttons are ember. Other buttons are navy with a thin outline and easier to read.
+- Late and past due are a pinker red, so they never look like a button.
+- The other colors in Settings, App & display still work and sit on the same navy.
 - Some sites, like Allrecipes, block recipe links. Now your iPhone can read the recipe from the page you have open in Safari.
 - Set up the Save to Vestige shortcut once, under From a link. Then tap Share, Save to Vestige, and paste.
 - It saves just like a link does: category, servings, time, ingredients, steps, the link back, and calories when the site lists them.
