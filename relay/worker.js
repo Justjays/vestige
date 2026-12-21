@@ -132,7 +132,7 @@ async function encrypt(sub, text) {   // aes128gcm content coding, one record
 async function sendPush(env, sub, msg) {
   const { pub, key } = await vapid(env), aud = new URL(sub.endpoint).origin;
   const head = b64u(te(JSON.stringify({ typ: "JWT", alg: "ES256" })));
-  const claims = b64u(te(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.VAPID_SUBJECT || "https://github.com/Justjays/rampart" })));
+  const claims = b64u(te(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.VAPID_SUBJECT || "https://github.com/Justjays/vestige" })));
   const sig = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, te(head + "." + claims)));
   const r = await fetch(sub.endpoint, { method: "POST", body: await encrypt(sub, JSON.stringify(msg)), headers: {
     Authorization: `vapid t=${head}.${claims}.${sig}, k=${pub}`, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "43200", Urgency: "normal" } });
@@ -278,7 +278,7 @@ async function recipeFromLink(req) {
   let u = okUrl(body && body.url); if (!u) return reply({ error: "url" }, 400);
   let res;
   for (let hop = 0; hop < 5; hop++) {   // follow redirects by hand, checking every address on the way
-    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; VestigeRecipe/1.0; +https://github.com/Justjays/rampart)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
+    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; VestigeRecipe/1.0; +https://github.com/Justjays/vestige)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
     catch (e) { return reply({ error: "site" }, 502); }
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) { const nu = okUrl(new URL(res.headers.get("location"), u).href); if (!nu) return reply({ error: "url" }, 400); u = nu; continue; }
     break;
@@ -303,7 +303,7 @@ export default {
     const p = path.match(/^\/v1\/push\/([0-9a-f]{32})(\/test)?$/);
     if (p) return env.PUSH.get(env.PUSH.idFromName(p[1])).fetch(req);
     const m = path.match(/^\/v1\/box\/([0-9a-f]{32})$/);
-    if (!m) return reply({ ok: true, app: "rampart-relay" }, new URL(req.url).pathname === "/" ? 200 : 404);
+    if (!m) return reply({ ok: true, app: "vestige-relay" }, new URL(req.url).pathname === "/" ? 200 : 404);
     return env.BOX.get(env.BOX.idFromName(m[1])).fetch(req);
   },
 };

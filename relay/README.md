@@ -36,7 +36,7 @@ You set this up once, which takes about 10 minutes. It runs on Cloudflare's free
    https://rampart-relay.YOUR-NAME.workers.dev
    ```
 
-   That's your relay address. Open it in a browser. You should see `{"ok":true,"app":"rampart-relay"}`.
+   That's your relay address. Open it in a browser. You should see `{"ok":true,"app":"vestige-relay"}`.
 
 4. In Vestige on your Mac, go to **Settings → Save & backup → Sync between devices**, paste the relay address, and tap **Turn on sync**. Vestige shows a 16-character pairing phrase.
 

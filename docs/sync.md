@@ -31,7 +31,7 @@ Then:
    npx wrangler deploy
    ```
    When it finishes, it prints your relay address, something like `https://rampart-relay.YOUR-NAME.workers.dev`.
-4. Open that address in a browser. You should see `{"ok":true,"app":"rampart-relay"}`.
+4. Open that address in a browser. You should see `{"ok":true,"app":"vestige-relay"}`.
 
 The relay runs on Cloudflare's free plan. A couple of people syncing a few devices use a tiny fraction of the free allowance.
 

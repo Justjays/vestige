@@ -43,7 +43,7 @@ Only Chrome and Edge on a computer let a web app keep a file up to date. On iPho
 ## Sync
 
 **"Check your internet connection."**
-Your device couldn't reach the relay. Check you're online, and that the relay address is exactly right (open it in a browser: it should say `{"ok":true,"app":"rampart-relay"}`).
+Your device couldn't reach the relay. Check you're online, and that the relay address is exactly right (open it in a browser: it should say `{"ok":true,"app":"vestige-relay"}`).
 
 **"That phrase doesn't match this mailbox."**
 Check that both devices use the **same relay address** and that the phrase is typed exactly (letters and numbers, dashes optional). If you made a new phrase on one device, the old phrase no longer works anywhere.
