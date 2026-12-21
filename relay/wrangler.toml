@@ -1,9 +1,21 @@
 name = "rampart-relay"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true   # keep the workers.dev address working next to any custom domain
 
 [vars]
 MAX_BOXES = "8"   # most mailboxes this relay will hold; each paired set of devices uses one
+
+# Recipe links: at most this many a minute from one visitor, and from everyone together (counted per Cloudflare location)
+[[ratelimits]]
+name = "RECIPE_ONE"
+namespace_id = "4101"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "RECIPE_ALL"
+namespace_id = "4102"
+simple = { limit = 600, period = 60 }
 
 [[durable_objects.bindings]]
 name = "BOX"

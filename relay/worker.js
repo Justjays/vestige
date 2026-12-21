@@ -273,12 +273,15 @@ async function readCapped(res) {
   const all = new Uint8Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
   return new TextDecoder().decode(all);
 }
-async function recipeFromLink(req) {
+async function recipeFromLink(req, env) {
+  // Busy limits (wrangler.toml, ratelimits): one per visitor address, one for everybody. Cloudflare counts them; nothing is saved here.
+  const ip = req.headers.get("cf-connecting-ip") || "unknown";
+  for (const [lim, key] of [[env.RECIPE_ONE, ip], [env.RECIPE_ALL, "all"]]) if (lim && !(await lim.limit({ key })).success) return reply({ error: "busy" }, 429, { "retry-after": "60" });
   let body; try { body = await req.json(); } catch (e) { return reply({ error: "format" }, 400); }
   let u = okUrl(body && body.url); if (!u) return reply({ error: "url" }, 400);
   let res;
   for (let hop = 0; hop < 5; hop++) {   // follow redirects by hand, checking every address on the way
-    try { res = await fetch(u.href, { redirect: "manual", headers: { "user-agent": "Mozilla/5.0 (compatible; VestigeRecipe/1.0; +https://github.com/Justjays/vestige)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
+    try { res = await fetch(u.href, { redirect: "manual", signal: AbortSignal.timeout(12000), headers: { "user-agent": "Mozilla/5.0 (compatible; VestigeRecipe/1.0; +https://github.com/Justjays/vestige)", accept: "text/html,application/xhtml+xml", "accept-language": "en-US,en;q=0.8" }, cf: { cacheTtl: 3600 } }); }
     catch (e) { return reply({ error: "site" }, 502); }
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) { const nu = okUrl(new URL(res.headers.get("location"), u).href); if (!nu) return reply({ error: "url" }, 400); u = nu; continue; }
     break;
@@ -299,7 +302,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const path = new URL(req.url).pathname;
     if (path === "/v1/push-key") return reply({ key: (await vapid(env)).pub });
-    if (path === "/v1/recipe") return req.method === "POST" ? recipeFromLink(req) : reply({ error: "method" }, 405);
+    if (path === "/v1/recipe") return req.method === "POST" ? recipeFromLink(req, env) : reply({ error: "method" }, 405);
     const p = path.match(/^\/v1\/push\/([0-9a-f]{32})(\/test)?$/);
     if (p) return env.PUSH.get(env.PUSH.idFromName(p[1])).fetch(req);
     const m = path.match(/^\/v1\/box\/([0-9a-f]{32})$/);

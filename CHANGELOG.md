@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.53 — Dec 21, 2026 · Recipe links just work
+- Saving a recipe from a link needs no setup. Paste the link and it's saved.
+- Recipe links have nothing to do with syncing your devices, and the app no longer says they do. See How links work under the paste box.
+- If you're offline, Vestige says so and lets you paste the recipe's text instead.
+- Run your own server? Pick it under How links work, Advanced.
+
 ## 0.9.52 — Dec 21, 2026 · Home opens properly again
 - Home no longer shows "This page couldn't load" when you first open Vestige. Your data was never affected.
 

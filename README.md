@@ -101,7 +101,7 @@ All pictures use Vestige's built-in sample family, not anyone's real data.
 - Vestige never asks for your bank login. You add transactions yourself or import a file you downloaded from your bank.
 - Nothing is sent anywhere unless you switch it on:
   - **Sync** between your own devices sends a **locked (encrypted) copy** through a relay that **you** set up. The key to unlock it never leaves your devices.
-  - **Barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to your own relay.
+  - **Barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to Vestige's recipe reader (or your own server, if you run one).
 
 See [Data and privacy](docs/data-and-privacy.md) for the details.
 

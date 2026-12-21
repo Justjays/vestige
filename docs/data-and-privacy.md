@@ -44,7 +44,7 @@ Vestige opens save files and backups made by every earlier version, so nothing y
 
 - It never asks for your bank username or password, and never connects to your bank. Bank transactions come in only when you import a file you downloaded yourself.
 - It has no analytics, no ads and no tracking.
-- It never sends your data anywhere, except the optional sync below.
+- It never sends your data anywhere, except the optional sync below. **Recipes from a link** send only that link to Vestige's recipe reader, which opens the page and sends back the recipe. It keeps no record of which recipes you save.
 
 ## What sync sends (only if you turn it on)
 

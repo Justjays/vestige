@@ -21,4 +21,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: relay
+          wranglerVersion: "4.176.2"   # rate limits need 4.36 or newer
           command: deploy
