@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.49 — Dec 21, 2026 · A new About page
+- Rewrote the maker's story and updated the notes on your data.
+
 ## 0.9.48 — Dec 20, 2026 · Transactions like Bills
 - Transactions is laid out like Bills, in one list with the newest first.
 - Rows match Bills, with Edit, Hide and Delete on each one.
