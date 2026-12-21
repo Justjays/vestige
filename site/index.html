@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-izEwdUjACl4emRgMsE51NWJNgGLVcHu8hQt3PFdAzEM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="0dac5fa50b48">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-EnWRM4XDZKdJWlgQmlJ7/qH14WCud1lTDCLwI8yVEP0=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="33efaa968382">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14791,15 +14791,15 @@ Object.assign(views, {
   },
   security(){
     const shot = (img, name, grade, what, alt) => `<figure class="card sec-shot"><figcaption><span class="sec-grade">${grade}</span><span><b>${name}</b><small>${what}</small></span></figcaption>
-      <a href="security/${img}.webp" target="_blank" rel="noopener" aria-label="Open the full ${esc(name)} result"><img src="security/${img}.webp" alt="${esc(alt)}" width="1000" height="${img === "observatory" ? 873 : 812}" loading="lazy" decoding="async"></a></figure>`;
+      <a href="security/${img}.webp" target="_blank" rel="noopener" aria-label="Open the full ${esc(name)} result"><img src="security/${img}.webp" alt="${esc(alt)}" width="${img === "observatory" ? 756 : 966}" height="${img === "observatory" ? 713 : 626}" loading="lazy" decoding="async"></a></figure>`;
     const grp = (title, items) => `<div class="card ab-text sec-grp"><h4>${title}</h4><ul>${items.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
     return `<div class="card ab-hero sec-hero"><span class="sec-ico">${icon("shield")}</span>
         <div><h2>Private by design</h2><p class="note" style="margin:2px 0 0">What protects your data, how it's tested, and what outside scanners found.</p></div></div>
       <div class="card sec-status"><b>Early days, and upfront about it.</b><p>Vestige is a few weeks old and was built largely with AI. It has <b>not</b> had an independent security audit yet. Everything below is how it's designed and tested, not a guarantee. Know this stuff? A second set of eyes is always welcome. See <a href="https://github.com/Justjays/vestige/security" target="_blank" rel="noopener">Report a problem</a> at the bottom.</p></div>
       ${pnSection("Independent checks")}
       <div class="sec-shots">
-        ${shot("securityheaders", "securityheaders.com", "A+", "Dec 5, 2026 · all 6 security headers present", "securityheaders.com report for Vestige, run at the app's earlier address: grade A+, with Strict-Transport-Security, Content-Security-Policy, Permissions-Policy, Referrer-Policy, X-Content-Type-Options and X-Frame-Options all present")}
-        ${shot("observatory", "Mozilla Observatory", "A+", "Dec 5, 2026 · 135/100, 12 of 12 tests passed", "Mozilla Observatory scan of Vestige, run at the app's earlier address: grade A+, score 135 out of 100, 12 of 12 tests passed")}
+        ${shot("securityheaders", "securityheaders.com", "A+", "Dec 21, 2026 · all 6 security headers present", "securityheaders.com report for app.vestige.help: grade A+, with Strict-Transport-Security, Content-Security-Policy, Permissions-Policy, Referrer-Policy, X-Content-Type-Options and X-Frame-Options all present")}
+        ${shot("observatory", "Mozilla Observatory", "A+", "Dec 21, 2026 · 135/100, 12 of 12 tests passed", "Mozilla Observatory scan of app.vestige.help: grade A+, score 135 out of 100, 12 of 12 tests passed")}
       </div>
       <div class="card ab-text sec-more"><p><b>GitHub CodeQL</b> scans Vestige's code for security mistakes on every change, plus once a week.</p><p><b>First scan (Dec 5, 2026):</b> 16 possible issues flagged, all reviewed and fixed the same day. Three were real gaps: a tampered backup could slip extra markup into a profile color, two filter menus trusted their values, and one menu copied page markup. The security policy would have blocked any script in each case, but all three are closed now. The other 13 were already safe and were rewritten so the scanner can prove it: text escaping, how pairing phrases are drawn (every letter was already equally likely), Patch notes search, and the build check.</p><p><b>Private reporting</b> is on, so anyone can flag a problem to the maintainer before it goes public.</p></div>
       ${pnSection("What's in place")}
