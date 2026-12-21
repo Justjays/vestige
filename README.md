@@ -26,7 +26,7 @@ Every good budgeting app I tried started out helpful and then put the features t
 
 ## What's inside
 
-Everything lives in one app and one save file. The sidebar has five areas and opens one at a time:
+Everything lives in one app and one save file. The sidebar is grouped like this:
 
 **Home**
 - **Home:** what's in checking and savings, what's due before payday, what's free to spend, and anything that needs you today.
