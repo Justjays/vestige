@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.42 — Dec 20, 2026 · Bank sync
+- Optional paid bank sync (early): connect a bank through Plaid; new transactions wait in To review.
+
+## 0.9.41 — Dec 20, 2026 · Choose what Vestige shows
+- Settings, Sections: hide any part of Vestige you don't use.
+
 ## 0.9.40 — Dec 20, 2026 · Phone tabs and sample Net worth
 - Phone bottom bar matches the new groups: Home, Money, You and More; More lists Plans, Rewind, Home and Growth pages.
 - Sample data: Net worth no longer counts the sample loans and card twice.
