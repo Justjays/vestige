@@ -9,6 +9,9 @@ Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for whe
 - Recipe links have nothing to do with syncing your devices, and the app no longer says they do. See How links work under the paste box.
 - If you're offline, Vestige says so and lets you paste the recipe's text instead.
 - Run your own server? Pick it under How links work, Advanced.
+- Sync's inner labels now carry the Vestige name. Devices that are already paired move over by themselves the next time they open.
+- Pairing a new device? Open Vestige on your other device first so it can update.
+- Recipes, journal, habits, garage and other non-money entries now count as data worth protecting: you get the reminder to save a copy, and a warning before pairing replaces what's on this device.
 
 ## 0.9.52 — Dec 21, 2026 · Home opens properly again
 - Home no longer shows "This page couldn't load" when you first open Vestige. Your data was never affected.

@@ -2,7 +2,7 @@
 const CACHE = "vestige-0-9-53";
 const FILES = ["./", "foods-usda.json", "manifest.webmanifest", "icon-192.png", "favicon.ico", "icon-512.png", "icon-maskable-512.png", "icon-life-192.png", "apple-touch-icon.png", "zxing_reader.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "rampart-push").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "vestige-push-key").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
@@ -14,12 +14,12 @@ self.addEventListener("fetch", e => {
     .catch(() => caches.match(key).then(r => r || caches.match("./"))));
 });
 // Phone notifications: bill reminders sent by your relay. If the app chose names and amounts, the wording arrives locked
-// with this device's own key (kept in the "rampart-push" cache), and is unlocked here. Otherwise, or if that fails,
+// with this device's own key (kept in the "vestige-push-key" cache), and is unlocked here. Otherwise, or if that fails,
 // the relay's generic wording ("A bill is due tomorrow") shows.
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function unlock(x) {
   try {
-    const r = await (await caches.open("rampart-push")).match(new URL("./__push-key", self.registration.scope).href); if (!r) return null;
+    const r = await (await caches.open("vestige-push-key")).match(new URL("./__push-key", self.registration.scope).href); if (!r) return null;
     const k = await crypto.subtle.importKey("raw", unb64(await r.text()), "AES-GCM", false, ["decrypt"]), u = unb64(x);
     return new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: u.slice(0, 12)}, k, u.slice(12)));
   } catch(err) { return null; }
