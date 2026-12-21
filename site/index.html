@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IO9s0a9r3SymQtk5uRUAGmBGSX9booHRpENCB5sSmwc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="e52c6c071c38">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7cJdkP9i01yV844cXuEz5GtUoYcP3Lao214JpYnGhcU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6735297b8692">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0B10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3885,8 +3885,8 @@ function guessTransfer(desc, type, acct){
 }
 function impEnds(it){ const a = imp.acct; return it.type === "expense" ? {from: a, to: it.other} : {from: it.other, to: a}; }
 function impDup(it){
-  if (it.catId === "__transfer" && it.other) { const {from, to} = impEnds(it); return S.xfers.some(x => x.amount === it.amount && x.from === from && x.to === to && Math.abs(daysBetween(x.date, it.date)) <= 5); }
-  return S.transactions.some(t => (t.acct || "checking") === imp.acct && t.amount === it.amount && t.type === it.type && Math.abs(daysBetween(t.date, it.date)) <= 4);
+  if (it.catId === "__transfer" && it.other) { const {from, to} = impEnds(it); return S.xfers.some(x => x.amount === it.amount && x.from === from && x.to === to && !(it.pid && x.pacct === imp.acct) && Math.abs(daysBetween(x.date, it.date)) <= 5); }
+  return S.transactions.some(t => !(it.pid && t.pid) && (t.acct || "checking") === imp.acct && t.amount === it.amount && t.type === it.type && Math.abs(daysBetween(t.date, it.date)) <= 4);
 }
 function impCatCell(x, i){
   const xfer = x.catId === "__transfer", canX = S.accts.length > 1;
@@ -3913,9 +3913,10 @@ function computeImport(){
       const dup = H[acct].rows.some(x => x.date === date && x.amount === signed && (x.orig || x.desc) === desc);
       return applyRuleTo({date, desc, amount, type, catId: TRANSFER_RE.test(desc) ? "__transfer" : type === "expense" ? guessCat(desc) : "", include: !dup, dup}, true);
     }
-    const acct = imp.acct, other = guessTransfer(desc, type, acct);
+    const acct = imp.acct, other = guessTransfer(desc, type, acct), pid = map.pid === undefined ? "" : r[map.pid];
     const fcat = type === "expense" && imp.useCats && map.cat >= 0 ? fileCat(r[map.cat]) : "";
     const it = applyRuleTo({date, desc, amount, type, catId: other ? "__transfer" : type === "expense" ? (fcat || guessCat(desc)) : "", other: other || "", include: true}, false);
+    if (pid) it.pid = pid;
     if (map.tags >= 0) { const tg = parseTags(r[map.tags]); if (tg.length) it.tags = tg; }
     if (map.note >= 0 && r[map.note] && String(r[map.note]).trim()) it.note = String(r[map.note]).trim().slice(0, 300);
     const rr = it.rule && (S.rules || []).find(r => r.id === it.rule);
@@ -4797,15 +4798,15 @@ const actions = {
     lastImpAcct = acct;
     for (const x of billUpd) {   // bank's exact amount replaces the estimate logged with "Mark paid"
       const t = S.transactions.find(y => y.id === x.billMatch.txId); if (!t) continue;
-      t.amount = x.amount; t.bankDesc = x.desc; t.acct = acct; if (x.date.slice(0, 7) === t.date.slice(0, 7)) t.date = x.date; nb++;
+      t.amount = x.amount; t.bankDesc = x.desc; t.acct = acct; if (x.pid) t.pid = x.pid; if (x.date.slice(0, 7) === t.date.slice(0, 7)) t.date = x.date; nb++;
     }
     if (!items.length) { flash = `Updated ${nb} bill payment${nb === 1 ? "" : "s"} to the exact amount${nb === 1 ? "" : "s"} from ${esc(imp.file)}. Nothing new to add.`; const lm = billUpd[0].date.slice(0, 7); imp = null; view = "transactions"; month = lm; save(); return; }
     let batch = null;
     if (imp.past) { const ds = items.map(x => x.date).sort(); batch = {id: "im" + uid(), file: imp.file, acct, at: todayISO(), from: ds[0], to: ds.at(-1), n: 0, scope: imp.scope === "all" ? "all" : "year"}; (S.imports = S.imports || []).push(batch); }
     for (const x of items) {
       const created = md && x.date <= md ? 0 : now;   // the bank balance you entered already includes these
-      if (x.catId === "__transfer" && x.other && x.other !== acct) { const {from, to} = impEnds(x); S.xfers.push({id: uid(), date: x.date, amount: x.amount, from, to, created, desc: x.desc}); nx++; continue; }
-      S.transactions.push({id: uid(), date: x.date, type: x.type, amount: x.amount, desc: x.desc, catId: x.catId === "__transfer" ? "" : x.catId, acct, created, src: "bank", ...(imp.past || x.rule || x.hidden || x.type === "income" ? {} : {review: true}), ...(x.orig ? {orig: x.orig} : {}), ...(x.hidden ? {hidden: true} : {}), ...(batch ? {imp: batch.id} : {}), ...(x.tags ? {tags: x.tags} : {}), ...(x.note ? {note: x.note} : {})});
+      if (x.catId === "__transfer" && x.other && x.other !== acct) { const {from, to} = impEnds(x); S.xfers.push({id: uid(), date: x.date, amount: x.amount, from, to, created, desc: x.desc, ...(x.pid ? {pacct: acct} : {})}); nx++; continue; }
+      S.transactions.push({id: uid(), date: x.date, type: x.type, amount: x.amount, desc: x.desc, catId: x.catId === "__transfer" ? "" : x.catId, acct, created, src: "bank", ...(x.pid ? {pid: x.pid} : {}), ...(imp.past || x.rule || x.hidden || x.type === "income" ? {} : {review: true}), ...(x.orig ? {orig: x.orig} : {}), ...(x.hidden ? {hidden: true} : {}), ...(batch ? {imp: batch.id} : {}), ...(x.tags ? {tags: x.tags} : {}), ...(x.note ? {note: x.note} : {})});
       if (batch) batch.n++;
     }
     _tc = {};
@@ -7975,6 +7976,7 @@ views.settings = () => {
         <p class="note">For a big backfill, like the rest of this year or a full year from your bank. These skip the review step and show on Year in review. You choose whether they also count on your other pages, and can change it any time below.</p>
         <div class="st-btns"><button class="btn" data-act="importCsv" data-id="past">Import a year of transactions</button><button class="btn ghost" data-act="go" data-id="year">Year in review</button></div></div>
     </div>
+    ${bankCard()}
     ${(S.imports || []).length ? `${pnSection("Imported history")}<div class="card st-card"><p class="note">Choose where each history import counts. Changing it updates every page right away.</p>
       <div class="imp-list">${S.imports.slice().reverse().map(b => { const n = S.transactions.filter(t => t.imp === b.id).length; return `<div class="imp-row"><div><b>${esc(b.file)}</b><span>${esc(ACCTS[b.acct] || b.acct)} · ${shortDate(b.from)}${b.from.slice(0, 4) !== b.to.slice(0, 4) ? " " + b.from.slice(0, 4) : ""} – ${shortDate(b.to)} ${b.to.slice(0, 4)} · ${n} transaction${n === 1 ? "" : "s"}</span></div>
         <div class="seg imp-scope"><button class="${b.scope === "year" ? "on" : ""}" data-act="impScope" data-id="${esc(b.id)}|year">Year in review only</button><button class="${b.scope === "all" ? "on" : ""}" data-act="impScope" data-id="${esc(b.id)}|all">Everywhere</button></div>
@@ -15115,6 +15117,97 @@ views.lifetoday = () => (typeof whatsNewBanner === "function" ? whatsNewBanner()
 { const _bl = briefLines, _bn = briefNudges; briefLines = function(){ return secBriefFilter(_bl.apply(this, arguments)); }; briefNudges = function(){ return secBriefFilter(_bn.apply(this, arguments)); }; }
 { const _go9 = actions.go; actions.go = function(id){ if (!viewOn(id)) { toast(`${secName(id)} is hidden. Turn it on in Settings, Sections.`); return; } return _go9.apply(this, arguments); }; }
 { const _r6 = render; render = function(...a){ try { if (!viewOn(view)) view = "dashboard"; } catch(e) {} const out = _r6.apply(this, a); try { const yv = ["lifetoday", "health", "people"].find(viewOn); $$("[data-you]").forEach(b => { if (yv) b.dataset.view = yv; b.style.display = yv ? "" : "none"; }); const tb = $(".tabbar"); if (tb) tb.classList.toggle("no-you", !yv); } catch(e) {} return out; }; }
+// ================= BANK SYNC (paid; its own server, see vestige-bank) =================
+// The lock is enforced by the server. This device keeps only the server address and license key, never a bank login or token.
+const BANK_KEY = "vestige-bank";
+const BK = (() => { try { return JSON.parse(localStorage.getItem(BANK_KEY)) || {}; } catch(e) { return {}; } })();
+const bankSave = () => { try { localStorage.setItem(BANK_KEY, JSON.stringify(BK)); } catch(e) {} };
+let bankBusy = false;
+const BANK_ERR = {locked: "That license key isn't active.", limit: "You've reached the most banks allowed.", not_finished: "The bank connection isn't finished yet.", ITEM_LOGIN_REQUIRED: "Your bank wants you to sign in again. Remove it and reconnect."};
+async function bankApi(path, body = {}){
+  let r;
+  try { r = await fetch(BK.url + path, {method: "POST", headers: {"content-type": "application/json", "x-license": BK.key}, body: JSON.stringify(body)}); }
+  catch(e) { throw new Error("Couldn't reach bank sync. Check your connection and the server address."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(BANK_ERR[d.error] || `Bank sync had a problem (${d.error || r.status}).`);
+  return d;
+}
+function bankCard(){
+  if (ACTIVE !== "me" || S.demo) return "";
+  const head = `${pnSection("Bank sync")}<div class="card st-card"><h2>Bank sync <span class="muted small">Paid feature</span></h2>`;
+  if (!BK.key) return head + `<p class="note">Bring in transactions straight from your bank. They wait in To review like a CSV import.</p><div class="st-btns"><button class="btn primary" data-act="bankUnlock">🔒 Unlock</button></div></div>`;
+  const items = BK.items || [];
+  return head + `<p class="note">${BK.env === "sandbox" ? "Test mode: fake banks only. " : ""}${items.length ? "" : "No bank connected yet."}</p>
+    ${items.map(i => `<div class="imp-row"><div><b>${esc(i.name)}</b><span>${esc(i.error ? BANK_ERR[i.error] || i.error : i.accounts.map(a => a.name).join(", "))}</span></div><button class="btn small ghost" data-act="bankRemove" data-id="${esc(i.id)}" style="color:var(--bad)">Remove</button></div>`).join("")}
+    <div class="st-btns">${items.length ? `<button class="btn primary" data-act="bankSync" ${bankBusy ? "disabled" : ""}>${bankBusy ? "Syncing…" : "Sync now"}</button>` : ""}
+    <button class="btn" data-act="bankConnect">Connect a bank</button><button class="btn ghost" data-act="bankLock">Turn off on this device</button></div></div>`;
+}
+const bankTake = d => { BK.items = d.items; if (d.env) BK.env = d.env; bankSave(); render(); };
+// Ask where each bank account goes. Anything left unanswered is asked again before the next sync.
+const bankUnmapped = () => (BK.items || []).flatMap(i => i.accounts.map(a => ({...a, bank: i.name}))).filter(a => { const m = (S.bankMap || {})[a.id]; return m !== "skip" && !ACCTS[m]; });
+function bankMapModal(list){
+  modal("Where should these go?", list.map((a, n) => `<div class="field"><label>${esc(a.bank)} · ${esc(a.name)}${a.mask ? " ••" + esc(a.mask) : ""}</label><select name="a${n}">${Object.keys(ACCTS).map(k => `<option value="${esc(k)}">${esc(ACCTS[k])}</option>`).join("")}<option value="skip">Don't bring in</option></select></div>`).join(""),
+    fd => { S.bankMap = S.bankMap || {}; list.forEach((a, n) => S.bankMap[a.id] = fd["a" + n]); save(); setTimeout(() => actions.bankSync(), 0); }, "Save and sync");
+}
+function bankApply(results){
+  S.bankMap = S.bankMap || {};
+  const rows = {}, seen = new Set(S.transactions.map(t => t.pid).filter(Boolean));
+  for (const r of results) {
+    if (r.error) continue;
+    for (const x of r.modified) { const t = S.transactions.find(t => t.pid === x.id); if (t && !x.pending) { t.amount = r2(Math.abs(x.amount)); t.date = x.date; } }
+    const gone = new Set(r.removed);
+    S.transactions = S.transactions.filter(t => !(t.pid && gone.has(t.pid) && t.review));   // ones you've already confirmed stay
+    for (const x of r.added) {
+      const acct = S.bankMap[x.account];
+      if (x.pending || seen.has(x.id) || !ACCTS[acct]) continue;   // pending ones arrive again once posted
+      (rows[acct] = rows[acct] || []).push([x.date, x.name, String(-x.amount), x.id]);   // Plaid: positive is money out
+    }
+  }
+  let n = 0;
+  for (const [acct, data] of Object.entries(rows)) {   // one account at a time, so both sides of a transfer aren't added twice
+    imp = {file: "bank sync", target: "main", acct, data, map: {date: 0, desc: 1, amount: 2, pid: 3, cat: -1, tags: -1, note: -1, type: -1}, mode: "single", sign: "neg", from: "settings", past: false, useCats: false, key: ""};
+    computeImport();
+    n += imp.items.filter(x => x.include).length;
+    actions.doImport();
+    imp = null;
+  }
+  return n;
+}
+Object.assign(actions, {
+  bankUnlock(){ modal("Unlock bank sync", `<div class="field"><label>Server address</label><input name="url" type="url" required placeholder="https://…workers.dev" value="${esc(BK.url || "")}"></div><div class="field"><label>License key</label><input name="key" required autocomplete="off"></div>`,
+    fd => { const url = fd.url.trim().replace(/\/+$/, ""); if (!/^(https:\/\/|http:\/\/localhost)/.test(url)) { notify("The address needs to start with https://"); return false; }
+      BK.url = url; BK.key = fd.key.trim();
+      bankApi("/v1/status").then(bankTake).catch(e => { delete BK.key; bankSave(); render(); notify(e.message); }); }, "Unlock"); },
+  bankLock(){ delete BK.key; delete BK.items; bankSave(); render(); },
+  async bankConnect(){
+    try {
+      const d = await bankApi("/v1/link");
+      if (!/^https:\/\//.test(d.url)) throw new Error("Bank sync sent a bad link.");
+      modal("Connect a bank", `<p class="note" style="margin-top:0">1. <a href="${esc(d.url)}" target="_blank" rel="noopener">Open the secure Plaid page</a> and sign in to your bank.<br>2. Come back here and tap <b>I've finished</b>.</p>`,
+        () => { bankApi("/v1/link/finish").then(r => { bankTake(r); const u = bankUnmapped(); if (u.length) bankMapModal(u); }).catch(e => notify(e.message)); }, "I've finished");
+    } catch(e) { notify(e.message); }
+  },
+  async bankSync(){
+    if (bankBusy) return;
+    const u = bankUnmapped(); if (u.length) { bankMapModal(u); return; }
+    bankBusy = true; render();
+    try {
+      const d = await bankApi("/v1/sync"), here = view, n = bankApply(d.results);
+      save();
+      await bankApi("/v1/ack", {cursors: d.results.filter(r => !r.error).map(r => ({item: r.item, cursor: r.cursor}))});
+      bankTake(await bankApi("/v1/status"));
+      const bad = d.results.find(r => r.error);
+      flash = ""; view = n && inboxItems().length ? "inbox" : here; render();
+      toast(bad ? BANK_ERR[bad.error] || "One bank didn't sync." : n ? `${n} new transaction${n === 1 ? "" : "s"}` : "Nothing new yet");
+    } catch(e) { notify(e.message); }
+    bankBusy = false; render();
+  },
+  async bankRemove(id){
+    if (!await ask("Disconnect this bank? Transactions already here stay.", "Disconnect")) return;
+    try { bankTake(await bankApi("/v1/remove", {item: id})); } catch(e) { notify(e.message); }
+  }
+});
+// ================= END BANK SYNC =================
 </script>
 </body>
 </html>
