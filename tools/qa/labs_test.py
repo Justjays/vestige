@@ -99,6 +99,19 @@ CHECKS = {
     const p = lplParse('Taco Tuesday\\nServes 4\\nIngredients\\n1 lb ground turkey\\n8 taco shells\\n1 cup cheese\\nDirections\\nBrown the turkey.\\nFill the shells.');
     const ok = L1 && L2 === 'https://site.com/r/1' && !L3 && p.name === 'Taco Tuesday' && p.servings === 4 && p.ing.split('\\n').length === 3 && p.steps.split('\\n').length === 2;
     return [ok, {L1, L2, L3, p}]; })()""",
+  # Save from Safari: runs the Shortcut's own script on a made-up recipe page, then pastes what it copied. 1,300 cal -> 1300; PT1H30M -> 1 hr 30 min.
+  "Save from Safari: the Shortcut's script and the paste box save a full recipe": """(async () => {
+    const page = document.createElement('script'); page.type = 'application/ld+json';
+    page.textContent = JSON.stringify([{'@type': ['Recipe', 'NewsArticle'], name: 'Test &amp; Cookies <b>x</b>', recipeYield: ['36', '36 cookies'], totalTime: 'PT1H30M', recipeCategory: ['Dessert'], recipeIngredient: ['1 cup butter', '2 cups flour'],
+      recipeInstructions: [{'@type': 'HowToStep', text: 'Mix it.', image: 'zz'}, {'@type': 'HowToSection', name: 'Bake', itemListElement: [{'@type': 'HowToStep', text: 'Bake it.'}]}], nutrition: {calories: '1,300 kcal', proteinContent: '2 g', fatContent: '5 g', carbohydrateContent: '18 g'}, review: [{reviewBody: 'SECRET'}]}]);
+    document.head.appendChild(page); let got = ''; const run = new Function('completion', 'location', LP_SHARE_JS); run(x => { got = x; }, {href: 'https://www.allrecipes.com/recipe/1/test/#top'}); page.remove();
+    let none = ''; run(x => { none = x; }, {href: 'https://a.com/x'});
+    const n0 = LP().recipes.length; lplPaste = got; const took = lpRecipeFromShare(), r = LP().recipes[LP().recipes.length - 1];
+    lplPaste = got; lpRecipeFromShare(); const n1 = LP().recipes.length; lplPaste = none; lpRecipeFromShare(); const miss = lplLinkState.err;
+    const bad = lpSharedOf('Vestige recipe: {"url":"javascript:alert(1)","recipe":{"@type":"Recipe","name":"x","recipeIngredient":["a"]}}');
+    const ok = took && n1 === n0 + 1 && r.name === 'Test & Cookies x' && r.servings === 36 && r.time === '1 hr 30 min' && r.cal === 1300 && r.p === 2 && r.c === 18 && r.f === 5 && r.ing === '1 cup butter\\n2 cups flour' && r.steps === 'Mix it.\\nBake:\\nBake it.'
+      && r.src === 'https://www.allrecipes.com/recipe/1/test/' && r.site === 'allrecipes.com' && r.siteCat === 'Dessert' && !/SECRET|zz/.test(got) && !lpLinkOf(got) && miss === 'noshare' && bad && !bad.j;
+    return [ok, {got, r, n0, n1, miss, bad}]; })()""",
   "Grocery aisles: common items land in the right aisle": """(() => {
     const want = {'frozen peas': 'frozen', 'paper towels': 'home', 'chicken broth': 'pantry', 'peanut butter': 'pantry', 'ground beef': 'meat', 'eggs': 'dairy', 'cream cheese': 'dairy', 'tortillas': 'bakery',
       'bananas': 'produce', 'bell pepper': 'produce', 'orange juice': 'drinks', 'garlic powder': 'pantry', 'black pepper': 'pantry', 'ice cream': 'frozen', 'tomato sauce': 'pantry', 'coffee': 'drinks'};
@@ -225,6 +238,11 @@ async def main():
             await pg.evaluate("actions.loadDemo()"); await pg.evaluate("lpUsdaLoad()"); await pg.wait_for_timeout(600)
             return pg, errs
 
+        print("Save from Safari and the recipe reader clean recipes the same way")
+        app, relay = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read(), open(os.path.join(ROOT, "..", "relay", "worker.js"), encoding="utf-8").read()
+        copy = app.split("/* same as relay/worker.js: start */")[1].split("/* same as relay/worker.js: end */")[0].strip()
+        good = copy in relay; failed += 0 if good else 1
+        print(f"  {'pass' if good else 'FAIL'}  the app's copy matches relay/worker.js")
         print("Math and behavior")
         for name, js in CHECKS.items():
             pg, errs = await fresh()

@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.55 — Dec 21, 2026 · Save recipes from Safari
+- Some sites, like Allrecipes, block recipe links. Now your iPhone can read the recipe from the page you have open in Safari.
+- Set up the Save to Vestige shortcut once, under From a link. Then tap Share, Save to Vestige, and paste.
+- It saves just like a link does: category, servings, time, ingredients, steps, the link back, and calories when the site lists them.
+- Nothing goes through a server. The recipe goes from Safari to Vestige on your phone.
+
 ## 0.9.54 — Dec 21, 2026 · A simpler start
 - Vestige opens with one question: what do you want help with first? Pick Recipes, Money, Home and car, or Everything, and you go straight there.
 - Every section stays in the menu. Money questions wait until you open Money.

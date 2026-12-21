@@ -219,6 +219,7 @@ export class Push {
 // recipe sites publish for search engines (schema.org Recipe in JSON-LD). It only ever returns that recipe, never the
 // page itself, and only fetches ordinary public web addresses, so it can't be used to browse or to reach private networks.
 const RX_MAX = 3 * 1024 * 1024;
+// From here to shape(), the app keeps an exact copy (LPX in site/index.html). Change both together.
 const okHost = h => !!h && h.includes(".") && !/^[\d.]+$/.test(h) && !h.includes(":") && !/(^|\.)(localhost|local|internal|intranet|lan|home|arpa|test|invalid|example)$/i.test(h);
 function okUrl(s) {
   let u; try { u = new URL(String(s || "").trim()); } catch (e) { return null; }
