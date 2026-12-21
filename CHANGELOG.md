@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.59 — Dec 21, 2026 · Bank sync key fix
+- Your bank sync key stays out of backup files even if another of your devices is still on an older version.
+
 ## 0.9.58 — Dec 21, 2026 · Faster bank sync
 - Sync now has your bank checked right then, instead of only picking up what was already waiting. Up to once every 15 minutes.
 - Vestige also syncs on its own every 30 minutes while it's open, instead of every 4 hours.
