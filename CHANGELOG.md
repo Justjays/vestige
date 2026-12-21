@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.47 — Dec 20, 2026 · Folding sidebar sections
+- Tap a sidebar heading to fold that section away. Your choice is remembered on this device.
+
 ## 0.9.46 — Dec 20, 2026 · Sidebar fix
 - The sidebar is back how it was: the pinned version could cover the page.
 
