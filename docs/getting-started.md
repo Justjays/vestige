@@ -34,18 +34,21 @@ You can also use **Install Vestige** in Vestige's own menu (tap your initial in 
 
 ## 3. First-time setup
 
-The first time you open Vestige, it offers three choices:
+The first time you open Vestige, it asks one question: **What do you want help with first?**
 
-- **Set up my money** takes about 2 minutes.
-- **Open my save file** is for when you've used Vestige before and have a save or backup file.
-- **Look around first** loads sample data so you can explore. Clear it anytime with **Start with my own money**.
+- **Recipes** opens the Recipes page, ready for a link.
+- **Money** starts the money setup below. It takes about 2 minutes.
+- **Home and car** adds a vehicle or something around the house.
+- **Everything** opens Home, where you can also look around with sample data.
+
+Your pick doesn't hide anything. Used Vestige before? Tap **I already use Vestige** to open your save file or pair with your other device.
 
 <p align="center"><img src="images/setup-welcome.png" width="260" alt="Welcome screen"></p>
 
-Setup has four short steps.
+Money setup has three short steps, and you can skip any of them. If you skip it all, start it later from **Budget** or **Home**.
 
 ### Your accounts
-Enter today's balances from your bank app: checking, and optionally savings and one credit card. You can add more accounts later in **Settings → Accounts & pay**.
+Enter what's in checking. You can also add savings and one credit card. You can add more accounts later in **Settings → Accounts & pay**.
 
 ### How do you get paid?
 Pick the one that fits.

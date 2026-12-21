@@ -4,6 +4,14 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.54 — Dec 21, 2026 · A simpler start
+- Vestige opens with one question: what do you want help with first? Pick Recipes, Money, Home and car, or Everything, and you go straight there.
+- Every section stays in the menu. Money questions wait until you open Money.
+- Money setup starts with one number, and any step can be skipped.
+- Used Vestige before? I already use Vestige opens your save file or pairs with your other device.
+- Until your money is set up, Home shows ways to start instead of an empty balance.
+- With no recipes yet, the paste box is right on the Recipes page.
+
 ## 0.9.53 — Dec 21, 2026 · Recipe links just work
 - Saving a recipe from a link needs no setup. Paste the link and it's saved.
 - Recipe links have nothing to do with syncing your devices, and the app no longer says they do. See How links work under the paste box.
