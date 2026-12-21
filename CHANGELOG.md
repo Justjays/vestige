@@ -4,6 +4,11 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.45 — Dec 20, 2026 · Transactions page
+- Transactions has its own tab under Money, in the same style as Bills.
+- Search looks through every month.
+- Accounts, balances and quick add moved into one panel on that page.
+
 ## 0.9.44 — Dec 20, 2026 · Automatic bank sync
 - Bank sync runs when you open Vestige (up to every 4 hours) and updates linked account balances.
 
