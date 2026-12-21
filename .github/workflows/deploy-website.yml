@@ -1,0 +1,25 @@
+# Publishes the Vestige website (website/) to the "vestige" Cloudflare Pages project.
+# - On main: the live site at https://vestige.help
+# - On claude/** branches: a test link at https://site-test.vestige-5rw.pages.dev (vestige.help is not touched)
+name: Deploy website
+on:
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["website/**", ".github/workflows/deploy-website.yml"]
+  workflow_dispatch:
+concurrency:
+  group: deploy-website-${{ github.ref_name == 'main' && 'live' || 'test' }}
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy website --project-name=vestige --branch=${{ github.ref_name == 'main' && 'main' || 'site-test' }} --commit-dirty=true

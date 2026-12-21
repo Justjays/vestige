@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#0B0E14;color:#EDEFF5;font-family:Inter,'Segoe UI',system-ui,sans-serif;background-image:radial-gradient(circle at 82% 4%,rgba(111,123,214,.18),transparent 32%),radial-gradient(circle at 6% 40%,rgba(79,184,164,.08),transparent 30%);background-repeat:no-repeat}
+a{color:#EDEFF5;text-decoration:none}a:hover{color:#FF7A45}
+a:focus-visible,summary:focus-visible{outline:2px solid #FF7A45;outline-offset:3px;border-radius:6px}
+h1,h2,h3,.brand{font-family:'Sora',Inter,system-ui,sans-serif}
+img{max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;background:#FF7A45;color:#1A0C05;padding:10px 16px;border-radius:10px;z-index:9}.skip:focus{left:8px}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:26px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:23px;letter-spacing:.3px}
+.brand.small{font-size:21px}
+.links{display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-weight:600;font-size:15px}
+.links a{padding:12px 0;border-bottom:2px solid transparent}
+.links a.on{color:#FF7A45;border-bottom-color:#FF7A45}
+.links a.cta{background:#EDEFF5;color:#0B0E14;padding:12px 20px;border-radius:999px;border:0}
+.links a.cta:hover{background:#FF7A45;color:#1A0C05}
+.foot{border-top:1px solid #1E2433;padding:56px 0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px}
+.fabout{max-width:380px;display:flex;flex-direction:column;gap:14px}.fabout p{margin:0;color:#B6BDCE;line-height:1.6}.fabout .copy{color:#9AA3B8;font-size:14px}
+.fcols{display:flex;gap:56px;flex-wrap:wrap}.fcol{display:flex;flex-direction:column;gap:12px;min-width:140px}
+.fh{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#9AA3B8}.fcol a,.fcol span{font-weight:500}
+.rel{display:flex;gap:28px;padding:28px 0;border-top:1px solid #1E2433}.rel-v{flex:none;width:140px;display:flex;flex-direction:column;gap:4px}
+.accs{display:flex;flex-direction:column;gap:14px}
+.acc{background:#121724;border:1px solid #232A3A;border-radius:22px;overflow:hidden}
+.acc[open]{border-color:var(--tint)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;padding:24px 28px;min-height:88px}
+.acc summary::-webkit-details-marker{display:none}
+.acc-ico{width:52px;height:52px;border-radius:16px;background:var(--tint);flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#0B0E14}
+.acc-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.acc-name{font-family:Sora,Inter,sans-serif;font-size:24px;font-weight:700}
+.acc-teaser{font-size:17px;color:#9AA3B8;font-weight:500}
+.acc-sign{width:32px;text-align:center;font-size:30px;color:var(--tint)}
+.acc-sign::before{content:"+"}.acc[open] .acc-sign::before{content:"\2212"}
+.acc-body{display:flex;flex-wrap:wrap;gap:28px;padding:0 28px 28px 100px}
+.acc-body p{flex:1 1 360px;margin:0;font-size:18px;line-height:1.65;color:#C8CEDC}
+.acc-body img{flex:1 1 360px;min-width:0;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:16px;border:1px solid #2A3245;display:block}
+@keyframes drift{from{transform:translateX(-14px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,69,.55)}50%{box-shadow:0 0 0 14px rgba(255,122,69,0)}}
+.echo{animation:drift 1.2s ease-out both}.ember{animation:pulse 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.echo,.ember{animation:none}}
+@media (max-width:760px){
+ .wrap{padding:0 20px}
+ h1{font-size:40px !important;letter-spacing:-1px !important}
+ h2{font-size:30px !important;letter-spacing:-.5px !important}
+ .links{gap:16px;font-size:14px}
+ section{padding-left:0 !important;padding-right:0 !important}
+ .acc summary{padding:18px;gap:14px}.acc-ico{width:44px;height:44px}.acc-name{font-size:20px}.acc-teaser{font-size:15px}
+ .acc-body{padding:0 18px 18px}
+ .rel{flex-direction:column;gap:8px}.rel-v{width:auto;flex-direction:row;gap:12px;align-items:baseline}
+ article,section{gap:20px}
+}
