@@ -10,6 +10,10 @@ Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for whe
 - Money setup starts with one number, and any step can be skipped.
 - Used Vestige before? I already use Vestige opens your save file or pairs with your other device.
 - Until your money is set up, Home shows ways to start instead of an empty balance.
+- On a computer, the sidebar shows five areas and opens one at a time: Home, Money, House, You and Growth.
+- Short notes like 1 late or 4 new show which area needs you, even when it's closed.
+- The Home group is now called House, so it isn't mixed up with your Home page.
+- Liked it the old way? Pick another look in Settings, App & display, Sidebar.
 - With no recipes yet, the paste box is right on the Recipes page.
 - Previewing sample data now sets recipes, cars and other non-money entries aside safely too.
 

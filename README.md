@@ -26,9 +26,9 @@ Every good budgeting app I tried started out helpful and then put the features t
 
 ## What's inside
 
-Everything lives in one app and one save file. The sidebar is grouped like this:
+Everything lives in one app and one save file. The sidebar has five areas and opens one at a time:
 
-**Start here**
+**Home**
 - **Home:** what's in checking and savings, what's due before payday, what's free to spend, and anything that needs you today.
 - **Plans:** one calendar for paydays, bills, to-dos, birthdays and renewals, plus to-dos, trips, dreams and **What if** (see how one plan would touch the rest of your life).
 - **Rewind:** the story of your month or year, "on this day", sealed letters to future you, and a Month in Review you can play back.
@@ -40,7 +40,7 @@ Everything lives in one app and one save file. The sidebar is grouped like this:
 - **Net worth:** what you own minus what you owe, over time.
 - **Reports:** how this month compares, and where your money flows.
 
-**Home**
+**House**
 - **Household:** home maintenance, things you own, shared lists and projects.
 - **Garage:** your vehicles, with service reminders, costs, specs and receipts.
 - **Vault:** important documents and details, locked with a passcode only you know.
@@ -107,7 +107,7 @@ See [Data and privacy](docs/data-and-privacy.md) for the details.
 
 ## Try it
 
-Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Look around first** to explore with the sample family before entering your own numbers.
+Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Everything**, then **Look around with sample data**, to explore with the sample family before entering your own numbers.
 
 ## What's new
 

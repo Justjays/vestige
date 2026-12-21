@@ -3,7 +3,7 @@
 Vestige has three money areas, **Today**, **Plan** and **Progress**, and under them **Life** (food, meals, habits and to-dos), with **Settings** for both at the bottom.
 
 - **On a phone**, the bar at the bottom has Today, Plan, the **+** button (add a transaction from anywhere), Progress and More. Each area's pages appear as tabs across the top.
-- **On a computer**, everything is in the sidebar on the left: your money pages, then Life. Settings sits on its own at the very bottom.
+- **On a computer**, the sidebar on the left has five areas: Home, Money, House, You and Growth. Click one to see its pages. Settings sits on its own at the very bottom.
 
 Tap your initial in the top corner to open **your menu**: profiles, your save file, Life, Hide amounts, Install, Phone notifications, Safety copies, What's new, Settings and the theme.
 
