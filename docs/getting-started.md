@@ -4,7 +4,7 @@ Vestige runs in your web browser. There's nothing to download from an app store 
 
 ## 1. Open Vestige
 
-Go to **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)**.
+Go to **[app.vestige.help](https://app.vestige.help)**.
 
 Vestige is made for current versions of Safari, Chrome and Edge. On a computer, **Chrome or Edge** gives you the most: they let Vestige keep a save file up to date for you (see [Data and privacy](data-and-privacy.md)).
 

@@ -16,7 +16,7 @@ PAGE = "https://fdc.nal.usda.gov/download-datasets"
 # Newest first. The download page is checked first; these are the fallbacks if its layout changes.
 KNOWN = ["https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip",
          "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2022-10-28.zip"]
-UA = {"User-Agent": "Mozilla/5.0 (rampart food data build)"}
+UA = {"User-Agent": "Mozilla/5.0 (vestige food data build)"}
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r: return r.read()

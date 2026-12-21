@@ -4,6 +4,11 @@ What changed in each Vestige release, from the first build to now. The same note
 
 Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.51 — Dec 21, 2026 · A new home at app.vestige.help
+- Vestige now lives at app.vestige.help. The old address still works for now.
+- Each address keeps its own data. To move, save a backup at the old address and open it at the new one.
+- Links to the project's page on GitHub use its current name.
+
 ## 0.9.50 — Dec 21, 2026 · Pending bank charges and At a glance
 - The right side of the top card on Home is now At a glance: savings, pending charges, your next bill, what your cards owe and what you've spent this month, one line each.
 - Home shows your checking balance after pending charges, in a soft color, right under the balance.

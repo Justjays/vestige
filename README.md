@@ -12,7 +12,7 @@ No accounts, no bank logins, no subscription.</p>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/CodeQL-weekly%20%2B%20every%20change-555" alt="CodeQL scans every change and weekly"></a>
 </p>
 
-<p align="center"><a href="https://rampart-mgy.pages.dev"><b>Open Vestige</b></a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a> · <a href="CHANGELOG.md">What's new</a></p>
+<p align="center"><a href="https://app.vestige.help"><b>Open Vestige</b></a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a> · <a href="CHANGELOG.md">What's new</a></p>
 
 <p align="center"><img src="docs/images/home-desktop.png" width="760" alt="Vestige Home page on a computer, with checking, savings and bills before payday"></p>
 
@@ -107,7 +107,7 @@ See [Data and privacy](docs/data-and-privacy.md) for the details.
 
 ## Try it
 
-Open **[rampart-mgy.pages.dev](https://rampart-mgy.pages.dev)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Look around first** to explore with the sample family before entering your own numbers.
+Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Look around first** to explore with the sample family before entering your own numbers.
 
 ## What's new
 
