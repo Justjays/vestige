@@ -18,6 +18,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Preview sample data moved to Settings, Save & backup.
 - The small footer on other pages now says "Your data lives on this device".
 - On phones, a double tap no longer zooms the page.
+- Recipe links always use Vestige's recipe reader, unless you pick your own server under How links work, Advanced. A wrong sync address no longer breaks them.
 
 ## 0.9.62 — Dec 21, 2026 · Fewer save reminders
 - The Unsaved changes bar no longer shows up every time you open Vestige. Your changes are still kept on your device as you make them.
