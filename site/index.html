@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JheyBJemZAu1tn8btzqNr4a2bwVoLzL7T13DDRXuoLo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="6c281e959e49">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SD5gs4SlyJ9boEbGqfOH2GoolO4JHl5MHfw0Zv80qrs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="0f382e555ea4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2959,23 +2959,39 @@ button.lp-row:hover{background:var(--hover)}
 .tpl{display:flex;flex-direction:column;gap:8px}.tpl button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#2A3245);background:var(--panel-2);color:var(--ink);font:inherit;cursor:pointer}.tpl button b{display:block}.tpl button span{color:var(--muted);font-size:13px}
 .tgr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#2A3245);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);font:inherit;width:100%;text-align:left}.tgr:first-of-type{border-top:0}.tgr i{grid-column:1/3;display:block;height:5px;border-radius:3px;background:var(--accent);opacity:.8}.tgr small{color:var(--faint)}
 
-/* ---- sidebar styles (0.9.4): body[data-side] = fit | floating | classic | bar | rail ---- */
+/* ---- sidebar styles (0.9.4): body[data-side] = fit | fit-color | fit-sleek | floating | classic | bar | rail ---- */
 @media (min-width:861px){
-body[data-side=fit] nav{width:236px !important;padding:14px 12px 10px !important;background:var(--bg) !important;gap:0 !important}
-body[data-side=fit] nav .brand{font-size:18px !important;font-weight:800;gap:10px !important;padding:0 10px 8px !important;cursor:pointer;flex:none}
-body[data-side=fit] nav .spacer{display:none !important}
-body[data-side=fit] #sidenav{flex:1 1 0;min-height:0;gap:0}
+body[data-side^=fit] nav{width:236px !important;padding:14px 12px 10px !important;background:var(--bg) !important;gap:0 !important}
+body[data-side^=fit] nav .brand{font-size:18px !important;font-weight:800;gap:10px !important;padding:0 10px 8px !important;cursor:pointer;flex:none}
+body[data-side^=fit] nav .spacer{display:none !important}
+body[data-side^=fit] #sidenav{flex:1 1 0;min-height:0;gap:0}
 .sf-p{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;flex:1 1 0;min-height:20px;max-height:38px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.2;color:var(--muted)}
 .sf-p svg.i{width:18px;height:18px;flex:none;color:var(--faint)} .sf-p span{flex:1;min-width:0;white-space:nowrap}
 .sf-p:hover{background:var(--hover);color:var(--ink)} .sf-p:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .sf-p.on,.sf-p.on:hover{background:var(--accent-soft);color:var(--accent);font-weight:800} .sf-p.on svg.i{color:var(--accent)}
 .sf-h{flex:1.35 1 0;min-height:25px;max-height:46px;display:flex;align-items:flex-end;padding:0 10px 3px;box-sizing:border-box;font-size:12px;font-weight:700;color:var(--faint)}
 .sf-n{font-style:normal;font-size:12.5px;font-weight:700;color:var(--faint);white-space:nowrap} .sf-n.late{color:var(--bad)}
-body[data-side=fit] .side-foot{flex:none;padding:8px 52px 0 0;border-top:1px solid var(--line);margin-top:6px}
-body[data-side=fit] .side-foot .side-item{min-height:36px;padding:0 10px;gap:12px;font-size:15px;font-weight:600;color:var(--muted)} body[data-side=fit] .side-foot .side-item svg.i{width:18px;height:18px;color:var(--faint)}
-body[data-side=fit] .side-foot .side-item.on,body[data-side=fit] .side-foot .side-item.on svg.i{color:var(--accent)}
-body[data-side=fit] nav .navright{position:absolute;right:14px;bottom:10px;padding:0;border:0} body[data-side=fit] nav .navright::after{display:none}
-@media (max-height:760px){body[data-side=fit] nav{padding-top:10px !important;padding-bottom:6px !important} body[data-side=fit] nav .navright{bottom:6px} body[data-side=fit] nav .brand{padding-bottom:4px !important} .sf-p{font-size:14px} .sf-p svg.i{width:16px;height:16px} .sf-h{flex:none;min-height:0;height:9px;align-items:center;padding:0 10px} .sf-h span{font-size:0;flex:1;height:1px;background:var(--line)} body[data-side=fit] .side-foot{padding-top:4px;margin-top:4px}}
+body[data-side^=fit] .side-foot{flex:none;padding:8px 52px 0 0;border-top:1px solid var(--line);margin-top:6px}
+body[data-side^=fit] .side-foot .side-item{min-height:36px;padding:0 10px;gap:12px;font-size:15px;font-weight:600;color:var(--muted)} body[data-side^=fit] .side-foot .side-item svg.i{width:18px;height:18px;color:var(--faint)}
+body[data-side^=fit] .side-foot .side-item.on,body[data-side^=fit] .side-foot .side-item.on svg.i{color:var(--accent)}
+body[data-side^=fit] nav .navright{position:absolute;right:14px;bottom:10px;padding:0;border:0} body[data-side^=fit] nav .navright::after{display:none}
+@media (max-height:760px){body[data-side^=fit] nav{padding-top:10px !important;padding-bottom:6px !important} body[data-side^=fit] nav .navright{bottom:6px} body[data-side^=fit] nav .brand{padding-bottom:4px !important} .sf-p{font-size:14px} .sf-p svg.i{width:16px;height:16px} .sf-h{flex:none;min-height:0;height:9px;align-items:center;padding:0 10px} .sf-h span{font-size:0;flex:1;height:1px;background:var(--line)} body[data-side^=fit] .side-foot{padding-top:4px;margin-top:4px}}
+/* fit-color: the same list on the card color, an icon color for each group and an outline on the page you're on */
+body[data-side=fit-color] nav,body[data-side=fit-sleek] nav{background:var(--panel) !important}
+body[data-side=fit-color] nav .logo > rect,body[data-side=fit-sleek] nav .logo > rect{display:none}
+.sf-g1{--gc:var(--accent)} .sf-g2{--gc:#A9B2F2} .sf-g3{--gc:#6CC7B4} .sf-g4{--gc:#E8C468}
+body[data-side=fit-color] .sf-p{border:1px solid transparent;color:var(--ink)} body[data-side=fit-color] .sf-p svg.i{color:var(--gc,var(--ink))}
+body[data-side=fit-color] .sf-p.on,body[data-side=fit-color] .sf-p.on:hover{border-color:var(--accent);background:var(--panel-2);color:var(--ink)} body[data-side=fit-color] .sf-p.on svg.i{color:var(--accent)}
+body[data-side=fit-color] .sf-h,body[data-side=fit-sleek] .sf-h,body[data-side=fit-color] .sf-n:not(.late){color:var(--muted)}
+/* fit-sleek: an icon over a word, three to a row */
+body[data-side=fit-sleek] nav{width:252px !important}
+.sk-g{flex:var(--r) 1 0;min-height:calc(var(--r)*42px);max-height:calc(var(--r)*70px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:3px}
+.sk-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:12px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.1;color:var(--ink);white-space:nowrap}
+.sk-t svg.i{width:20px;height:20px;color:#A9B2F2} .sk-t:hover{background:var(--hover)} .sk-t:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sk-t.on,.sk-t.on:hover{border-color:var(--accent);background:var(--panel-2)} .sk-t.on svg.i{color:var(--accent)}
+.sk-d{position:absolute;top:calc(50% - 22px);left:calc(50% + 11px);width:8px;height:8px;border-radius:50%;background:var(--good)} .sk-d.late{background:var(--bad)}
+body[data-side=fit-sleek] .sf-h{flex:none;height:27px}
+@media (max-height:640px){body[data-side=fit-sleek] .sf-h{height:9px;min-height:0}}
 body[data-side=floating] nav{margin:12px 0 12px 12px;top:12px !important;height:calc(var(--vh,100vh) - 24px) !important;border:1px solid var(--line) !important;border-radius:22px !important;background:linear-gradient(180deg,var(--panel),var(--bg)) !important;box-shadow:0 18px 50px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04)}
 body[data-side=floating] nav .brand{padding:2px 10px 6px !important}
 body[data-side=floating] .side-label{font-size:11.5px;letter-spacing:.02em;padding:11px 12px 4px}
@@ -3013,6 +3029,8 @@ body[data-side=rail] nav .navright::after{display:none}
 .side-pick .sp-m{display:flex;gap:4px;height:46px;margin-bottom:7px;padding:5px;border-radius:8px;background:var(--bg)}
 .side-pick .sp-m i{display:block;border-radius:5px;background:var(--panel-2);width:22px}.side-pick .sp-m u{flex:1;border-radius:4px;background:var(--panel)}
 .side-pick .sp-m.fit i{background:repeating-linear-gradient(180deg,var(--faint) 0 3px,transparent 3px 8px);border-radius:2px;opacity:.7}
+.side-pick .sp-m.fit-color i{background:linear-gradient(180deg,var(--accent) 0 3px,transparent 3px 10px,#A9B2F2 10px 13px,transparent 13px 20px,#6CC7B4 20px 23px,transparent 23px 30px,#E8C468 30px 33px,transparent 33px);border-radius:0}
+.side-pick .sp-m.fit-sleek i{background:radial-gradient(circle,#A9B2F2 0 2px,transparent 2.5px) 0 0/8px 9px;width:24px;border-radius:0}
 .side-pick .sp-m.floating i{margin:1px;border-radius:7px;border:1px solid var(--line);box-shadow:0 0 0 1px var(--accent-soft)}
 .side-pick .sp-m.bar i{border-radius:0;box-shadow:inset 3px 0 0 var(--accent)}
 .side-pick .sp-m.rail i{width:9px}
@@ -12415,10 +12433,16 @@ const SIDE_NOTES = {
 const sideNote = v => { try { return (SIDE_NOTES[v] && SIDE_NOTES[v]()) || null; } catch(e) { return null; } };
 const sideNoteHTML = n => n ? `<em class="sf-n ${n[1] ? "late" : ""}">${n[0]}</em>` : "";
 function sideFitHTML(cur){
-  return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}${items.map(([v, n, ic]) => `<button type="button" class="sf-p ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
+  return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}${items.map(([v, n, ic]) => `<button type="button" class="sf-p sf-g${["", "Money", "House", "You", "Growth"].indexOf(l || "")} ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
+}
+// "Sleek": the same pages as an icon over a word, three to a row. A dot stands in for the note, which shows on hover and is read aloud.
+function sideSleekHTML(cur){
+  return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}<div class="sk-g" style="--r:${Math.ceil(items.length / 3)}">${items.map(([v, n, ic]) => { const m = sideNote(v);
+    return `<button type="button" class="sk-t ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""} ${m ? `title="${m[0]}" aria-label="${n}, ${m[0]}"` : ""}>${icon(ic, "i")}<span>${n}</span>${m ? `<i class="sk-d ${m[1] ? "late" : ""}"></i>` : ""}</button>`; }).join("")}</div>`).join("");
 }
 function sideHTML(){
-  if (curSide() === "fit") return sideFitHTML(SIDE_OF[view] || view);
+  if (curSide() === "fit-sleek") return sideSleekHTML(SIDE_OF[view] || view);
+  if (sideFits()) return sideFitHTML(SIDE_OF[view] || view);
   const cur = SIDE_OF[view] || view, n = (() => { try { return inboxItems().length; } catch(e) { return 0; } })();
   const groups = SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length);
   if (cur !== sideLast) { sideLast = cur; const g = groups.find(([l, it]) => l && it.some(x => x[0] === cur)); if (g && sideFolds[g[0]]) { delete sideFolds[g[0]]; saveFolds(); } }
@@ -15492,9 +15516,10 @@ const ACCENTS = {
   vestige: {name: "Vestige", desc: "Ember on midnight navy", light: "#FF7A45", dark: "#FF7A45", sw: ["#FF7A45", "#9AA6F0"]},
 };const curAccent = () => "vestige";
 const TONE_KEY = "vestige-tone", TONES = [["ember","Ember","#FF7A45"],["verdigris","Verdigris","#4FB8A4"],["dusk","Dusk","#9AA6F0"],["rose","Rose","#EBA1B6"],["vellum","Vellum","#E4D5AE"]];   // the color choice, kept per device
-const SIDE_STYLES = [["fit", "Fits"], ["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
+const SIDE_STYLES = [["fit", "Fits"], ["fit-color", "Color"], ["fit-sleek", "Sleek"], ["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
 const curTabs = () => { try { return localStorage.getItem("vestige-tab-style") === "classic" ? "classic" : "hud"; } catch(e) { return "hud"; } };
 const curSide = () => { try { const v = localStorage.getItem("vestige-side-look"); return SIDE_STYLES.some(x => x[0] === v) ? v : "fit"; } catch(e) { return "fit"; } };
+const sideFits = () => curSide().startsWith("fit");   // the styles that show every page at once
 const curTone = () => { try { const t = localStorage.getItem(TONE_KEY); return TONES.some(x => x[0] === t) ? t : "ember"; } catch(e) { return "ember"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
 // Every earlier theme opens as Dark (they were all dark themes)
@@ -15520,7 +15545,7 @@ function applyTheme(){
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-accent-set]"); if (b) { try { localStorage.setItem(ACCENT_KEY, b.dataset.accentSet); } catch(err) {} applyTheme(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-tabs-set]"); if (b) { try { localStorage.setItem("vestige-tab-style", b.dataset.tabsSet); } catch(err) {} applyTheme(); } });
-document.addEventListener("click", e => { if (curSide() === "fit" && e.target.closest("nav .brand")) actions.go("dashboard"); });
+document.addEventListener("click", e => { if (sideFits() && e.target.closest("nav .brand")) actions.go("dashboard"); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-side-set]"); if (b) { try { localStorage.setItem("vestige-side-look", b.dataset.sideSet); } catch(err) {} applyTheme(); render(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-tone-set]"); if (b) { try { localStorage.setItem(TONE_KEY, b.dataset.toneSet); } catch(err) {} applyTheme(); } });
 mq.addEventListener("change", applyTheme);
