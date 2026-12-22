@@ -109,7 +109,7 @@ See [Data and privacy](docs/data-and-privacy.md) for the details.
 
 ## Try it
 
-Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Pick **Everything**, then **Look around with sample data**, to explore with the sample family before entering your own numbers.
+Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge. It works on phones and computers, and you can add it to your Home Screen or Dock so it opens like an app and works offline. Tap **Look around with sample data** on the first screen to explore with the sample family before entering your own numbers.
 
 ## What's new
 
