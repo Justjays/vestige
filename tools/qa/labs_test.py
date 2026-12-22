@@ -18,6 +18,31 @@ PORT = 8799
 # Each check is JavaScript that returns [ok, detail]. It runs after sample data is loaded, in a fresh page.
 CHECKS = {
   # ---------------- Money Labs ----------------
+  # Quick add food: 176 cal per 100 g, so 200 g = 352 and 6 oz (170.1 g) = 299. Typed calories win. "And" splits only when both halves are found.
+  "Quick add food: weights, slices, sizes, typed calories and two foods": """(() => {
+    const f = q => lpQuickAll(q).map(p => p.hit ? [p.qty, p.hit.x.cal] : null), n = q => lpQuickAll(q).map(p => p.hit && p.hit.x.name).join(' | '), got = {g: f('200 g chicken breast'), oz: f('6 oz chicken breast'), cal: f('sandwich 450'), eggs: f('2 eggs'), bread: f('2 slices of bread'), fries: f('large fries'),
+      two: n('big mac and large fries'), cfa: n('I had an egg white grill from chick fila'), mac: n('mac and cheese'), nuts: f('12 almonds'), junk: f('eggs and xyzzy')};
+    const ok = String(got.g) === '1,352' && String(got.oz) === '1,299' && String(got.cal) === '1,450' && String(got.eggs) === '2,72' && String(got.bread) === '2,75' && got.fries[0] && got.two === "Big Mac (McDonald's) | French Fries, Large (McDonald's)" && got.cfa === 'Egg White Grill (Chick-fil-A)' && /^Macaroni/.test(got.mac) && !got.mac.includes('|') && got.nuts[0] === null && got.junk[0] === null;
+    view = 'lifefood'; lpDay = todayISO(); render(); const L = () => (LP().log[lpDay] || []).length, a = L(); document.querySelector('#lpQIn').value = 'big mac and large fries'; document.querySelector('#lpQbar').requestSubmit(); const b = L(); document.querySelector('#toastUndo').click();
+    return [ok && b === a + 2 && L() === a, {...got, a, b, c: L()}]; })()""",
+  # A $3,080 paycheck logged by hand: a $200 payroll deposit is separate income; a $3,000 one is the same check, swapped with a notice, and Undo keeps both.
+  "Paychecks: only a deposit of about the same size replaces one you logged": """(async () => {
+    const base = JSON.stringify(S), d = S.pay.anchor, run = async (amount, desc) => { S = migrate(JSON.parse(base)); S.transactions = S.transactions.filter(t => t.payday !== d); S.transactions.push({id: 'hand', type: 'income', date: d, payday: d, amount: 3080, desc: 'Paycheck', acct: 'checking'}, {id: 'bank', type: 'income', date: d, amount, desc, src: 'bank', acct: 'checking'}); save(); await new Promise(r => setTimeout(r, 150)); return S.transactions.some(t => t.id === 'hand'); };
+    const side = await run(200, 'SIDEJOB PAYROLL'), same = await run(3000, 'ACME PAYROLL'), msg = document.querySelector('#toast').textContent; document.querySelector('#toastUndo').click(); const back = ['hand', 'bank'].every(i => S.transactions.filter(t => t.id === i).length === 1); save();
+    return [side && !same && /3,000/.test(msg) && back && S.transactions.some(t => t.id === 'hand'), {side, same, msg, back}]; })()""",
+  "What if: no date shows a message, and the counts match the checklists": """(() => {
+    view = 'plans'; pnTab = 'whatif'; rpOpen = ''; render(); document.querySelector('[data-act=rpGo]').click(); const msg = document.querySelector('#toast').textContent, el = document.querySelector('#rpStart'), bad = !el.validity.valid; el.value = '2027-02-03'; el.dispatchEvent(new Event('input')); document.querySelector('[data-act=rpGo]').click(); const shown = !!document.querySelector('.rp-hero');
+    rpOpen = RP().plans[0].id; render(); const nums = q => [...document.querySelectorAll(q)].map(x => (x.textContent.match(/(\\d+)(?= handled)|\\d+$/) || ['0'])[0]).join(), a = nums('.rp-chip'), b = nums('.rp-shead .muted');
+    return [/Pick a date/.test(msg) && bad && el.validity.valid && shown && a === b, {msg, bad, shown, a, b}]; })()""",
+  "Sample data: font, color, tabs and text size still change": """(() => {
+    S = freshData(); S.setupDone = true; S.transactions.push({id: 'mine', type: 'expense', date: todayISO(), amount: 1, desc: 'mine', catId: ''}); save(); previewOn(); view = 'settings'; const d = document.documentElement; [['font', 'figtree'], ['tone', 'rose'], ['tabs', 'classic']].forEach(([k, v]) => { const b = document.createElement('button'); b.dataset[k + 'Set'] = v; document.body.appendChild(b); b.click(); b.remove(); });
+    const look = [d.dataset.font, d.dataset.tone, d.dataset.tabs].join(), z = document.createElement('button'); z.dataset.tsize = '1.25'; document.body.appendChild(z); z.click(); z.remove(); const size = localStorage.getItem(TSIZE_KEY); S.transactions.push({id: 'pv', type: 'expense', date: todayISO(), amount: 1, desc: 'pv', catId: ''}); save(); const safe = !localStorage.getItem(KEY).includes('"pv"'); previewOff();
+    return [!PREVIEW && look === 'figtree,rose,classic' && size === '1.25' && safe && S.transactions.length === 1, {look, size, safe, n: S.transactions.length}]; })()""",
+  "Bills: spaces aren't a name, and a pause that starts later says so": """(() => {
+    const n = S.bills.length, m = S.plans.length, f = $('#mform'); actions.addBill(); f.elements.name.value = '   '; f.elements.amount.value = '5'; f.requestSubmit(); const a = S.bills.length === n && $('#modal').open; f.elements.name.value = 'QA'; f.elements.name.dispatchEvent(new Event('input')); f.requestSubmit(); const ok = S.bills.length === n + 1;
+    actions.addPlan(); f.elements.name.value = '  '; f.elements.total.value = '10'; f.elements.amount.value = '5'; f.requestSubmit(); const p = S.plans.length === m; $('#modal').close();
+    const b = S.bills.find(x => x.name === 'Netflix'); b.pause = {from: addMonths(thisMonth(), 1), until: null}; save(); view = 'bills'; render(); const t = document.querySelector('#view').textContent, says = /Pauses \\w+/.test(t) && !!document.querySelector('[data-act=resumeBill]'); actions.resumeBill(b.id);
+    return [a && ok && p && says && !b.pause && !(b.pauseLog || []).length, {a, ok, p, says}]; })()""",
   # Sleep in two steps: bed 10:45 pm, up 6:15 am = 7.5 h on the morning's date; plus midnight, a fixed bedtime, a forgotten wake-up, a future time and an unstarted night.
   "Sleep: bed and wake times turn into the right night": """(() => {
     const at = (d, h, m) => new Date(2026, 11, d, h, m).getTime(), a = slNight('22:45', '06:15', at(20, 22, 45), at(21, 6, 15)), b = slNight('00:30', '07:00', at(21, 0, 30), at(21, 7, 0)), c = slNight('23:30', '06:30', at(20, 22, 45), at(21, 6, 30)),

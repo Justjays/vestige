@@ -32,6 +32,11 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - The welcome screen can be closed, and never comes back in a new window once you tap anything on it. Everything opens the regular Home. Tapping a tab leaves money setup.
 - The welcome screen shows the update line when an update is ready.
 - Recipe links always use Vestige's recipe reader, unless you pick your own server under How links work, Advanced. A wrong sync address no longer breaks them.
+- Paychecks: a bank deposit replaces a paycheck you logged by hand only when it's about the same size (60% to 160%). A side job's payroll stays separate. Every swap shows a message with Undo.
+- Quick add for food reads weights, slices and cups, small/medium/large, calories you type, and several foods joined by "and". It asks instead of guessing when it can't tell.
+- What if: pressing See the ripple without a date shows a message instead of doing nothing. The counts at the top match the checklists.
+- Font, color, tab style and text size can be changed while sample data is showing.
+- A bill paused from next month shows "Pauses Jan" and a Don't pause button. Names can't be only spaces. Leftover mentions of Progress and Plan now use the current section names.
 
 ## 0.9.62 — Dec 21, 2026 · Fewer save reminders
 - The Unsaved changes bar no longer shows up every time you open Vestige. Your changes are still kept on your device as you make them.
