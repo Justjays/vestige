@@ -15,10 +15,12 @@ img{max-width:100%;height:auto}
 .links a.on{color:#FF7A45;border-bottom-color:#FF7A45}
 .links a.cta{border:1.5px solid #3A4560;padding:11px 18px;border-radius:14px}
 .links a.cta:hover{border-color:#FF7A45}
-.foot{border-top:1px solid #1E2433;padding:56px 0 72px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px}
-.fabout{max-width:380px;display:flex;flex-direction:column;gap:14px}.fabout p{margin:0;color:#B6BDCE;line-height:1.6}.fabout .copy{color:#9AA3B8;font-size:14px}
-.fcols{display:flex;gap:56px;flex-wrap:wrap}.fcol{display:flex;flex-direction:column;gap:12px;min-width:140px}
-.fh{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#9AA3B8}.fcol a,.fcol span{font-weight:500}
+.foot{border-top:1px solid #1E2433;padding:32px 0 40px;display:flex;flex-direction:column;gap:24px}
+.ftop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.fabout{display:flex;flex-direction:column;gap:8px}.fabout p{margin:0;color:#B6BDCE;font-size:15px;line-height:1.5}
+.ficons{display:flex;gap:6px}.ficons a{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:92px;padding:11px 8px 10px;border-radius:14px;font-size:14px;font-weight:600;color:#B6BDCE;text-decoration:none}.ficons a:hover{background:#151B28;color:#EDEFF5}.ficons svg{width:23px;height:23px;fill:none;stroke:#FF7A45;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;font-size:14px;color:#9AA3B8}.fline nav{display:flex;flex-wrap:wrap;gap:8px 22px}.fline a{color:#9AA3B8;text-decoration:none;font-weight:500}.fline a:hover{color:#EDEFF5}
+@media (max-width:600px){.ftop{flex-direction:column;align-items:stretch}.ficons a{flex:1 1 0;min-width:0}}
 .rel{display:flex;gap:28px;padding:28px 0;border-top:1px solid #1E2433}.rel-v{flex:none;width:140px;display:flex;flex-direction:column;gap:4px}
 .accs{display:flex;flex-direction:column;gap:14px}
 .acc{background:#121724;border:1px solid #232A3A;border-radius:22px;overflow:hidden}
