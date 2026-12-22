@@ -20,7 +20,7 @@ img{max-width:100%;height:auto}
 .fabout{display:flex;flex-direction:column;gap:8px}.fabout p{margin:0;color:#B6BDCE;font-size:15px;line-height:1.5}
 .ficons{display:flex;gap:6px}.ficons a{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:92px;padding:11px 8px 10px;border-radius:14px;font-size:14px;font-weight:600;color:#B6BDCE;text-decoration:none}.ficons a:hover{background:#151B28;color:#EDEFF5}.ficons svg{width:23px;height:23px;fill:none;stroke:#FF7A45;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;font-size:14px;color:#9AA3B8}.fline nav{display:flex;flex-wrap:wrap;gap:8px 22px}.fline a{color:#9AA3B8;text-decoration:none;font-weight:500}.fline a:hover{color:#EDEFF5}
-@media (max-width:600px){.ftop{flex-direction:column;align-items:stretch}.ficons a{flex:1 1 0;min-width:0}}
+@media (max-width:600px){.ftop{flex-direction:column;align-items:stretch}.ficons{gap:2px}.ficons a{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}}
 .rel{display:flex;gap:28px;padding:28px 0;border-top:1px solid #1E2433}.rel-v{flex:none;width:140px;display:flex;flex-direction:column;gap:4px}
 .accs{display:flex;flex-direction:column;gap:14px}
 .acc{background:#121724;border:1px solid #232A3A;border-radius:22px;overflow:hidden}
