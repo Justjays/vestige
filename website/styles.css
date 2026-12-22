@@ -124,13 +124,15 @@ section[style*="padding: 48px 0"]{padding:clamp(32px,4.5vw,48px) 0!important}
 /* ---- Home and Pricing: plain project pages ---- */
 .ws{padding-top:40px;padding-bottom:88px}
 .ws a:not(.brand){text-underline-offset:5px}
-.ws-top{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-end;justify-content:space-between}
 .ws-intro{flex:1 1 560px;min-width:0;max-width:720px}
 .ws-intro h1{margin:0;font-size:clamp(40px,4.6vw,56px)!important;line-height:1.1;font-weight:800;letter-spacing:0!important}
 .ws-intro p{margin:20px 0 0;font-size:clamp(20px,2vw,25px);line-height:1.5;font-weight:500;color:#E4E7EF}
-.ws-links{display:flex;flex-direction:column;font-size:19px;font-weight:700}
-.ws-links a,.ws-a{color:#A9B3F5;text-decoration:underline}.ws-links a:hover,.ws-a:hover{color:#CCD2FB}
-.ws-links a{padding:10px 0}.ws-a{font-weight:700}
+.ws-a{color:#A9B3F5;text-decoration:underline;font-weight:700}.ws-a:hover{color:#CCD2FB}
+.ws-hero{max-width:1040px}
+.ws-hero h1{margin:0;font-size:clamp(34px,4.4vw,54px)!important;line-height:1.16;font-weight:800;letter-spacing:-.01em!important;text-wrap:balance}
+.ws-hero p{margin:22px 0 0;font-size:clamp(19px,1.8vw,22px);line-height:1.55;font-weight:500;color:#C8CEDC;max-width:700px}
+.ws-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px;font-size:18px;color:#C8CEDC}
+.ws-btn{background:#1A2131;border:1.5px solid #3A4560;border-radius:14px;padding:15px 26px;font-weight:700}.ws-btn:hover{border-color:#FF7A45}
 .ws-shot{display:block;width:100%;height:auto;margin-top:56px;border-radius:18px;border:1px solid #2A3245}
 .ws-cap{margin:14px 0 0;font-size:16px;color:#9AA3B8}
 .ws section{margin-top:80px}
