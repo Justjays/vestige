@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SD5gs4SlyJ9boEbGqfOH2GoolO4JHl5MHfw0Zv80qrs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="0f382e555ea4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dFTJXyguV/5E8cdzAKDyv08mPDH9lnF/D9IgWHL5VFM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6116b0c782c8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1586,6 +1586,19 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 /* footer, About, Patch notes */
 .appfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:36px 0 0;padding:18px 0 4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .appfoot a{color:var(--muted);text-decoration:none;font-weight:600} .appfoot a:hover{color:var(--accent-text,var(--accent))} .appfoot i{font-style:normal;opacity:.5}
+/* the phone menu, in the SLEEK style: every page as an icon over a word, six to a row */
+.avmenu.slim{gap:0;padding:12px 10px 8px}
+.mm-top{display:flex;align-items:center;gap:8px;padding:0 4px 4px} .mm-top .av-i{width:34px;height:34px;font-size:15px;flex:none} .mm-top .filechip{flex:1;min-width:0;box-sizing:border-box;justify-content:flex-start;border:0;background:none;box-shadow:none;padding:4px} .mm-top .filechip small{display:block !important}
+.mm-row{display:flex} .mm-g{flex:3 1 0;min-width:0} .mm-g.wide{flex:6 1 0} .mm-g h4{margin:0;padding:9px 0 2px 8px;font-size:11.5px;font-weight:700;color:var(--muted);height:16px;box-sizing:content-box}
+.mm-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))} .mm-g.wide .mm-t,.mm-u{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.mm-t button,.mm-u button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:54px;border:1px solid transparent;border-radius:12px;font-size:10.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.mm-t svg.i,.mm-u svg.i{width:20px;height:20px;color:#A9B2F2} .mm-t button.on{border-color:var(--accent);background:var(--panel-2)} .mm-t button.on svg.i{color:var(--accent)}
+.mm-t button:focus-visible,.mm-u button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px} .mm-t button:active,.mm-u button:active{background:var(--hover)}
+.mm-t .sk-d{position:absolute;top:7px;left:calc(50% + 10px);width:7px;height:7px;border-radius:50%;background:var(--good)} .mm-t .sk-d.late{background:var(--bad)}
+@media (max-width:380px){ .mm-t button,.mm-u button{font-size:9.8px;letter-spacing:-.03em} }
+.mm-u{border-top:1px solid var(--line);margin-top:8px;padding-top:6px} .mm-u button{color:var(--muted)} .mm-u svg.i{color:var(--muted)} .mm-u button.on,.mm-u button.on svg.i{color:var(--accent)}
+.avmenu .mm-u .wn-dot::after{top:8px;left:calc(50% + 10px);right:auto}
+
 /* patch notes, in the SLEEK style: icon-over-word tabs, then plain rows with a small icon */
 .pnl-find{position:relative;margin:0 0 14px} .pnl-find svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round} .pnl-find input{width:100%;box-sizing:border-box;padding-left:42px}
 .pnl{padding:6px 24px 10px} .pnl-day{padding:18px 0 20px;border-top:1px solid var(--line)} .pnl-day:first-child{border-top:0}
@@ -8370,7 +8383,25 @@ function syncTopBar(){
   $$(".avbtn").forEach(b => { b.querySelector(".av-i").textContent = init; b.querySelector(".av-i").style.background = profileColor(ACTIVE); b.querySelector(".av-dot").className = "av-dot " + st; b.title = st === "ok" ? "Saved" : st === "bad" ? "Not saving to file" : "Not saved to a file yet"; });
 }
 function fileState(){ try { const m = fileChipHTML().match(/filechip (\w+)/); return m ? m[1] : "warn"; } catch(e) { return "warn"; } }
+// On a phone the menu is every page in three short rows, then the extras. On a computer the sidebar has the pages, so it keeps the longer menu below.
+function phoneMenuHTML(){
+  const cur = SIDE_OF[view] || view, priv = document.body.classList.contains("privacy"), many = allProfiles().length > 1;
+  const G = Object.fromEntries(SIDENAV.map(([l, it]) => [l || "", it.filter(x => viewOn(x[0]))]));
+  const group = (l, wide) => !G[l] || !G[l].length ? "" : `<div class="mm-g ${wide ? "wide" : ""}"><h4>${l}</h4><div class="mm-t">${G[l].map(([v, n, ic]) => { const m = sideNote(v);
+    return `<button type="button" class="${cur === v ? "on" : ""}" data-act="avGo" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""} ${m ? `aria-label="${n}, ${m[0]}"` : ""}>${icon(ic, "i")}<span>${n}</span>${m ? `<i class="sk-d ${m[1] ? "late" : ""}"></i>` : ""}</button>`; }).join("")}</div></div>`;
+  const extra = (act, path, l, full, cls = "") => `<button type="button" data-act="${act}" class="${cls}" ${full ? `aria-label="${full}"` : ""}><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${path}</svg><span>${l}</span></button>`;
+  return `<div class="mm-top"><i class="av-i" style="background:${esc(profileColor(ACTIVE))}">${esc((activeName() || "M").slice(0, 1).toUpperCase())}</i><div class="avm-file" style="flex:1;min-width:0">${fileChipHTML()}</div><button type="button" class="btn small" data-act="avPeople">${many ? "Switch person" : "Add partner"}</button></div>
+    <div class="mm-row">${group("")}${group("House")}</div><div class="mm-row">${group("Money", 1)}</div><div class="mm-row">${group("You")}${group("Growth")}</div>
+    <div class="mm-u">${extra("avPrivacy", '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>', priv ? "Show" : "Hide", priv ? "Show amounts" : "Hide amounts", priv ? "on" : "")}
+      ${isStandalone() ? "" : extra("installApp", '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/>', "Install")}
+      ${extra("pushGo", '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', "Alerts", "Notifications")}
+      ${extra("avSafety", '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>', "Copies", "Safety copies")}
+      ${extra("avWhatsNew", FOOT_ICONS.patchnotes, "What's new", wnUnread() ? "What's new, unread" : "", wnUnread() ? "wn-dot" : "")}
+      <button type="button" data-act="avGo" data-id="settings" class="${cur === "settings" ? "on" : ""}">${icon("cog", "i")}<span>Settings</span></button></div>`;
+}
 function avMenuHTML(){
+  const box = $("#avMenu"); if (box) box.classList.toggle("slim", !sideMode());
+  if (!sideMode()) return phoneMenuHTML();
   const st = fileState(), theme = (() => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch(e) { return "auto"; } })(), priv = document.body.classList.contains("privacy");
   const people = allProfiles();
   return `<div class="avm-head"><i class="av-i" style="background:${esc(profileColor(ACTIVE))}">${esc((activeName() || "M").slice(0, 1).toUpperCase())}</i><div><b>${esc(activeName() || "Me")}</b><span>${people.length > 1 ? `${people.length} people in this save file` : "Just you"}</span></div><button type="button" class="btn small" data-act="avPeople">${people.length > 1 ? "Switch" : "Add partner"}</button></div>
@@ -8394,8 +8425,7 @@ const avKey = e => { if (e.key === "Escape") closeAvMenu(); };
 Object.assign(actions, {
   avMenu(_, btn){
     if ($("#avMenu")) { closeAvMenu(); return; }
-    const m = document.createElement("div"); m.id = "avMenu"; m.className = "avmenu"; m.setAttribute("role", "menu"); m.innerHTML = avMenuHTML();
-    document.body.appendChild(m);
+    const m = document.createElement("div"); m.id = "avMenu"; m.className = "avmenu"; m.setAttribute("role", "menu"); document.body.appendChild(m); m.innerHTML = avMenuHTML();
     const r = (btn || $(".avbtn")).getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1;
     if (innerWidth >= 861) { m.style.top = "auto"; m.style.right = "auto"; m.style.bottom = `${Math.max(8, innerHeight - r.top + 8)}px`; m.style.left = `${Math.max(8, r.left)}px`; }
     setTimeout(() => document.addEventListener("keydown", avKey), 0);
@@ -12418,7 +12448,7 @@ const sideFootHTML = () => SIDE_FOOT.map(([v, l, ic]) => sideItem(v, l, ic, SIDE
 const FOLD_KEY = "vestige-side-fold";
 let sideFolds = (() => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch(e) { return {}; } })(), sideLast = null;
 const saveFolds = () => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(sideFolds)); } catch(e) {} };
-// "Fits" (the default): every page in one fixed list. Nothing opens, closes or scrolls; the rows share the height of the window.
+// "Color" (the default) and "Plain": every page in one fixed list. Nothing opens, closes or scrolls; the rows share the height of the window.
 // Short notes beside a page, only when something there needs you. [text, late?]
 const SIDE_NOTES = {
   dashboard: () => { const n = inboxItems().length; return n && [`${n} new`]; },
@@ -15516,9 +15546,9 @@ const ACCENTS = {
   vestige: {name: "Vestige", desc: "Ember on midnight navy", light: "#FF7A45", dark: "#FF7A45", sw: ["#FF7A45", "#9AA6F0"]},
 };const curAccent = () => "vestige";
 const TONE_KEY = "vestige-tone", TONES = [["ember","Ember","#FF7A45"],["verdigris","Verdigris","#4FB8A4"],["dusk","Dusk","#9AA6F0"],["rose","Rose","#EBA1B6"],["vellum","Vellum","#E4D5AE"]];   // the color choice, kept per device
-const SIDE_STYLES = [["fit", "Fits"], ["fit-color", "Color"], ["fit-sleek", "Sleek"], ["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
+const SIDE_STYLES = [["fit-color", "Color"], ["fit-sleek", "Sleek"], ["fit", "Plain"], ["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
 const curTabs = () => { try { return localStorage.getItem("vestige-tab-style") === "classic" ? "classic" : "hud"; } catch(e) { return "hud"; } };
-const curSide = () => { try { const v = localStorage.getItem("vestige-side-look"); return SIDE_STYLES.some(x => x[0] === v) ? v : "fit"; } catch(e) { return "fit"; } };
+const curSide = () => { try { const v = localStorage.getItem("vestige-side-look"); return SIDE_STYLES.some(x => x[0] === v) ? v : "fit-color"; } catch(e) { return "fit-color"; } };
 const sideFits = () => curSide().startsWith("fit");   // the styles that show every page at once
 const curTone = () => { try { const t = localStorage.getItem(TONE_KEY); return TONES.some(x => x[0] === t) ? t : "ember"; } catch(e) { return "ember"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
