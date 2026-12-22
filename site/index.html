@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-SpyWfEtiiNwTErJbaM6DrpxNP1ZuXIAr33maWki69U8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="db38d59b0cf3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ycmu3GrIthNEyTwNmEtrlIM3hRNRI9vwxnhGgAC25Jo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="f0b6c18e0607">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1000,7 +1000,6 @@ tr.autorow td{background:color-mix(in srgb,var(--chart-2) 5%,transparent)}
 .autonote{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px}
 .t-skip{color:inherit !important;opacity:.85;font-size:12px;margin-left:6px;text-decoration:underline;text-underline-offset:2px}
 .t-math div span{display:flex;align-items:baseline;flex-wrap:wrap}
-.banner.skipbar.on{background:color-mix(in srgb,var(--chart-2) 10%,var(--panel));border-color:color-mix(in srgb,var(--chart-2) 30%,transparent)}
 .skipbtn{color:var(--muted) !important}
 .meta .skipbtn{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 /* ===== neutral palette fixes ===== */
@@ -1598,6 +1597,18 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 .gr-more{grid-column:1/-1;box-sizing:border-box;padding:22px 24px;border:1px solid var(--accent);border-radius:22px;background:var(--panel)}
 .gr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px} .gr-head h3{margin:0;font-size:19px;font-weight:700} .gr-head span{font-size:14px;color:var(--muted)}
 .gr-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px} .gr-box div{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);font-size:16px;font-weight:700} .gr-box span{display:block;margin-bottom:2px;font-size:13px;font-weight:500;color:var(--muted)} .gr-box em{font-style:normal;color:var(--accent)} .gr-box small{font-size:13px;font-weight:500;color:var(--muted)}
+.gr-title{display:flex;align-items:baseline;gap:14px} .gr-link{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);padding:4px 2px;border-radius:6px} .gr-link:hover{text-decoration:underline} .gr-link:focus-visible{outline:2px solid var(--accent)} .gr-title .gr-link{margin-left:auto}
+.gr-key{flex-wrap:wrap;align-items:center} .gr-skip{margin-left:auto} .gr-skip .gr-link{font-size:13px}
+.gr-add{background:transparent;border:1.5px dashed color-mix(in srgb,var(--gr1) 32%,var(--line))} .gr-add[aria-expanded=true]{border-style:solid} .gr-add .d{stroke-width:3;stroke-dasharray:6 8.36;stroke:color-mix(in srgb,var(--gr1) 45%,var(--line))} .gr-add path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+/* alone on its row, the empty ring becomes a slim strip */
+@media (min-width:1181px){ .gr-grid:is(.n1,.n4,.n5) .gr-add:nth-of-type(4n+1){grid-column:1/-1;display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;align-content:center;gap:0 14px;padding:13px 16px;border-radius:18px;text-align:left} .gr-grid:is(.n1,.n4,.n5) .gr-add:nth-of-type(4n+1) .gr-svg{grid-row:1/3;width:44px;margin:0} .gr-grid:is(.n1,.n4,.n5) .gr-add:nth-of-type(4n+1) b{align-self:end} .gr-grid:is(.n1,.n4,.n5) .gr-add:nth-of-type(4n+1) span{align-self:start} }
+@media (min-width:601px) and (max-width:1180px){ .gr-grid:is(.n1,.n5) .gr-add:nth-of-type(3n+1){grid-column:1/-1;display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;align-content:center;gap:0 14px;padding:13px 16px;border-radius:18px;text-align:left} .gr-grid:is(.n1,.n5) .gr-add:nth-of-type(3n+1) .gr-svg{grid-row:1/3;width:44px;margin:0} .gr-grid:is(.n1,.n5) .gr-add:nth-of-type(3n+1) b{align-self:end} .gr-grid:is(.n1,.n5) .gr-add:nth-of-type(3n+1) span{align-self:start} }
+@media (max-width:600px){ .gr-add:nth-of-type(2n+1){grid-column:1/-1;display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;align-content:center;gap:0 14px;padding:13px 16px;border-radius:18px;text-align:left} .gr-add:nth-of-type(2n+1) .gr-svg{grid-row:1/3;width:44px;margin:0} .gr-add:nth-of-type(2n+1) b{align-self:end} .gr-add:nth-of-type(2n+1) span{align-self:start} }
+.gr-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 20px} .gr-kinds button,.gr-quick button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;background:var(--panel-2);transition:border-color .15s}
+.gr-kinds button{display:flex;align-items:flex-start;gap:13px;padding:15px 16px;font-size:13px;line-height:1.45;color:var(--muted)} .gr-kinds b{display:block;margin-bottom:2px;font-size:15px;font-weight:700;color:var(--ink)} .gr-kinds svg{width:22px;height:22px;flex:none;margin-top:1px;color:var(--accent)}
+.gr-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .gr-quick button{padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.gr-kinds button:hover,.gr-quick button:hover{border-color:var(--accent)} .gr-kinds button:focus-visible,.gr-quick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){ .gr-kinds{grid-template-columns:minmax(0,1fr);gap:8px} .gr-kinds button{padding:13px 14px} }
 .gr-cap{margin:0;font-size:13px;color:var(--muted)}
 .gr-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:640px;margin-top:10px} .gr-bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:112px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums} .gr-bars i{width:100%;max-width:52px;border-radius:7px;background:var(--gr1)} .gr-bars .now i{background:var(--accent)} .gr-bars .now{color:var(--ink)} .gr-bars .zero i{background:var(--track,#232b3d)}
 .gr-more .d-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px} .gr-more{scroll-margin:90px 0 24px}
@@ -1928,10 +1939,6 @@ td.c-name > .cat-ico{vertical-align:-8px}
 @media (max-width:980px){.labs-wrap{grid-template-columns:1fr} .labs-col{position:static;max-height:none;overflow:visible}}
 @media (prefers-reduced-motion:reduce){.sw i,.sw i::after{transition:none}}
 
-.start-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.start-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:16px 18px;margin:0;background:var(--panel);border-radius:18px;box-shadow:var(--shadow)}
-.start-tile:hover{box-shadow:0 0 0 2px var(--accent-line,var(--accent)) inset,var(--shadow)} .start-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.start-tile > div{display:flex;flex-direction:column;gap:3px} .start-tile b{font-size:15px} .start-tile > div > span{font-size:13px;color:var(--muted);line-height:1.45}
 
 /* empty states: one compact line with a small picture, so pages don't have big blank boxes */
 .empty.has-art{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;text-align:left;gap:12px 14px;padding:14px 16px}
@@ -2275,9 +2282,6 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 
 /* ---- Phone tidy-ups: Goals & debts ---- */
 @media (max-width:600px){
-  .goal-adds{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .goal-adds > div:first-child{display:none}
-  .goal-adds .btn{padding-left:6px !important;padding-right:6px !important;font-size:13.5px;white-space:nowrap;min-width:0;width:100%}
   .di-act{grid-column:auto;order:0;justify-self:end;align-self:center}
   .debt-item{grid-template-columns:minmax(0,1fr) auto auto !important;column-gap:12px}
   .di-act .btn{flex:0 0 auto;min-width:0 !important;padding-left:14px !important;padding-right:14px !important}
@@ -3792,10 +3796,21 @@ function goalRingSVG(g, f){
   return `<svg class="gr-svg" viewBox="0 0 88 88" aria-hidden="true"><g transform="rotate(-90 44 44)">${arc(40, f.p, "o")}${f.share === null ? "" : arc(31, f.share, "i")}</g><text x="44" y="49">${Math.floor(f.p * 100)}%</text></svg>`;
 }
 function goalCardsHTML(list){
-  return `<div class="gr-key"><span><i></i>Saved overall</span>${list.some(g => goalFacts(g).share !== null) ? `<span><i class="m"></i>This month</span>` : ""}</div>
-    <div class="gr-grid n${Math.min(5, list.length)}">${list.map(g => { const f = goalFacts(g), open = goalOpen === g.id;
+  const ym = thisMonth(), all = goalsSkippedAll(ym), adding = goalOpen === "+" || !S.goals.length;
+  const key = list.length ? `<div class="gr-key"><span><i></i>Saved overall</span>${list.some(g => goalFacts(g).share !== null) ? `<span><i class="m"></i>This month</span>` : ""}${skippableGoals(ym).length ? `<span class="gr-skip">${all ? `Goals are skipped for ${monthLabel(ym, {month: "long"})}` : ""}<button type="button" class="gr-link" data-act="skipGoalsMonth" title="Set nothing aside this month. Goals start again on ${nextMonthName()} 1.">${all ? "Resume" : "Skip this month"}</button></span>` : ""}</div>` : "";
+  const add = `<button type="button" class="gr-card gr-add" data-act="goalOpen" data-id="+" aria-expanded="${adding}"><svg class="gr-svg" viewBox="0 0 88 88" aria-hidden="true"><circle class="d" cx="44" cy="44" r="40"/><path d="M44 33v22M33 44h22"/></svg><b>Add a goal</b><span>${list.length ? "Save for something" : "Start with your first one"}</span></button>${adding ? goalAddHTML() : ""}`;
+  return `${key}
+    <div class="gr-grid n${Math.min(5, list.length + 1)}">${list.map(g => { const f = goalFacts(g), open = goalOpen === g.id;
       const st = f.done ? ["ok", g.type === "fund" ? "Fully funded" : "Goal reached"] : !f.gm ? ["", g.date ? "Date has passed" : "No date"] : f.gm.skipped ? ["", "Skipped this month"] : f.gm.left > 0 ? ["go", `${cash0(f.gm.left)} to go<i class="tm"> this month</i>`] : ["ok", "Done this month"];
-      return `<button type="button" class="gr-card" data-act="goalOpen" data-id="${esc(g.id)}" aria-expanded="${open}">${goalRingSVG(g, f)}<b>${esc(g.name)}</b><span>${cash0(g.current)} of ${cash0(g.target)}</span><span class="${st[0]}">${st[1]}</span></button>${open ? goalMoreHTML(g, f) : ""}`; }).join("")}</div>`;
+      return `<button type="button" class="gr-card" data-act="goalOpen" data-id="${esc(g.id)}" aria-expanded="${open}">${goalRingSVG(g, f)}<b>${esc(g.name)}</b><span>${cash0(g.current)} of ${cash0(g.target)}</span><span class="${st[0]}">${st[1]}</span></button>${open ? goalMoreHTML(g, f) : ""}`; }).join("")}${add}</div>`;
+}
+// What the empty ring opens: the three kinds of goal in plain words, then the ready-made ones
+function goalAddHTML(){
+  const K = [["save", "piggy", "Something I want", "A trip, a car, an emergency fund"], ["fund", "calendar", "A bill I know is coming", "Registration, Christmas, yearly insurance"], ["debt", "card", "Paying off a debt", "A card, a car loan, a student loan"]];
+  return `<section class="gr-more" id="goalMore" aria-label="Add a goal"><div class="gr-head"><h3>What's the goal?</h3></div>
+    <div class="gr-kinds">${K.map(([k, ic, t, d]) => `<button type="button" data-act="addGoal" data-id="${k}">${icon(ic, "i")}<span><b>${t}</b>${d}</span></button>`).join("")}</div>
+    <p class="gr-cap">Or start with one of these. You can change every number.</p>
+    <div class="gr-quick">${goalTplList().map((t, i) => `<button type="button" data-act="goalTpl" data-id="${i}" title="${esc(t.d)}">${esc(t.n)}</button>`).join("")}</div></section>`;
 }
 function goalMoreHTML(g, f){
   const ym = thisMonth(), H6 = [5, 4, 3, 2, 1, 0].map(k => { const m = addMonths(ym, -k); return {m, v: r2((g.log || []).filter(l => l.date.startsWith(m)).reduce((a, l) => a + l.amount, 0))}; }), top = Math.max(...H6.map(x => x.v)), id = esc(g.id);
@@ -4454,20 +4469,14 @@ goals(){
   };
   const totalDebt = debts.reduce((a, g) => a + g.current, 0);
   const ymNow = thisMonth(), sk = skippableGoals(ymNow);
-  let html = (sk.length ? `<div class="banner skipbar ${goalsSkippedAll(ymNow) ? "on" : ""}"><span>${goalsSkippedAll(ymNow)
-      ? `<b>Goals are skipped for ${monthLabel(ymNow, {month: "long"})}.</b> Nothing is set aside this month. They start again on ${nextMonthName()} 1, with the monthly amount adjusted to stay on track.`
-      : `Tight month? You can <b>skip setting money aside for goals</b> in ${monthLabel(ymNow, {month: "long"})}. They start again automatically on ${nextMonthName()} 1.`}</span>
-      <button class="btn small ${goalsSkippedAll(ymNow) ? "" : "primary"}" data-act="skipGoalsMonth">${goalsSkippedAll(ymNow) ? "Resume this month" : "Skip goals this month"}</button></div>` : "")
-    + `<div class="toolbar goal-adds"><div style="flex:1"></div><button class="btn" data-act="goalTemplates">Templates</button><button class="btn" data-act="addGoal" data-id="save">+ Savings goal</button><button class="btn" data-act="addGoal" data-id="fund">+ Sinking fund</button><button class="btn" data-act="addGoal" data-id="debt">+ Debt</button></div>`;
+  let html = "";
   // The debt plan (debt-free date, extra-payment slider, payoff order) lives at the bottom of this page
   const payoffHTML = flatDebts().length ? `<h2 class="section-title" id="debtPlanSec" style="margin-top:26px">Debt plan</h2>${views.debtplan()}` : "";
-  // Sections you're using come first; the ones you haven't started collapse into one small "start one" row at the bottom, so there are no big blank cards
   const secs = [
-    // Savings goals and sinking funds share one row of cards; new ones wrap onto the next row the same way
-    {k: "save", title: saves.length && funds.length ? "Savings goals &amp; sinking funds" : saves.length ? "Savings goals" : "Sinking funds", list: saves.concat(funds), cls: "goals goals-row", ico: "piggy", add: "Savings goal", blurb: "An emergency fund, a trip, something you're saving up for."},
-    {k: "debt", title: `Debts${debts.length ? ` <span class="muted" style="font-weight:400">· ${money(totalDebt)} total</span>` : ""}`, list: debts, cls: "goals goals-row debts-grid", ico: "card", add: "Debt", blurb: "Credit cards, car loans, student loans. Watch them shrink and get a payoff plan.", after: () => payoffHTML}];
-  const fundTile = {k: "fund", ico: "calendar", add: "Sinking fund", blurb: "Spread out costs that don't come monthly, like registration, Christmas or a yearly bill."};
-  const used = secs.filter(x => x.list.length), unused = secs.filter(x => !x.list.length).flatMap(x => x.k === "save" ? [x, fundTile] : [x]);
+    // Savings goals and sinking funds share the cards, which end with an empty ring for adding any kind of goal, a debt included
+    {k: "save", title: saves.length && funds.length ? "Savings goals &amp; sinking funds" : saves.length ? "Savings goals" : funds.length ? "Sinking funds" : "Goals", list: saves.concat(funds), cls: "goals goals-row"},
+    {k: "debt", title: `Debts${debts.length ? ` <span class="muted" style="font-weight:400">· ${money(totalDebt)} total</span>` : ""}`, list: debts, cls: "goals goals-row debts-grid", after: () => payoffHTML}];
+  const used = secs.filter(x => x.k === "save" || x.list.length);
   // Debts: rows (1.5.1 test) or the original cards; the last one you picked is remembered.
   let debtsStyle = (() => { try { return localStorage.getItem("vestige-debts-style") === "cards" ? "cards" : "rows"; } catch(e) { return "rows"; } })();
   Object.assign(actions, { debtsStyle(k){ debtsStyle = k === "cards" ? "cards" : "rows"; try { localStorage.setItem("vestige-debts-style", debtsStyle); } catch(e) {} render(); } });
@@ -4487,8 +4496,7 @@ goals(){
   used.forEach((x, n) => { const single = x.k === "debt" ? x.list.filter(g => !(g.items && g.items.length)) : [], groups = x.k === "debt" ? x.list.filter(g => g.items && g.items.length) : [];
     const seg = "";  // Rows only; the Cards option was removed (1.5.1)
     const _unusedSeg = x.k === "debt" && x.list.length ? `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Debts view" style="margin:0 0 12px">${[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${debtsStyle === k}" class="${debtsStyle === k ? "on" : ""}" data-act="debtsStyle" data-id="${k}">${l}</button>`).join("")}</div>` : "";
-    const body = x.k === "save" ? `${goalCardsHTML(x.list)}` : x.k === "debt" ? `${seg}${false ? "" : `${single.length ? `<div class="debt-list">${single.map(debtRow).join("")}</div>` : ""}${groups.length ? `<div class="${x.cls}">${groups.map(card).join("")}</div>` : ""}`}` : `<div class="${x.cls}">${x.list.map(card).join("")}</div>`; html += `<h2 class="section-title" ${n ? 'style="margin-top:26px"' : ""}>${x.title}</h2>${body}${x.after ? x.after() : ""}`; });
-  if (unused.length) html += `${used.length ? `<h2 class="section-title" style="margin-top:26px">Start something new</h2>` : ""}<div class="start-grid">${unused.map(x => `<button type="button" class="card start-tile" data-act="addGoal" data-id="${x.k}"><span class="h-ico">${icon(x.ico)}</span><div><b>Add a ${x.add.toLowerCase()}</b><span>${x.blurb}</span></div></button>`).join("")}</div>`;
+    const body = x.k === "save" ? `${goalCardsHTML(x.list)}` : x.k === "debt" ? `${seg}${false ? "" : `${single.length ? `<div class="debt-list">${single.map(debtRow).join("")}</div>` : ""}${groups.length ? `<div class="${x.cls}">${groups.map(card).join("")}</div>` : ""}`}` : `<div class="${x.cls}">${x.list.map(card).join("")}</div>`; html += `<div class="gr-title" ${n ? 'style="margin-top:26px"' : ""}><h2 class="section-title">${x.title}</h2>${x.k === "debt" ? `<button type="button" class="gr-link" data-act="addGoal" data-id="debt">Add a debt</button>` : ""}</div>${body}${x.after ? x.after() : ""}`; });
   return html;
 },
 
@@ -4908,7 +4916,7 @@ function goalModal(g, type, pre){
     if (t === "debt") { const cur = num(fd.current); rec = {type: "debt", name: fd.name.trim(), current: cur, start: Math.max(num(fd.start) || cur, cur), ...(fd.paymode ? {apr: num(fd.apr), ...debtPlanRead(fd)} : {})}; }
     else { rec = {type: t, name: fd.name.trim(), target: num(fd.target), current: num(fd.current), date: fd.date, repeat: t === "fund" && !!fd.repeat};
       if (rec.target <= 0) { alertField("target", "Enter a target amount"); return false; } }
-    if (g) Object.assign(g, rec); else S.goals.push({id: uid(), log: [], ...rec});
+    if (g) Object.assign(g, rec); else { S.goals.push({id: uid(), log: [], ...rec}); if (goalOpen === "+") goalOpen = ""; }
     save();
   });
   bindDebtPlanFields();
@@ -8631,7 +8639,6 @@ const LAB_FEATURES = [
   ["stub", "Paystub details", "Enter the lines from your paystub (numbers only) to see where your pay goes and predict take-home from your real deductions."],
   ["pto", "PTO bank", "Track paid time off: what you have, what you earn each paycheck, and what's left after the days off you plan."],
   ["side", "Side income", "Log gig and side-job money and how much to set aside for taxes, with quarterly due dates."],
-  ["take", "What would it take?", "See how many overtime hours, extra shifts or paychecks it would take to reach a goal or pay off a debt."],
   ["inv", "Investments and other accounts", "Watch an HSA, brokerage account, 529 plan or kids' savings grow over time."],
   ["grow", "Growth calculator", "See what money grows to with monthly additions and compound growth."],
   ["cards", "Card details", "Statement dates, due dates, how much of each limit you're using, interest costs and pay-in-full tracking."],
@@ -8662,23 +8669,23 @@ const LAB_FEATURES = [
 ];
 let labPickOpen = null, labListOpen = false; window.labPick = el => { labPickOpen = el.open; };
 // Labs holds a few tools at a time. Testing items (new looks and features being confirmed) sit in their own card at the bottom.
-const LAB_GROUPS = [];   // Labs closed for the public release (Vestige 1.9): the rest were cut, What would it take? and Money coming back live on Progress and Bills
+const LAB_GROUPS = [];   // Labs closed for the public release (Vestige 1.9): the rest were cut, and Money coming back lives on Bills
 const LAB_TEST_GROUPS = [];
 // Tools that only make sense when you're paid by the hour; hidden (not deleted) for salary
 const LAB_HOURLY_ONLY = ["paid", "shift", "pto", "whsteady"];
-const LAB_SALARY_DESC = {take: "See how many paychecks it would take to reach a goal or pay off a debt."};
+const LAB_SALARY_DESC = {};
 // Graduated out of Labs (Dec 3): By paycheck + Due date balancer → Plan → Paychecks; Money health checkup → Reports; Sync → Settings → Save & backup
 // Archived Dec 3, 2026 (Labs reset). Their code and anything you entered in them stay put; they're just not in Labs.
 // Graduated Dec 7 (1.5): Quick-add favorites -> Today; Balance check-in -> Today and Accounts (checkIn); Something looks off, Days of cushion, Cost to be me -> Reports; Year-to-date pay -> Plan -> Paychecks.
 // Shelved Dec 7 (Jay, to revisit later): whsteady, split, swipe, billsux. Their code and saved data stay.
 const LAB_ARCHIVED = ["pto", "side", "taxtags", "nws", "ins", "wish", "subs", "gifts", "kidc", "car", "settle", "credit", "cards", "saved", "insure", "loan", "accts", "run", "ret", "inv", "grow", "home", "whsteady", "split", "swipe", "billsux", "qfav", "hikes", "costme", "cushion", "balcheck", "ytd"];
 // Graduated Dec 8 (Vestige 1.8): these left Labs and are always on. Hourly-only ones still hide on salary.
-const LAB_GRAD = ["take", "back"];   // Dec 8 (1.8.3): Was I paid right?, Paystub details, Pick up a shift? and Lean-paycheck plan went back to Labs
+const LAB_GRAD = ["back"];   // Dec 8 (1.8.3): Was I paid right?, Paystub details, Pick up a shift? and Lean-paycheck plan went back to Labs
 // Cut for the public release (Dec 8, Vestige 1.9): never live, whatever an old save file says. Their data stays in the file.
 const LAB_CUT = ["tax", "paid", "stub", "shift", "lean"];
 const labLive = k => LAB_CUT.includes(k) ? false : LAB_GRAD.includes(k) ? !(isSalary() && LAB_HOURLY_ONLY.includes(k)) : !!(LB().on && LB().on[k]) && !LAB_ARCHIVED.includes(k);
-const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Vestige installed, press and hold (or right-click) the Vestige icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), take: () => labTake(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
-let labTab = "take";
+const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Vestige installed, press and hold (or right-click) the Vestige icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
+let labTab = "back";
 
 // ---- Needs / Wants / Savings ----
 const NWS = [["need", "Needs", "Rent, utilities, groceries, insurance, gas: what you'd pay no matter what"], ["want", "Wants", "Dining out, fun, shopping, subscriptions"], ["save", "Savings & debt", "Goals, savings and paying down debt beyond the minimums"]];
@@ -8823,7 +8830,7 @@ Object.assign(views, {
     return labsGrid({title: "Labs features", groups: all, F, isOn: k => !!L.on[k], isOpen: k => labOpenSet.has(k) && !!LAB_VIEWS[k], openAct: "labOpen", allAct: "labAll", onAttr: "data-labon",
       del: k => `<button type="button" class="lf2-del" data-act="labRemove" data-id="${k}" aria-label="Delete ${esc(F[k][1])} from Labs" title="Delete from Labs">${icon("trash")}</button>`,
       footer: `${nGone ? `<details class="labs-gone"><summary>${nGone} deleted · bring one back</summary>${goneKeys.map(k => `<div class="lf2-gone"><span>${F[k][1]}</span><button class="btn small" data-act="labRestore" data-id="${k}">Bring back</button></div>`).join("")}</details>` : ""}<p class="note small" style="margin:12px 4px 0">Nothing in Labs changes your paychecks, Budget, Bills or Today unless a tool asks you first.</p>`,
-      icons: {paid: "cash", shift: "clock", take: "target", tax: "receipt", stub: "list", back: "repeat", lean: "wallet"}, groupIcons: {"Pay and taxes": "cash", "Bills and spending": "receipt", "Planning": "calendar"},
+      icons: {paid: "cash", shift: "clock", tax: "receipt", stub: "list", back: "repeat", lean: "wallet"}, groupIcons: {"Pay and taxes": "cash", "Bills and spending": "receipt", "Planning": "calendar"},
       body: k => LAB_VIEWS[k]()});
   },
 });
@@ -9371,33 +9378,6 @@ function labSide(){
     <div class="card" style="margin-top:14px"><h2>Why set money aside</h2><p class="note" style="margin-top:0">No one withholds tax from side income. You owe self-employment tax (about 15.3% of 92.35% of your profit, for Social Security and Medicare) plus regular income tax. The suggested ${sideSuggest()}% adds those to your federal and state brackets${LB().tax && LB().tax.state ? " from the Tax estimator" : " (pick your state in the Tax estimator for a closer number)"}.</p>
       <p class="note" style="margin:0">If you expect to owe $1,000 or more for the year, the IRS expects quarterly estimated payments.${next ? ` The next one for ${y} is due <b>${longDate(next[0])}</b> (${next[1]}).` : ""} Raising the federal tax withheld from your regular paycheck can cover it instead.</p></div>`;
 }
-
-// ---- What would it take? ----
-const TAKE = () => LBO("take", {goal: "", amount: "", by: ""});
-function labTake(){
-  const T = TAKE(), p = PR(), rate = hourRate(), wh = whPct() / 100, otm = p ? Number(p.otMult) || 1.5 : 1.5;
-  const goals = S.goals.filter(g => (g.type === "save" || g.type === "fund") && g.target > 0 && g.current < g.target), debts = S.goals.filter(g => g.type === "debt" && g.current > 0);
-  const g = S.goals.find(x => x.id === T.goal), amt = g ? r2(g.type === "debt" ? g.current : g.target - g.current) : num(T.amount), by = T.by || (g && g.date) || "";
-  const weeks = by && by > todayISO() ? Math.max(1, Math.ceil(daysBetween(todayISO(), by) / 7)) : null;
-  const otHr = rate ? r2(rate * otm * (1 - wh)) : 0, regHr = rate ? r2(rate * (1 - wh)) : 0;
-  const otHrs = otHr ? amt / otHr : null, regHrs = regHr ? amt / regHr : null;
-  const P = payPeriods(), t = todayISO(); let acc = 0, checks = null; for (let k = 0, at = Math.max(0, P.cur); k < 26 && at + k < P.list.length; k++) { acc += Math.max(0, payFigures(P.list[at + k], k === 0 && P.list[at + k].start <= t).free); if (acc >= amt) { checks = k + 1; break; } }
-  const r1 = v => Math.round(v * 10) / 10;
-  return `<div class="card"><h2>What would it take?</h2><div class="row3">
-      <div class="field"><label for="tk_goal">For</label><select id="tk_goal" data-take="goal"><option value="">An amount I type</option>${goals.map(x => `<option value="${esc(x.id)}" ${x.id === T.goal ? "selected" : ""}>${esc(x.name)} (${money(r2(x.target - x.current))} to go)</option>`).join("")}${debts.map(x => `<option value="${esc(x.id)}" ${x.id === T.goal ? "selected" : ""}>Pay off ${esc(x.name)} (${money(x.current)})</option>`).join("")}</select></div>
-      ${g ? `<div class="field"><label>Amount</label><input disabled value="${esc(money(amt))}"></div>` : `<div class="field"><label for="tk_amount">Amount</label><input id="tk_amount" data-take="amount" inputmode="decimal" value="${esc(String(T.amount || ""))}" placeholder="$0.00"></div>`}
-      <div class="field"><label for="tk_by">By</label><input type="date" id="tk_by" data-take="by" value="${esc(by)}"></div></div></div>
-    ${amt > 0 && isSalary() ? (() => { const per = S.pay ? Number(S.pay.amount) || 0 : 0, whole = per ? amt / per : null, nBy = by && by > t ? P.list.filter(x => x.start >= t && x.start <= by).length : 0;
-      return `<div class="grid g2" style="margin-top:14px">
-      <div class="card stat"><div class="label">Whole paychecks</div><div class="val">${whole === null ? "—" : `${r1(whole)}`}</div><div class="sub">${whole === null ? "Set up your paychecks to see this" : `at ${money(per)} take-home each${nBy ? ` · about ${money(r2(amt / nBy))} from each of your ${nBy} paycheck${nBy === 1 ? "" : "s"} before ${shortDate(by)}` : ""}`}</div></div>
-      <div class="card stat"><div class="label">From your free money</div><div class="val">${checks ? `${checks} paycheck${checks === 1 ? "" : "s"}` : "—"}</div><div class="sub">${checks ? `if you put every paycheck's leftover toward it, by about ${shortDate(P.list[P.cur + checks - 1].start)}` : "more than your leftover money for the next year"}</div></div></div>`; })()
-    : amt > 0 ? `<div class="grid g3" style="margin-top:14px">
-      <div class="card stat"><div class="label">Overtime hours</div><div class="val">${otHrs === null ? "—" : `${r1(otHrs)} hrs`}</div><div class="sub">${otHrs === null ? "Set up pay rates to see this" : `at about ${money(otHr)} an hour take-home${weeks ? ` · ${r1(otHrs / weeks)} hrs a week for ${weeks} weeks` : ""}`}</div></div>
-      <div class="card stat"><div class="label">Extra regular hours</div><div class="val">${regHrs === null ? "—" : `${r1(regHrs)} hrs`}</div><div class="sub">${regHrs === null ? "&nbsp;" : `about ${Math.ceil(regHrs / 8)} extra 8-hour shift${Math.ceil(regHrs / 8) === 1 ? "" : "s"}${weeks ? ` · ${r1(regHrs / weeks)} hrs a week` : ""}`}</div></div>
-      <div class="card stat"><div class="label">From your free money</div><div class="val">${checks ? `${checks} paycheck${checks === 1 ? "" : "s"}` : "—"}</div><div class="sub">${checks ? `if you put every paycheck's leftover toward it, by about ${shortDate(P.list[P.cur + checks - 1].start)}` : "more than your leftover money for the next year"}</div></div></div>
-      <p class="note small" style="margin:12px 0 0">Take-home per hour uses your pay rate and your ${whPct()}% deductions. Overtime may be partly tax-free under the new federal overtime deduction, so your real take-home could be a little higher.</p>` : `<div class="card empty" style="margin-top:14px">Pick a goal or type an amount.</div>`}`;
-}
-document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.take; if (!k) return; TAKE()[k] = e.target.value; save(); });
 
 // ================= LABS (Dec 4): agenda tools =================
 // Take-home for one hour of work (hourly) and one paycheck (both); null when Vestige can't tell
@@ -10614,7 +10594,6 @@ const secT = t => `<div class="section-title" style="margin:26px 0 12px">${t}</d
 views.bypay = () => S.pay ? labByPay() + secT("Due date balancer") + labDue() + secT("Year-to-date pay") + `<div class="grad">${labYtd()}</div>` : labByPay();
 // ---- Graduated Dec 8 (Vestige 1.8): Labs tools in their homes
 const gradSec = (title, html) => secT(title) + `<div class="grad">${labsDedupe(html, title)}</div>`;
-{ const goalsView = views.goals; views.goals = () => goalsView() + gradSec("What would it take?", LAB_VIEWS.take()); }
 { const billsView = views.bills; views.bills = () => billsView() + gradSec("Money coming back", LAB_VIEWS.back()) + (S.pay ? `<details class="lp-more" style="margin-top:18px"><summary>Due date balancer · see which due date to move to even out your paychecks</summary><div class="grad" style="margin-top:12px">${labsDedupe(labDue(), "Due date balancer")}</div></details>` : ""); }
 // The Pay page (1.8 to 1.8.2) is gone: Year-to-date pay is on Reports, the Due date balancer on Bills, and old links land on Budget
 views.pay = () => { view = "budget"; return views.budget(); };
@@ -10780,11 +10759,7 @@ Object.assign(actions, {
   repCmp(){ repCmp = !repCmp; render(); },
   fcDays(n){ fcDays = Number(n); try { localStorage.setItem("vestige-fc-days", String(fcDays)); } catch(e) {} render(); },
   mir(){ mirOpen(); },
-  goalTemplates(){
-    const T = goalTplList();
-    modal("Start from a template", `<div class="tpl">${T.map((t, i) => `<button type="button" data-tpl="${i}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join("")}</div><p class="note small" style="margin:10px 0 0">You can change every number before it's saved.</p>`, () => {}, "Close", null);
-    $$("[data-tpl]").forEach(b => b.onclick = () => { const t = T[b.dataset.tpl]; $("#modal").close(); goalModal(null, t.t, t.p); });
-  },
+  goalTpl(i){ const t = goalTplList()[i]; if (t) goalModal(null, t.t, t.p); },
   rollAll(){ S.categories.forEach(c => { if ((c.budget || 0) > 0 && !c.rollover) { c.rollover = true; c.rollFrom = month; } }); save(); toast("Unspent budget now rolls into next month"); },
   rollOff(){ S.categories.forEach(c => { c.rollover = false; }); save(); toast("Rollover is off"); }
 });

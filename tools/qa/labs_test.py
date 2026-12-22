@@ -18,16 +18,12 @@ PORT = 8799
 # Each check is JavaScript that returns [ok, detail]. It runs after sample data is loaded, in a fresh page.
 CHECKS = {
   # ---------------- Money Labs ----------------
-    # What would it take: $1,000 at overtime take-home of rate x 1.5 x (1 - deductions)
-  # Hourly at $20 with your deductions d: overtime take-home = 20 x 1.5 x (1 - d) an hour; $1,000 / that = the hours.
-  # Salary: $1,000 / take-home per paycheck = the paychecks.
-  "What would it take? hours (hourly) and paychecks (salary) match hand math": """(() => {
-    S.payType = 'hourly'; S.shifts = Object.assign({}, S.shifts || {}, {rate: 20, otMult: 1.5, wh: 20}); TAKE().amount = 1000; TAKE().goal = ''; TAKE().by = '';
-    view = 'goals'; render();
-    const wh = whPct() / 100, otHr = Math.round(20 * 1.5 * (1 - wh) * 100) / 100, wantH = Math.round(1000 / otHr * 10) / 10, hourly = document.querySelector('#view').innerText.includes(wantH + ' hrs');
-    S.payType = 'salary'; S.pay = Object.assign({}, S.pay || {freq: 'biweekly'}, {amount: 1600}); render();
-    const wantP = Math.round(1000 / 1600 * 10) / 10, salary = document.querySelector('#view').innerText.includes(String(wantP));
-    return [hourly && salary, {wh, otHr, wantH, hourly, wantP, salary}]; })()""",
+  # Goal rings: $1,200 due in 3 months with $300 saved, $100 of it this month. This month's share = (1200 - 200) / months left, so $100 / that.
+  "Goal rings: saved overall and this month match hand math": """(() => {
+    const ym = thisMonth(), g = {id: 'qa1', type: 'save', name: 'QA goal', target: 1200, current: 300, date: addMonths(ym, 3) + '-15', log: [{date: ym + '-01', amount: 100}]}; S.goals.push(g); view = 'goals'; render();
+    const need = Math.round(1000 / Math.max(1, monthsBetween(ym, g.date.slice(0, 7))) * 100) / 100, ring = k => { const c = document.querySelector('[data-ring="qa1' + k + '"]'); return c ? Number(c.dataset.p) : 0; };
+    const add = document.querySelectorAll('.gr-add').length === 1, gone = !/What would it take/i.test(document.querySelector('#view').innerText);
+    return [Math.abs(ring('o') - .25) < 1e-9 && Math.abs(ring('i') - Math.min(1, 100 / need)) < 1e-9 && add && gone, {o: ring('o'), i: ring('i'), need, add, gone}]; })()""",
   # Cut for the public release: never live, even with an old "on" switch saved in the file, and gone from the sidebar.
   "Cut features stay off, even with old switches saved": """(() => {
     const L = LB(); ['tax', 'paid', 'stub', 'shift', 'lean'].forEach(k => L.on[k] = true); LPL().on.fast = true; LPL().on.household = true; LP().labs = {on: {household: true}};
