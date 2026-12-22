@@ -3,123 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vestige · Your whole life, one home base</title>
-<meta name="description" content="Bills, budgets, meals, the car and your goals in one private app. Your data stays on your device.">
+<title>Vestige · A free side project for keeping track of life</title>
+<meta name="description" content="A free app that keeps track of money, the house, the car, meals and more. Your data stays on your device.">
 <meta name="theme-color" content="#0B0E14">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Vestige · Your whole life, one home base">
-<meta property="og:description" content="Bills, budgets, meals, the car and your goals in one private app. Your data stays on your device.">
+<meta property="og:title" content="Vestige · A free side project for keeping track of life">
+<meta property="og:description" content="A free app that keeps track of money, the house, the car, meals and more. Your data stays on your device.">
 <meta property="og:image" content="https://vestige.help/images/og.png?v=1221b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=202612211515">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=202612212210">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap"><nav class="top" aria-label="Main"><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><polyline points="2,8 16,38 30,8" fill="none" stroke="#4FB8A4" stroke-opacity=".18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="6,8 20,38 34,8" fill="none" stroke="#4FB8A4" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="10,8 24,38 38,8" fill="none" stroke="#EDEFF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="39" cy="6" r="3.5" fill="#FF7A45"></circle></svg>Vestige</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><div class="links" id="site-links"><a href="/">Features</a><a href="/about">About</a><a href="/trust/">Security &amp; privacy</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a class="cta" href="https://app.vestige.help">Open Vestige</a></div></nav></div>
-<main id="main" class="wrap">
+<div class="wrap"><nav class="top" aria-label="Main"><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><polyline points="2,8 16,38 30,8" fill="none" stroke="#4FB8A4" stroke-opacity=".18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="6,8 20,38 34,8" fill="none" stroke="#4FB8A4" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="10,8 24,38 38,8" fill="none" stroke="#EDEFF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="39" cy="6" r="3.5" fill="#FF7A45"></circle></svg>Vestige</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><div class="links" id="site-links"><a href="/" class="on" aria-current="page">Home</a><a href="/about">About</a><a href="/trust/">Security &amp; privacy</a><a href="/pricing">Pricing</a><a href="/help">Help</a><a class="cta" href="https://app.vestige.help">Open Vestige</a></div></nav></div>
+<main id="main" class="wrap ws">
+<div class="ws-top">
+<div class="ws-intro"><h1>Vestige</h1><p>My side project. It keeps track of money, the house, the car, meals and everything else I'd otherwise forget. It's free, and I'm still adding to it.</p></div>
+<div class="ws-links"><a href="https://app.vestige.help">Try it out</a><a href="#watch">Watch a look around (4:34, no sound)</a><a href="/about">Read why I made it</a><a href="https://github.com/Justjays/vestige">See the code</a></div>
+</div>
+<img class="ws-shot" src="/images/money-budget.webp?v=1221b" width="1600" height="1000" alt="Vestige's Budget page on a computer, with sample data">
+<p class="ws-cap">The Budget page, filled in with a made-up family.</p>
 
-<section id="top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 72px 0 96px">
-<div style="flex: 1 1 520px; min-width: 0">
-<div style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid #2A3245; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: #B6BDCE"><span class="ember" style="width: 9px; height: 9px; border-radius: 50%; background: #FF7A45"></span>Private by design. Your data stays on your device.</div>
-<h1 style="font-size: 68px; line-height: 1.05; font-weight: 700; letter-spacing: -2.5px; margin: 28px 0 24px; text-wrap: balance">Everything you're juggling, <span style="color: #4FB8A4">finally in one place.</span></h1>
-<p style="font-size: 21px; line-height: 1.55; color: #B6BDCE; max-width: 540px; margin: 0 0 36px">Bills, budgets, meals, the car, your goals, your memories. Vestige keeps track so your brain doesn't have to.</p>
-<div style="display: flex; gap: 14px; flex-wrap: wrap">
-<a href="https://app.vestige.help" style="background: #FF7A45; color: #1A0C05; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 16px">Open Vestige</a>
-<a href="#watch" style="border: 1.5px solid #3A4560; font-weight: 600; font-size: 17px; padding: 18px 28px; border-radius: 16px">See how it works ↓</a>
-</div>
-</div>
-
-<div style="flex: 0 1 340px; display: flex; justify-content: center; position: relative">
-<div aria-hidden="true" style="position: absolute; width: 300px; height: 650px; border-radius: 44px; border: 2px solid rgba(79,184,164,.14); transform: translate(-44px, 18px)"></div>
-<div aria-hidden="true" style="position: absolute; width: 300px; height: 650px; border-radius: 44px; border: 2px solid rgba(79,184,164,.30); transform: translate(-22px, 9px)"></div>
-<div style="position: relative; width: 300px; height: 650px; border-radius: 44px; background: #121724; border: 1px solid #2A3245; box-shadow: 0 40px 80px rgba(0,0,0,.55); overflow: hidden">
-<img src="/images/home-phone.webp?v=1221b" alt="Vestige Home screen on a phone: $4,125.40 in checking, bills before payday and money free to spend" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
-</div>
-</div>
+<section class="ws-boxes" aria-label="Where the project is">
+<div class="ws-box"><h2 style="color: #6FD0BD">What works</h2><ul><li>Budget and bills, by paycheck</li><li>Savings goals and paying off debt</li><li>Recipes and the grocery list</li><li>House upkeep and car service</li><li>Habits, sleep and a journal</li><li>One calendar for all of it</li></ul></div>
+<div class="ws-box"><h2 style="color: #F0C264">Getting better</h2><ul><li>Syncing between devices. It works, and I want the setup to be easier.</li><li>Getting started. It asks one question now, and I'd love to hear where people still get stuck.</li></ul></div>
+<div class="ws-box"><h2 style="color: #FF9A6E">What's next</h2><ul><li>Automatic bank sync. I'm testing it now. It'll be optional and cost something, because it costs me money to run.</li><li>An App Store version. For now it opens in your browser.</li></ul></div>
 </section>
 
-<section style="border-top: 1px solid #1E2433; border-bottom: 1px solid #1E2433; padding: 72px 0; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<div style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-<div style="background: #141925; border: 1px dashed #333C52; border-radius: 16px; padding: 18px; transform: rotate(-3deg); color: #B6BDCE; font-weight: 700">The bill is in your email.</div>
-<div style="background: #141925; border: 1px dashed #333C52; border-radius: 16px; padding: 18px; transform: rotate(2deg); color: #B6BDCE; font-weight: 700">The grocery list is on the fridge.</div>
-<div style="background: #141925; border: 1px dashed #333C52; border-radius: 16px; padding: 18px; transform: rotate(1.5deg); color: #B6BDCE; font-weight: 700">The oil change date is somewhere in your head.</div>
-<div style="background: #141925; border: 1px dashed #333C52; border-radius: 16px; padding: 18px; transform: rotate(-2deg); color: #B6BDCE; font-weight: 700">Your goals are in a notebook you lost in March.</div>
-</div>
-<div style="flex: 1 1 420px">
-<div style="font-size: 15px; font-weight: 600; color: #FF7A45; letter-spacing: 2px; text-transform: uppercase">Sound familiar?</div>
-<h2 style="font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; margin: 12px 0 16px">Vestige picks it all up and gives it one calm place to live.</h2>
-</div>
+<section class="ws-watch" id="watch">
+<video controls playsinline muted preload="none" poster="/images/showcase-poster.webp?v=1221" width="1920" height="1080" aria-label="Silent video tour of Vestige with on-screen captions, 4 minutes 34 seconds"><source src="/video/showcase.mp4?v=1221b" type="video/mp4"></video>
+<div><h2>Here's a look around</h2><p>Four and a half minutes, no sound. It goes through most of the app, using the same made-up family.</p></div>
 </section>
 
-<section id="watch" style="padding: 96px 0 0">
-<div style="font-size: 15px; font-weight: 600; color: #FF7A45; letter-spacing: 2px; text-transform: uppercase">Watch</div>
-<h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1px; margin: 12px 0 14px">See what Vestige can do in under five minutes.</h2>
-<p style="font-size: 19px; color: #B6BDCE; margin: 0 0 32px">It's silent, so you can watch it anywhere. Every screen is the real app with sample data.</p>
-<video controls playsinline muted preload="none" poster="/images/showcase-poster.webp?v=1221" width="1920" height="1080" aria-label="Silent video tour of Vestige with on-screen captions, 4 minutes 34 seconds" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0B0E14; border: 1px solid #2A3245; border-radius: 22px; box-shadow: 0 40px 80px rgba(0,0,0,.45)"><source src="/video/showcase.mp4?v=1221b" type="video/mp4"></video>
+<section class="ws-two">
+<div><h2>Lately</h2>
+<dl class="ws-log"><div><dt>Dec 21</dt><dd>You can paste a link to a recipe and it saves. New colors, too.</dd></div><div><dt>Dec 20</dt><dd>You can hide any section you don't use. Nothing gets deleted.</dd></div><div><dt>Dec 19</dt><dd>Added the house, the car, Plans and Rewind. It finally has a name.</dd></div></dl>
+<a class="ws-a" href="/whats-new">Everything I've changed</a></div>
+<div><h2>Before you try it</h2>
+<p>There's no account. What you type in stays on your device, and there are no ads or tracking. <a class="ws-a" href="/trust/">Here's how that works</a>.</p>
+<p>It's still early, so keep a backup. Nobody outside has reviewed the security yet, either.</p>
+<p>I built it with AI, and I'm not going to pretend otherwise. I picked the problems, tested it, and keep poking at it.</p>
+<p>If something breaks or doesn't make sense, I'd really like to know. <a class="ws-a" href="https://github.com/Justjays/vestige/issues">Tell me on GitHub</a>.</p></div>
 </section>
-
-<section id="inside" style="padding: 96px 0">
-<div style="font-size: 15px; font-weight: 600; color: #4FB8A4; letter-spacing: 2px; text-transform: uppercase">What's inside</div>
-<h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1px; margin: 12px 0 40px">Four corners of your life. One home base.</h2>
-<div class="accs"><details class="acc" style="--tint: #4FB8A4" open><summary><span class="acc-ico">$</span><span class="acc-txt"><span class="acc-name">Money</span><span class="acc-teaser">Know where every dollar went, and where it's going.</span></span><span class="acc-sign" aria-hidden="true"></span></summary><div class="acc-body"><p>Set a monthly budget and watch the ring fill as you spend. See every bill and when it is due, so nothing sneaks up on you. Follow your money in and out, compare months, and watch your net worth climb. Wondering what an extra $50 a month on a loan would do? Ask "What if" and see.</p><img src="/images/money-budget.webp?v=1221b" alt="Vestige Budget page: $3,182.06 left this month with spent, limit and left" width="1600" height="1000" loading="lazy"></div></details><details class="acc" style="--tint: #FF7A45"><summary><span class="acc-ico">H</span><span class="acc-txt"><span class="acc-name">Home</span><span class="acc-teaser">The house and the car, handled.</span></span><span class="acc-sign" aria-hidden="true"></span></summary><div class="acc-body"><p>Keep chores, supplies and shopping lists in one spot. The Garage remembers your car's mileage, repairs and when the next oil change is due, so you never dig for a receipt.</p><img src="/images/home-garage.webp?v=1221b" alt="Vestige Garage page: a van with cost per mile and upcoming service" width="1600" height="1000" loading="lazy"></div></details><details class="acc" style="--tint: #9AA6F0"><summary><span class="acc-ico">Y</span><span class="acc-txt"><span class="acc-name">You</span><span class="acc-teaser">Take care of the person running the show.</span></span><span class="acc-sign" aria-hidden="true"></span></summary><div class="acc-body"><p>Track meals and calories, save recipes and cook from what's already in your pantry. Build routines and habits. Write a few lines in your journal; Vestige gives you a prompt if you're stuck and shows your moods over the week.</p><img src="/images/you-health.webp?v=1221b" alt="Vestige Health page: rings for food, protein, water, habits, sleep and meds" width="1600" height="1000" loading="lazy"></div></details><details class="acc" style="--tint: #E8C468"><summary><span class="acc-ico">G</span><span class="acc-txt"><span class="acc-name">Growth</span><span class="acc-teaser">Plans, goals and a look back at how far you've come.</span></span><span class="acc-sign" aria-hidden="true"></span></summary><div class="acc-body"><p>Set goals and break them into steps. Keep certifications and key dates where you'll see them before they expire. Then open Rewind to see your month or year as a story, or write a letter to future you.</p><img src="/images/growth-rewind.webp?v=1221b" alt="Vestige Rewind page: December 2026 told as a story, with where the money went" width="1600" height="1000" loading="lazy"></div></details></div>
-</section>
-
-<section id="privacy" style="border-top: 1px solid #1E2433; padding: 96px 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 0 1 280px; display: flex; justify-content: center">
-<svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="122" fill="none" stroke="#4FB8A4" stroke-opacity=".12" stroke-width="2"></circle><circle cx="130" cy="130" r="96" fill="none" stroke="#4FB8A4" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"></circle><circle cx="130" cy="130" r="70" fill="none" stroke="#4FB8A4" stroke-opacity=".5" stroke-width="2"></circle><rect x="100" y="120" width="60" height="50" rx="10" fill="#4FB8A4"></rect><path d="M110 120 v-14 a20 20 0 0 1 40 0 v14" fill="none" stroke="#4FB8A4" stroke-width="8"></path><circle cx="130" cy="144" r="6" fill="#0B0E14"></circle><circle cx="226" cy="58" r="7" fill="#FF7A45"></circle></svg>
-</div>
-<div style="flex: 1 1 480px">
-<h2 style="font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1px; margin: 0 0 14px">Your life is your business. Literally.</h2>
-<p style="font-size: 19px; color: #B6BDCE; margin: 0 0 32px">Most apps ask you to hand over your data. Vestige doesn't.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px">
-<div><div style="font-weight: 700; font-size: 18px; color: #4FB8A4">It stays on your device.</div><div style="color: #B6BDCE; margin-top: 6px; line-height: 1.5">Everything you enter is saved on your phone or computer.</div></div>
-<div><div style="font-weight: 700; font-size: 18px; color: #4FB8A4">Syncing is locked.</div><div style="color: #B6BDCE; margin-top: 6px; line-height: 1.5">Scrambled with a key only you hold. We can't read it.</div></div>
-<div><div style="font-weight: 700; font-size: 18px; color: #4FB8A4">No ads. No selling your info.</div><div style="color: #B6BDCE; margin-top: 6px; line-height: 1.5">Not now, not later.</div></div>
-<div><div style="font-weight: 700; font-size: 18px; color: #4FB8A4">Bank sync is optional.</div><div style="color: #B6BDCE; margin-top: 6px; line-height: 1.5">Connect your bank only if you want to.</div></div>
-</div>
-<a href="/privacy" style="display: inline-block; margin-top: 28px; color: #4FB8A4; font-weight: 600; font-size: 17px; padding: 10px 0">Read the full privacy details →</a>
-</div>
-</section>
-
-<section id="pricing" style="padding: 110px 0 40px">
-<h2 style="font-size: 52px; font-weight: 700; letter-spacing: -1px; margin: 0 0 10px; text-align: center">Free to use. Extras if you want them.</h2>
-<p style="text-align: center; color: #B6BDCE; font-size: 19px; margin: 0 0 44px">Everything in Vestige is free. Tired of typing in every purchase? Bank sync is on the way as an optional add-on.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 22px; max-width: 900px; margin: 0 auto">
-<div style="background: #121724; border: 1px solid #2A3245; border-radius: 28px; padding: 36px">
-<div style="font-weight: 700; font-size: 22px">Vestige</div><div style="font-size: 44px; font-weight: 700; margin: 10px 0 20px">Free</div>
-<div style="display: flex; flex-direction: column; gap: 12px; color: #C8CEDC; font-size: 17px"><div>✓ Money, Home, You and Growth</div><div>✓ Sync across your devices (advanced setup for now)</div><div>✓ Backups any time</div></div>
-</div>
-<div style="background: #121724; border: 2px solid #FF7A45; border-radius: 28px; padding: 36px; position: relative">
-<div style="position: absolute; top: -14px; right: 28px; background: #FF7A45; color: #1A0C05; font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 999px">Add-on</div>
-<div style="font-weight: 700; font-size: 22px">Bank Sync</div><div style="font-size: 44px; font-weight: 700; margin: 10px 0 20px">Coming soon</div>
-<div style="display: flex; flex-direction: column; gap: 12px; color: #C8CEDC; font-size: 17px"><div>✓ Adds on to the free app</div><div>✓ Balances and transactions update on their own</div><div>✓ Turn it off any time</div></div>
-</div>
-</div>
-<div style="text-align: center"><a href="/pricing" style="display: inline-block; margin-top: 28px; color: #FF7A45; font-weight: 600; font-size: 17px; padding: 10px 0">See add-ons and how bank sync works →</a></div>
-</section>
-
-<section id="help" style="padding: 80px 0">
-<h2 style="font-size: 40px; font-weight: 700; margin: 0 0 28px">Questions people ask</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px">
-<div style="border-top: 1px solid #2A3245; padding: 22px 0"><div style="font-weight: 700; font-size: 19px">Do I have to connect my bank?</div><div style="color: #B6BDCE; margin-top: 8px; line-height: 1.55">No. You can type in your spending yourself, and everything else works the same.</div></div>
-<div style="border-top: 1px solid #2A3245; padding: 22px 0"><div style="font-weight: 700; font-size: 19px">Can you see my information?</div><div style="color: #B6BDCE; margin-top: 8px; line-height: 1.55">No. Your data lives on your device, and synced data is locked with your own key.</div></div>
-<div style="border-top: 1px solid #2A3245; padding: 22px 0"><div style="font-weight: 700; font-size: 19px">What if I lose my phone?</div><div style="color: #B6BDCE; margin-top: 8px; line-height: 1.55">Open your latest backup file on the new one and everything comes back. If you use sync, your other devices still have it too.</div></div>
-<div style="border-top: 1px solid #2A3245; padding: 22px 0"><div style="font-weight: 700; font-size: 19px">Can I turn off sections I don't use?</div><div style="color: #B6BDCE; margin-top: 8px; line-height: 1.55">Yes. Go to Settings → Sections and switch off anything you don't need.</div></div>
-</div>
-<a href="/help" style="display: inline-block; margin-top: 28px; color: #9AA6F0; font-weight: 600; font-size: 17px; padding: 10px 0">See all questions →</a>
-</section>
-
-<section id="get" style="border-top: 1px solid #1E2433; padding: 80px 0 88px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: center">
-<h2 style="font-size: 40px; font-weight: 700; letter-spacing: -1px; max-width: 620px; line-height: 1.15; margin: 0">Built for busy people who'd rather be living than keeping track.</h2>
-<a href="https://app.vestige.help" style="background: #FF7A45; color: #1A0C05; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 16px">Open Vestige</a>
-</section>
-
 </main>
-<div class="wrap"><footer class="foot"><div class="fabout"><a class="brand small" href="/"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><polyline points="2,8 16,38 30,8" fill="none" stroke="#4FB8A4" stroke-opacity=".18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="6,8 20,38 34,8" fill="none" stroke="#4FB8A4" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="10,8 24,38 38,8" fill="none" stroke="#EDEFF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="39" cy="6" r="3.5" fill="#FF7A45"></circle></svg>Vestige</a><p>Your money, home and life in one calm place. Private by design.</p><p class="copy">© 2026 Vestige</p></div><div class="fcols"><div class="fcol"><div class="fh">Product</div><a href="/">Features</a><a href="/pricing">Pricing</a><a href="/whats-new">What's new</a></div><div class="fcol"><div class="fh">Support</div><a href="/help">Help</a><a href="/about">About</a><a href="https://github.com/Justjays/vestige/issues">Contact</a></div><div class="fcol"><div class="fh">Legal</div><a href="/trust/">Security &amp; privacy</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div></footer></div>
+<div class="wrap"><footer class="foot"><div class="fabout"><a class="brand small" href="/"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><polyline points="2,8 16,38 30,8" fill="none" stroke="#4FB8A4" stroke-opacity=".18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="6,8 20,38 34,8" fill="none" stroke="#4FB8A4" stroke-opacity=".45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="10,8 24,38 38,8" fill="none" stroke="#EDEFF5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="39" cy="6" r="3.5" fill="#FF7A45"></circle></svg>Vestige</a><p>A free side project for keeping track of life. Your data stays on your device.</p><p class="copy">© 2026 Vestige</p></div><div class="fcols"><div class="fcol"><div class="fh">Product</div><a href="/">Home</a><a href="/pricing">Pricing</a><a href="/whats-new">What's new</a></div><div class="fcol"><div class="fh">Support</div><a href="/help">Help</a><a href="/about">About</a><a href="https://github.com/Justjays/vestige/issues">Contact on GitHub</a></div><div class="fcol"><div class="fh">Legal</div><a href="/trust/">Security &amp; privacy</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></div></footer></div>
 <script src="/site.js" defer></script>
 </body>
 </html>
