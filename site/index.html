@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ksb2wYGQpreB5kz3sThxOb878vuP9ggzNOPMppz+JuA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="31c55a93c99d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zK9sHGK63XoQsyNwO/kHr6Mh+ngrWf16zvNTS1pE6KU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="eed5b7ffe123">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1368,7 +1368,6 @@ tr.pausedrow td b{color:var(--muted)}
 .t-link span{color:var(--muted);font-weight:400}
 .t-link.stale span{color:var(--warn,#b7791f);font-weight:600}
 .st-about{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wn-banner .wn-btns{display:flex;gap:8px;flex-wrap:wrap}
 .wn-list{display:flex;flex-direction:column;gap:12px;max-width:520px}
 .wn-list div{display:flex;flex-direction:column;gap:2px}
 .wn-list span{color:var(--muted);font-size:14px;line-height:1.45}
@@ -1443,9 +1442,6 @@ tr.pausedrow td b{color:var(--muted)}
 @media (max-width:600px){ .ls-bits i{margin:0 5px} .lifestrip{flex-wrap:wrap} }
 
 /* ---- public-ready: update bar, banners ---- */
-#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:150;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:min(640px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.2);font-size:14px}
-#updBar span{flex:1 1 240px}
-@media (max-width:860px){ #updBar{bottom:calc(92px + env(safe-area-inset-bottom))} }
 .sf-banner .wn-btns{display:flex;gap:8px;flex-wrap:wrap}
 
 /* =====================================================================
@@ -1554,7 +1550,6 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
   .tabbar .tab-add{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 6px 14px -6px var(--accent-line)}
   main{padding-bottom:calc(58px + 28px + env(safe-area-inset-bottom)) !important}
   #toast{bottom:calc(70px + env(safe-area-inset-bottom)) !important}
-  #updBar{bottom:calc(68px + env(safe-area-inset-bottom)) !important}
   .avmenu{bottom:calc(68px + env(safe-area-inset-bottom)) !important}
   .ctx-bulkbar{bottom:calc(64px + env(safe-area-inset-bottom)) !important}
   .sn-tab.on{color:var(--accent-text)} .sn-tab.on::after{background:var(--accent)}
@@ -1591,6 +1586,20 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 /* footer, About, Patch notes */
 .appfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:36px 0 0;padding:18px 0 4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .appfoot a{color:var(--muted);text-decoration:none;font-weight:600} .appfoot a:hover{color:var(--accent-text,var(--accent))} .appfoot i{font-style:normal;opacity:.5}
+/* the one update notice: ready to update, then what changed */
+#updCard{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:55;width:min(380px,calc(100vw - 24px));box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.38);font-size:14px}
+#updCard svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.uc-head{display:flex;align-items:center;gap:12px} .uc-head > svg{width:24px;height:24px;color:var(--accent)}
+.uc-t{flex:1;min-width:0} .uc-t b{display:block;font-size:15px;font-weight:700;line-height:1.3} .uc-t span{display:block;margin-top:1px;font-size:13px;color:var(--muted)}
+.uc-x{all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:34px;margin:-4px -6px -4px 0;display:grid;place-items:center;border-radius:10px;color:var(--muted)} .uc-x svg{width:16px;height:16px} .uc-x:hover{background:var(--panel-2);color:var(--ink)}
+.uc-x:focus-visible,.uc-all:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.uc-list{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:12px} .uc-list li{display:flex;gap:12px;line-height:1.45;color:var(--ink)} .uc-list b{font-weight:700} .uc-list svg{width:18px;height:18px;margin-top:1px;color:var(--good)}
+.uc-all{all:unset;cursor:pointer;display:block;width:max-content;margin:14px 0 0 auto;font-weight:700;color:var(--accent)} .uc-all:hover{text-decoration:underline}
+#updCard.out{opacity:0;transform:translateY(8px);transition:.2s}
+@media (max-width:860px){ #updCard{left:12px;right:12px;margin:0 auto;bottom:calc(68px + env(safe-area-inset-bottom))} }
+@media (prefers-reduced-motion:no-preference){ #updCard{animation:ucIn .25s ease} @keyframes ucIn{from{opacity:0;transform:translateY(12px)}} }
+.af-links .wn-dot,.avmenu .wn-dot{position:relative} .wn-dot::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--good)}
+.af-links .wn-dot::after{top:8px;left:calc(50% + 11px)} .avmenu .wn-dot::after{right:14px;top:calc(50% - 4px)}
 .appfoot.af-set{justify-content:space-between;gap:16px 24px;padding:20px 0 6px}
 .af-id{display:flex;align-items:center;gap:12px;min-width:0} .af-id .logo{width:40px;height:40px;flex:none;margin:0}
 .af-id b{display:block;font-size:15px;font-weight:700;color:var(--ink)} .af-id span{display:block;margin-top:2px}
@@ -2279,7 +2288,7 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
   .tabbar .tab-add svg.i{width:22px;height:22px}
   main{padding-bottom:calc(52px + 28px + env(safe-area-inset-bottom)) !important}
   #toast{bottom:calc(64px + env(safe-area-inset-bottom)) !important}
-  #updBar,.avmenu{bottom:calc(62px + env(safe-area-inset-bottom)) !important}
+  .avmenu{bottom:calc(62px + env(safe-area-inset-bottom)) !important}
 }
 @media (max-width:440px){
   .sn-ico{display:none}
@@ -2566,17 +2575,6 @@ body.privacy .mv > .mv-r{display:none}
 body.privacy .mv::before{content:attr(data-m);letter-spacing:.03em}
 
 /* 1.5.9: release notice is a big banner at the top, not a small strip at the bottom */
-#updBar{top:calc(16px + env(safe-area-inset-top)) !important;bottom:auto !important;left:50% !important;transform:translateX(-50%);z-index:400;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 16px;width:min(620px,calc(100vw - 24px));max-width:none;box-sizing:border-box;background:var(--hero,#0F3D2E);color:var(--hero-ink,#EDEFF5);border:0;border-radius:22px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.06) inset;font-size:15px}
-#updBar .upd-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#E8C468}
-#updBar .upd-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8C468;margin:0 0 3px}
-#updBar h2{margin:0;font-size:21px;line-height:1.2;font-weight:700;color:inherit}
-#updBar p{margin:5px 0 0;font-size:14.5px;line-height:1.4;color:rgba(237,239,245,.78)}
-#updBar .upd-btns{grid-column:1/-1;display:flex;gap:10px}
-#updBar .upd-btns .btn{min-height:48px;font-size:16px;font-weight:700;border-radius:14px;padding:0 22px}
-#updBar #updGo{flex:1;background:#EDEFF5;color:#1A0C05;border:0}
-#updBar #updLater{background:transparent;color:#EDEFF5;border:1px solid rgba(237,239,245,.35)}
-@media (prefers-reduced-motion:no-preference){ #updBar{animation:updIn .35s cubic-bezier(.2,.9,.3,1.2)} @keyframes updIn{from{opacity:0;transform:translate(-50%,-24px)}to{opacity:1;transform:translate(-50%,0)}} }
-@media (max-width:600px){ #updBar{top:calc(10px + env(safe-area-inset-top)) !important;width:calc(100vw - 20px);padding:18px} #updBar h2{font-size:19px} }
 
 /* 1.5.10: pop-ups always fit the window. Sizes are divided by the page zoom (--vw/--vh), the title and buttons stay put and only the middle scrolls */
 dialog{width:min(470px,calc(var(--vw,100vw) - 24px));max-height:calc(var(--vh,100dvh) - 32px)}
@@ -2793,12 +2791,6 @@ button.lp-row:hover{background:var(--hover)}
 .drow .d-body .lpn-split{max-width:420px}
 @media (max-width:760px){ .lpn{grid-template-columns:1fr} .lpn-row{grid-template-columns:56px minmax(40px,1fr) 84px} .lpn-n{grid-column:2 / -1;margin-top:-6px} }
 .lp-meals-at{scroll-margin-top:16px}
-#updNote{position:fixed;left:12px;right:12px;margin:0 auto;max-width:520px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:200;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.45);animation:unIn .25s ease;font-size:14px}
-#updNote.out{opacity:0;transform:translateY(-8px);transition:.25s}
-@keyframes unIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-#updNote .un-txt{flex:1}
-#updNote .un-ic{width:24px;height:24px;border-radius:50%;background:var(--good,#34C759);color:#06210f;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-#updNote .un-txt{min-width:0} #updNote .un-x{all:unset;cursor:pointer;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);font-size:18px}
 .wn-rels{display:flex;flex-direction:column;gap:14px} .wn-rel h4{margin:0 0 6px;font-size:15px} .wn-rel ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .tabbar .tab-add.life{background:var(--accent) !important;color:var(--accent-ink) !important}
 .lp-back{margin:-4px 0 12px} .lp-back a{font-weight:600;color:var(--accent-text,var(--accent));text-decoration:none}
@@ -7009,7 +7001,7 @@ dashboard(){
   const pendNow = ym === thisMonth() ? bankPendingList().slice(0, 6) : [];
   const noMoney = ACTIVE === "me" && !PREVIEW && moneyUnset();
   const recent = [...monthTx(ym)].filter(x => !x.hidden).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 6);
-  return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + "" + whatsNewBanner() + safetyBanners() + (noMoney ? "" : payTypeCard())
+  return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + "" + safetyBanners() + (noMoney ? "" : payTypeCard())
   + briefStrip() + (noMoney ? "" : quickBarHTML()) + (noMoney ? homeStartHTML() : homeV2()) + homeTimeline() + (noMoney ? "" : `
     ${pnSection("Spending and activity")}
   <div class="grid g2">
@@ -8385,7 +8377,7 @@ function avMenuHTML(){
       ${isStandalone() ? "" : `<button type="button" data-act="installApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install</span></button>`}
       <button type="button" data-act="pushGo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
       <button type="button" data-act="avSafety"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/><path d="M12 8v4.5l3 1.8"/></svg><span>Safety copies</span></button>
-      <button type="button" data-act="avWhatsNew"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span></button>
+      <button type="button" data-act="avWhatsNew" class="${wnUnread() ? "wn-dot" : ""}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.6L12 15.3 7.1 18.2l1.3-5.6L4 8.8l5.8-.5z"/></svg><span>What's new</span></button>
       <button type="button" data-act="avGo" data-id="settings">${icon("cog", "i")}<span>Settings</span></button>
     </div>
     <div class="avm-pal" role="group" aria-label="Color theme">${Object.entries(PALETTES).map(([k, P]) => `<button type="button" data-palette-set="${k}" class="${curPalette() === k ? "on" : ""}" style="background:linear-gradient(135deg,${P.sw[0]} 50%,${accentFor(k)} 50%)" title="${P.name}" aria-label="${P.name} theme"></button>`).join("")}<span class="avm-sep" aria-hidden="true"></span>${Object.entries(ACCENTS).map(([k, A]) => `<button type="button" data-accent-set="${k}" class="acc-dot ${curAccent() === k ? "on" : ""}" style="background:linear-gradient(135deg,${A.sw[0]} 50%,${A.sw[1]} 50%)" title="${A.name} accent" aria-label="${A.name} accent"></button>`).join("")}</div>`;
@@ -8488,32 +8480,42 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   setTimeout(check, 4000); setInterval(check, 30 * 60 * 1000);
   document.addEventListener("visibilitychange", check);
 }
-// "Updated" notice (Vestige 1.8.2): each device remembers the last build it opened. When the app opens on a newer one,
-// a notice says so on whatever page you land on, even for small fixes that don't change a version number.
-const UPD_SEEN_KEY = "vestige-build-seen";
-function showUpdatedNote(){
-  if ($("#updNote")) return;
-  const n = document.createElement("div"); n.id = "updNote"; n.setAttribute("role", "status");
-  n.innerHTML = `<span class="un-ic" aria-hidden="true">✓</span><span class="un-txt"><b>Updated</b> to Vestige ${esc(APP_VERSION)}</span><button type="button" class="btn small primary" id="unWhat">What's new</button><button type="button" class="un-x" id="unX" aria-label="Close">×</button>`;
-  document.body.appendChild(n);
-  const close = () => { n.classList.add("out"); setTimeout(() => n.remove(), 250); };
-  $("#unWhat").onclick = () => { close(); actions.whatsNew(); }; $("#unX").onclick = close; setTimeout(() => { if (document.body.contains(n)) close(); }, 15000);
+// The one update notice. It sits in the corner in one of two states: "ready" when a newer build is waiting, and "new" once per
+// version after it loads, with the biggest changes from the patch notes. Updates that keep the same version stay quiet.
+const UC_X = '<button type="button" class="uc-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+const WN_CLOSED = "vestige-new-closed";   // the version whose notice was closed on this device
+function updCard(label, html){
+  const old = $("#updCard"); if (old) old.remove();
+  const c = document.createElement("div"); c.id = "updCard"; c.setAttribute("role", "status"); c.setAttribute("aria-label", label); c.innerHTML = html;
+  document.body.appendChild(c); return c;
 }
-setTimeout(() => { try { if (!BUILD_STAMP) return; const prev = localStorage.getItem(UPD_SEEN_KEY); localStorage.setItem(UPD_SEEN_KEY, BUILD_STAMP);
-  if (prev && prev !== BUILD_STAMP && !(S && S.demo) && !PREVIEW && !$("#updBar")) showUpdatedNote(); } catch(e) {} }, 1200);
+function closeUpdCard(){ const c = $("#updCard"); if (c) { c.classList.add("out"); setTimeout(() => c.remove(), 200); } }
 function showUpdateBar(remote, ver){
-  if ($("#updBar")) return;
   try { if (remote) sessionStorage.setItem("vestige-upd-seen", remote); } catch(e) {}
-  const b = document.createElement("div"); b.id = "updBar"; b.setAttribute("role", "alertdialog"); b.setAttribute("aria-labelledby", "updTitle");
-  const parts = [ver && ver !== APP_VERSION ? `Vestige ${esc(ver)}` : ""].filter(Boolean);
-  const name = parts.length ? parts.join(" and ") : "A new version of Vestige";
-  b.innerHTML = `<div class="upd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div>
-    <div class="upd-txt"><div class="upd-k">Update ready</div><h2 id="updTitle">${name} ${parts.length > 1 ? "are" : "is"} here</h2><p>Tap Update to load it. Your data stays safe on this device.</p></div>
-    <div class="upd-btns"><button type="button" class="btn primary" id="updGo">Update now</button><button type="button" class="btn ghost" id="updLater">Later</button></div>`;
-  document.body.appendChild(b);
-  $("#updGo").onclick = async () => { try { if (typeof persistNow === "function") await persistNow(); } catch(e) {} location.reload(); };
-  $("#updLater").onclick = () => b.remove();
+  const c = updCard("Update ready", `<div class="uc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg><div class="uc-t"><b>Update ready</b><span>${ver && ver !== APP_VERSION ? `Vestige ${esc(ver)}` : "Small fixes"}</span></div><button type="button" class="btn small primary" id="updGo">Update</button>${UC_X}</div>`);
+  c.querySelector("#updGo").onclick = async () => { try { if (typeof persistNow === "function") await persistNow(); } catch(e) {} location.reload(); };
+  c.querySelector(".uc-x").onclick = closeUpdCard;
 }
+// Up to three changes: the first from each group, then the rest in order
+function wnTop(F){
+  const G = F.flatMap(o => o.groups).filter(g => lifeShown() || g.side !== "life"), L = G.flatMap(g => g.items.map((x, i) => ({h: g.h, t: typeof x === "string" ? x : x.t, i})));
+  return L.sort((a, b) => (a.i > 0) - (b.i > 0)).slice(0, 3);
+}
+const wnIcon = h => { const k = /settings/i.test(h || "") ? "gear" : iconFor(h || ""); return k === "tag" ? "sparkle" : k; };
+function showNewCard(){
+  const F = wnFresh(); if (!F.length) return;
+  const n = F[0], title = n.title ? n.title[0].toUpperCase() + n.title.slice(1) : `Vestige ${n.v}`;
+  const c = updCard("What's new", `<div class="uc-head"><svg viewBox="0 0 24 24" aria-hidden="true">${FOOT_ICONS.patchnotes}</svg><div class="uc-t"><b>${esc(title)}</b><span>New in ${esc(n.v)}</span></div>${UC_X}</div>
+    <ul class="uc-list">${wnTop(F).map(x => `<li>${icon(wnIcon(x.h))}<span>${x.t}</span></li>`).join("")}</ul><button type="button" class="uc-all">See everything new</button>`);
+  c.querySelector(".uc-x").onclick = () => { try { localStorage.setItem(WN_CLOSED, APP_VERSION); } catch(e) {} closeUpdCard(); };
+  c.querySelector(".uc-all").onclick = () => actions.whatsNew();
+}
+setTimeout(() => { try {
+  const demo = typeof TEST_LINK !== "undefined" && TEST_LINK && new URLSearchParams(location.search).get("notice");   // test link only: ?notice=ready or ?notice=new shows each state
+  if (demo === "ready") return showUpdateBar("", "0.9.99");
+  if (demo === "new") { S.seenVer = (PATCH_NOTES[1] || {}).v; render(); return showNewCard(); }
+  if (!$("#updCard") && wnUnread() && localStorage.getItem(WN_CLOSED) !== APP_VERSION) showNewCard();
+} catch(e) {} }, 1200);
 
 // Backup and install help for browsers that can't save to a file on their own (iPhone, Safari, Firefox)
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -12933,7 +12935,7 @@ Object.assign(actions, {
   async hhOff(){ if (!(await ask("Stop sharing on this phone? Your lists stay here as they are. Others keep sharing with each other."))) return; for (const k of Object.keys(HH)) delete HH[k]; hhSave(); render(); }
 });
 // ================= views =================
-function lifeTodayView(){ return (typeof whatsNewBanner === "function" ? whatsNewBanner() : "") + lifeTodayView0(); }
+function lifeTodayView(){ return lifeTodayView0(); }
 function lifeTodayView0(){
   const d = LP(), td = todayISO(), t = lpTargets(), tot = lpTotals(td), hs = d.habits.filter(h => lpDue(h, td) && !(typeof lplOn === "function" && lplOn("kind") && !lpDid(h, td) && !lpNeeds(h, td))), hd = hs.filter(h => lpDid(h, td)).length;
   const todos = d.todos.filter(x => !x.done ? (!x.date || x.date <= td) : x.doneAt === td).sort((a, b) => (a.done - b.done) || String(a.date || "9").localeCompare(String(b.date || "9")));
@@ -15132,11 +15134,11 @@ const FOOT_ICONS = {
 function footSettingsHTML(){
   const logo = document.querySelector("nav .brand svg.logo");
   return `<div class="af-id">${logo ? logo.outerHTML.replace(/vgNav/g, "vgFoot") : ""}<div><b>Vestige ${APP_VERSION}</b><span>${footNote()}</span></div></div>
-    <div class="af-links">${[["patchnotes", "What's new"], ["about", "About"], ["security", "Security"]].map(([k, l]) => `<button type="button" data-act="go" data-id="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${FOOT_ICONS[k]}</svg>${l}</button>`).join("")}</div>`;
+    <div class="af-links">${[["patchnotes", "What's new"], ["about", "About"], ["security", "Security"]].map(([k, l]) => `<button type="button" data-act="${k === "patchnotes" ? "whatsNew" : "go"}" data-id="${k}" ${k === "patchnotes" && wnUnread() ? `class="wn-dot" aria-label="What's new, unread"` : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${FOOT_ICONS[k]}</svg>${l}</button>`).join("")}</div>`;
 }
 function drawFoot(){ const f = $("#appFoot"); if (!f) return; const st = view === "settings"; f.classList.toggle("af-set", st); f.innerHTML = st ? footSettingsHTML() : footHTML(); }
 drawFoot();
-{ const _rf = render; render = function(...a){ const out = _rf.apply(this, a); try { drawFoot(); } catch(e) {} return out; }; }
+{ const _rf = render; render = function(...a){ const out = _rf.apply(this, a); try { if (view === "patchnotes" && wnUnread()) { actions.wnSeen(true); if (!$("#updGo")) closeUpdCard(); } drawFoot(); } catch(e) {} return out; }; }
 // ================= END ABOUT & PATCH NOTES =================
 
 // ================= V3: VERSION, WHAT'S NEW, BALANCE FRESHNESS =================
@@ -15150,7 +15152,7 @@ async function versionOK(d){
 const balDays = at => Math.round((new Date(todayISO()) - new Date(iso(new Date(at)))) / 864e5);
 const balAge = at => { const days = balDays(at); return days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`; };
 const balStale = () => { const st = S.acctBal && S.acctBal.checking; return !!(st && balDays(st.at) >= 3); };
-// What's new (Vestige 1.8.2): one banner for both sides. It shows once after Vestige's or Life's version changes, and its
+// What's new: one notice for both sides (see showNewCard). It shows once after the version changes, and its
 // text comes straight from the patch notes, so it's never out of date. Life's half only shows while Life is on.
 const vNum = v => String(v || "0").split(".").map(Number), vNewer = (a, b) => { const x = vNum(a), y = vNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; };
 const lifeShown = () => { try { return !ROOT().lifeOff; } catch(e) { return true; } };
@@ -15159,24 +15161,12 @@ function wnFresh(){
   let seen = S.seenVer; if (seen && vNum(seen)[0] >= 1) seen = "0.9.0";   // saved by a build from before the 0.x history: treat as just before 0.9.1
   return PATCH_NOTES.filter(o => (lifeShown() || o.side !== "life") && (seen ? vNewer(o.v, seen) : o.v === APP_VERSION)).slice(0, 4);
 }
-function whatsNewBanner(){
-  if (S.demo || !(hasDataLite() || (S.lp && Object.keys(S.lp).length))) return "";
-  const F = wnFresh(); if (!F.length) return "";
-  const sub = F[0].title ? F[0].title[0].toUpperCase() + F[0].title.slice(1) : "";
-  return `<div class="banner wn-banner"><span><b>Vestige ${esc(APP_VERSION)} is here.</b> ${esc(sub)}.</span><span class="wn-btns"><button class="btn small primary" data-act="whatsNew">See what's new</button><button class="btn small" data-act="wnDismiss">Got it</button></span></div>`;
-}
+// True until you open the patch notes after an update. It puts a dot on What's new.
+const wnUnread = () => { try { return !PREVIEW && (!S.demo || TEST_LINK) && !!(hasDataLite() || (S.lp && Object.keys(S.lp).length)) && wnFresh().length > 0; } catch(e) { return false; } };
 const hasDataLite = () => !!(S.transactions.length || S.bills.length || S.goals.length);
 Object.assign(actions, {
-  whatsNew(){
-    let F = wnFresh(); if (!F.length) F = PATCH_NOTES.filter(o => o.v === APP_VERSION);
-    const rel = o => `<div class="wn-rel"><h4>${esc(o.name)}${o.title ? ` · <span class="muted">${esc(o.title[0].toUpperCase() + o.title.slice(1))}</span>` : ""}</h4><ul>${o.groups.filter(g => lifeShown() || g.side !== "life").flatMap(g => g.items).map(x => `<li>${typeof x === "string" ? x : x.t}</li>`).join("")}</ul></div>`;
-    modal(`What's new in Vestige ${APP_VERSION}`,
-      `<div class="wn-rels">${F.map(rel).join("")}</div><p style="margin:12px 0 0"><a href="#" id="wnAll">See all patch notes</a></p>`, () => true, "Done", "");
-    const wa = $("#wnAll"); if (wa) wa.onclick = ev => { ev.preventDefault(); $("#modal").close(); pnBook = "all"; actions.go("patchnotes"); };
-    actions.wnSeen(true);
-  },
+  whatsNew(){ pnBook = "all"; actions.go("patchnotes"); window.scrollTo(0, 0); },
   wnSeen(quiet){ const ch = S.seenVer !== APP_VERSION || S.seenLifeVer !== undefined; S.seenVer = APP_VERSION; delete S.seenLifeVer; if (ch) { persistQuiet(); if (!quiet) render(); else setTimeout(render, 0); } },
-  wnDismiss(){ actions.wnSeen(); },
 });
 
 // ================= FIRST-RUN SETUP & DEMO =================
@@ -15590,7 +15580,7 @@ setTimeout(() => { try { retireLabs(); } catch(e) {} }, 400);
 { const _r5 = render; render = function(...a){ const out = _r5.apply(this, a); try { habitsOrganize(); eatOrganize(); } catch(e) {} try { stripCenter(); } catch(e) {} return out; }; }
 
 // Journal page is journal-only (0.9.28); its old checklist now draws inside Health > Today
-views.lifetoday = () => (typeof whatsNewBanner === "function" ? whatsNewBanner() : "") + journalHTML();
+views.lifetoday = () => journalHTML();
 { const _hv = views.health; views.health = () => { try { if (typeof lpmSync === "function" && lpmSync()) persistQuiet(); } catch(e) {} return _hv(); }; }
 
 // 0.9.38: sidebar groups Money / Home / You / Growth; phone tab rows follow them
