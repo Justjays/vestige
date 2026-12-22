@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ACreMuPfvYwRj0T4DkeeXRt4jza9PheYdOGeFH5VBlE=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="51aeb6642c48">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0nZogrePX6MCBv4kkSesC3Ya0DhSGN3q8V2G3HCIMxA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="0587e3780a4a">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1591,6 +1591,14 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 /* footer, About, Patch notes */
 .appfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:36px 0 0;padding:18px 0 4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .appfoot a{color:var(--muted);text-decoration:none;font-weight:600} .appfoot a:hover{color:var(--accent-text,var(--accent))} .appfoot i{font-style:normal;opacity:.5}
+.appfoot.af-set{justify-content:space-between;gap:16px 24px;padding:20px 0 6px}
+.af-id{display:flex;align-items:center;gap:12px;min-width:0} .af-id .logo{width:40px;height:40px;flex:none;margin:0}
+.af-id b{display:block;font-size:15px;font-weight:700;color:var(--ink)} .af-id span{display:block;margin-top:2px}
+.af-links{display:flex;gap:6px}
+.af-links button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;padding:10px 8px 9px;border:1px solid transparent;border-radius:14px;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .15s,border-color .15s,color .15s}
+.af-links button:hover{background:var(--panel-2);color:var(--ink)} .af-links button:focus-visible{border-color:var(--accent);color:var(--ink)}
+.af-links svg{width:21px;height:21px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){ .appfoot.af-set{flex-direction:column;align-items:stretch} .af-links button{flex:1 1 0;min-width:0} }
 .pn-top{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
 .pn-book{align-self:flex-start;max-width:100%}
 .pn-search{width:100%;max-width:520px}
@@ -8176,6 +8184,7 @@ views.settings = () => {
       <p class="note">${syncLive() ? "Only a locked copy leaves this device, to your sync relay." : "Nothing you enter is ever sent anywhere."} Your save file keeps you up to date day to day; a backup is a dated snapshot you can keep for safekeeping. Backups include receipt photos.</p>
       <p class="note">Last backup: <b>${S.lastBackup ? new Date(S.lastBackup).toLocaleString() : "never"}</b></p>
       <div class="st-btns"><button class="btn primary" data-act="export">Save backup file</button><label class="btn">Restore from backup…<input type="file" id="importFile" hidden></label><button class="btn" data-act="safetyOpen">Automatic safety copies</button></div></div>
+    <div class="card st-card" style="margin-top:16px"><h2>Sample data</h2><p class="note">See Vestige filled in with made-up numbers. Your own data stays safe and hidden while you look.</p><div class="st-btns"><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
     ${pnSection("Your devices")}${labSync()}`;
   if (stTab === "accounts") body = `
     ${pnSection("Accounts")}
@@ -8211,8 +8220,6 @@ views.settings = () => {
     <div class="card st-card"><h2>Alerts</h2><label class="check"><input type="checkbox" id="alertsOn" ${S.alertsOn ? "checked" : ""}> Show a friendly reminder (once a day) for bills that are past their date or due within 3 days</label></div>
     ${typeof pushCard === "function" ? pushCard() : ""}
     ${pnSection("Security &amp; install")}${typeof securityCard === "function" ? securityCard().replace('style="margin-bottom:16px"', "") : ""}
-    ${pnSection("About")}
-    <div class="card st-card st-about"><div><h2>Vestige ${APP_VERSION}</h2><p class="note" style="margin:0">Everything stays on this device. Nothing is sent anywhere.</p></div><div class="lf-chips" style="margin:0"><button class="btn" data-act="whatsNew">What's new</button><button class="btn" data-act="go" data-id="patchnotes">Patch notes</button><button class="btn" data-act="go" data-id="about">About</button><button class="btn" data-act="go" data-id="security">Security</button><button class="btn" data-act="previewToggle">${PREVIEW ? "Back to my data" : "Preview sample data"}</button></div></div>
     ${pnSection("Tips")}
     <div class="card st-card"><p class="note" style="margin:0">• Each browser (and each web address) keeps its own copy of your data. Your <b>save file</b> is what ties them together: open it anywhere and you're up to date.<br>
       • Press <b>N</b> anywhere to add a transaction quickly, or <b>/</b> to jump to Quick add.<br>• On the By paycheck page, use the ← → keys (or swipe on your phone) to move between paychecks.</p></div>`;
@@ -15114,8 +15121,22 @@ Object.assign(actions, {
   pnLife(){ actions.pnBook("life"); }
 });
 Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Vestige is, who made it, and where your data lives", security: "What protects your data, and how it's tested"});
-function footHTML(){ return `<span>Vestige ${APP_VERSION}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Everything stays on this device"}</span>`; }
-{ const f = $("#appFoot"); if (f) f.innerHTML = footHTML(); }
+function footHTML(){ return `<span>Vestige ${APP_VERSION}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
+function footNote(){ return typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Your data lives on this device"; }
+// Settings ends with a fuller footer: the logo and version, then What's new, About and Security as an icon over a word. Every other page keeps the one-line footer.
+const FOOT_ICONS = {
+  patchnotes: '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4.5l3 1.8"/>',
+  about: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+  security: '<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+function footSettingsHTML(){
+  const logo = document.querySelector("nav .brand svg.logo");
+  return `<div class="af-id">${logo ? logo.outerHTML.replace(/vgNav/g, "vgFoot") : ""}<div><b>Vestige ${APP_VERSION}</b><span>${footNote()}</span></div></div>
+    <div class="af-links">${[["patchnotes", "What's new"], ["about", "About"], ["security", "Security"]].map(([k, l]) => `<button type="button" data-act="go" data-id="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${FOOT_ICONS[k]}</svg>${l}</button>`).join("")}</div>`;
+}
+function drawFoot(){ const f = $("#appFoot"); if (!f) return; const st = view === "settings"; f.classList.toggle("af-set", st); f.innerHTML = st ? footSettingsHTML() : footHTML(); }
+drawFoot();
+{ const _rf = render; render = function(...a){ const out = _rf.apply(this, a); try { drawFoot(); } catch(e) {} return out; }; }
 // ================= END ABOUT & PATCH NOTES =================
 
 // ================= V3: VERSION, WHAT'S NEW, BALANCE FRESHNESS =================
