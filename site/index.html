@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-PBVlbn5qbqH6xC52Xmthop7UaXJp1R/cJ011Ps6WpX0=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="30adf71f67e5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lNicEZSiyPwZJ/CuS4l+GBNXrzZTizovxclmkB18KZ8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="1e154c8a8ada">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6517,7 +6517,7 @@ budget(){
       ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", freeBody, free < 0)}
     </div>
     ${at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""}` : "";
-  return `<div class="card lpx-hero bud-hero"><div class="lpx-top">${lpxRing(F.avail ? F.spent / F.avail : 0, `${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}`, F.left < 0 ? "over" : "left", {over: F.left < 0})}
+  return `<div class="card lpx-hero bud-hero"><div class="lpx-top">${lpxRing(F.avail ? F.spent / F.avail : 0, `${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}`, F.left < 0 ? "over" : "left", {over: F.left < 0, hero: true})}
       <div class="lpx-info"><div class="label">Budget · ${monthLabel(month)}</div>${lpxStats([["Spent", money(F.spent)], [rolled ? "Limit (rolled)" : "Limit", money(F.avail)], [F.left < 0 ? "Over" : "Left", money(Math.abs(F.left)), F.left < 0 ? "neg" : ""]])}
       ${S.pay || inc.income ? `<div class="nw-bar lpx-split">${[["ps-bills", bills], ["ps-every", sh.everyday], ["ps-goals", sh.goals], ["ps-free", Math.max(0, free)]].filter(x => x[1] > 0).map(([c, v]) => `<i class="${c}" style="width:${v / tot * 100}%"></i>`).join("")}</div>` : ""}</div></div>
       <div class="bud-hero-foot"><span>${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}${inc.logged ? ` · ${inc.logged} logged` : ""}` : inc.income ? `${money(inc.income)} income logged` : "Income not set up"} · <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Paychecks ↓</a>` : ""}</span>${status}</div>
@@ -12645,7 +12645,7 @@ const lpCheck = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
 // The hero: calories left in the big number, eaten vs left in the bar (like bills vs free to spend), and a side list
 function lpxRing(frac, big, small, opt = {}){ const R = 74, C = 2 * Math.PI * R, f = Math.max(0, Math.min(1, frac || 0));
   const tag = opt.act ? "button" : "div";
-  return `<${tag} ${opt.act ? `type="button" data-act="${opt.act}" ${opt.id ? `data-id="${opt.id}"` : ""}` : ""} class="lpx-ring${opt.over ? " over" : ""}${opt.act ? "" : " static"}" ${opt.label ? `aria-label="${esc(opt.label)}"` : ""}><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/>${f > 0 ? `<circle cx="90" cy="90" r="${R}" class="lpx-fl" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/>` : ""}</svg><span class="lpx-c"><b class="${String(big).replace(/<[^>]+>/g, "").length > 8 ? "sm" : String(big).replace(/<[^>]+>/g, "").length > 5 ? "md" : ""}">${big}</b><small>${small}</small></span></${tag}>`; }
+  return `<${tag} ${opt.act ? `type="button" data-act="${opt.act}" ${opt.id ? `data-id="${opt.id}"` : ""}` : ""} class="lpx-ring${opt.over ? " over" : ""}${opt.act ? "" : " static"}" ${opt.label ? `aria-label="${esc(opt.label)}"` : ""}><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/>${f > 0 || opt.hero ? `<circle cx="90" cy="90" r="${R}" class="lpx-fl" stroke-dasharray="${(f * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 90 90)"/>` : ""}</svg><span class="lpx-c"><b class="${opt.hero || String(big).replace(/<[^>]+>/g, "").length > 8 ? "sm" : String(big).replace(/<[^>]+>/g, "").length > 5 ? "md" : ""}">${big}</b><small>${small}</small></span></${tag}>`; }
 const lpxStats = arr => `<div class="lpx-stats">${arr.map(([l, v, cls]) => `<div><span>${l}</span><b class="${cls || ""}">${v}</b></div>`).join("")}</div>`;
 function lpHero(day, sideLabel, side){
   const t = lpTargets(), tot = lpTotals(day), left = t ? t.cal - tot.cal : 0, td = day === todayISO();
