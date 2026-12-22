@@ -39,9 +39,9 @@ The first time you open Vestige, it asks one question: **What do you want help w
 - **Recipes** opens the Recipes page, ready for a link.
 - **Money** starts the money setup below. It takes about 2 minutes.
 - **Home and car** adds a vehicle or something around the house.
-- **Everything** opens Home, where you can also look around with sample data.
+- **Everything** opens Home.
 
-Your pick doesn't hide anything. Used Vestige before? Tap **I already use Vestige** to open your save file or pair with your other device.
+Your pick doesn't hide anything, and you can close this screen with the X. **Look around with sample data** fills Vestige with a made-up family so you can explore first. Used Vestige before? Tap **I already use Vestige** to open your save file or pair with your other device.
 
 <p align="center"><img src="images/setup-welcome.png" width="260" alt="Welcome screen"></p>
 

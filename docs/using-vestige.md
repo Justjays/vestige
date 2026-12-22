@@ -110,6 +110,6 @@ Health numbers like BMI and calorie targets are estimates, not medical advice.
 | **Save & backup** | Your save file, backups, automatic safety copies, and **Your devices** (sync) |
 | **Accounts & pay** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
 | **Sections** | Hide any part of Vestige you don't use |
-| **App & display** | Sidebar and tab style, color (Ember, Verdigris, Dusk, Rose or Vellum), text size, reminders and a password for your save file |
+| **App & display** | Font, tab style, color (Ember, Verdigris, Dusk, Rose or Vellum), text size, reminders and a password for your save file |
 | **Life** | Show or hide Life, your daily target, Life reminders, and Life's version and patch notes |
 | **Start over** | Erase all data in your profile and go back to first-time setup (make a backup first) |
