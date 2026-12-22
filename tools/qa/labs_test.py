@@ -30,6 +30,13 @@ CHECKS = {
     const need = Math.round(1000 / Math.max(1, monthsBetween(ym, g.date.slice(0, 7))) * 100) / 100, ring = k => { const c = document.querySelector('[data-ring="qa1' + k + '"]'); return c ? Number(c.dataset.p) : 0; };
     const add = document.querySelectorAll('.gr-add').length === 1, gone = !/What would it take/i.test(document.querySelector('#view').innerText);
     return [Math.abs(ring('o') - .25) < 1e-9 && Math.abs(ring('i') - Math.min(1, 100 / need)) < 1e-9 && add && gone, {o: ring('o'), i: ring('i'), need, add, gone}]; })()""",
+  # Rewind's arrows: with one purchase 14 months back, the back arrow reaches that month and stops, Year covers its whole year, and forward returns to now.
+  "Rewind: the arrows reach the first month logged and come back": """(() => {
+    const ym = addMonths(thisMonth(), -14), a = d => document.querySelector('.rw-step [data-id="' + d + '"]'), t = () => document.querySelector('.rw-when h2').textContent; S.transactions.push({id: 'qaRw', type: 'expense', date: ym + '-09', amount: 40, catId: S.categories[0].id, desc: 'QA'});
+    rwTab = 'story'; rwPer = 'month'; rwYm = ''; view = 'rewind'; render(); const start = a(1).disabled && !a(-1).disabled; let n = 0; while (!a(-1).disabled && n < 40) { a(-1).click(); n++; }
+    const first = t() === monthLabel(ym, {month: 'long', year: 'numeric'}), R = rwRange('year'); document.querySelector('.rw-per [data-id="year"]').click(); const yr = t() === ym.slice(0, 4) && R.a === ym.slice(0, 4) + '-01-01' && R.b === ym.slice(0, 4) + '-12-31';
+    document.querySelector('.rw-per [data-id="month"]').click(); let m = 0; while (!a(1).disabled && m < 40) { a(1).click(); m++; }
+    return [start && n === 14 && first && yr && m === 14 && t() === monthLabel(thisMonth(), {month: 'long', year: 'numeric'}), {start, n, first, yr, m}]; })()""",
   # Phones: Health's own tabs sit under the section tabs in the top bar and still work; pages with one row are left alone.
   "Sliding top bar: a page's tabs join the bar, and one-row pages don't change": """(() => {
     const names = q => [...document.querySelectorAll(q + ' .sn-tab')].map(b => b.textContent.trim()).join(), on = () => document.body.classList.contains('slide');
