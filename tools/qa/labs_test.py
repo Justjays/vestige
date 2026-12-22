@@ -37,6 +37,10 @@ CHECKS = {
     document.querySelector('#tmBtn').click(); const open = !document.querySelector('#tmPop').hidden; document.querySelector('#tmPop [data-id="people"]').click(); const ppl = [view, name(), document.querySelector('#tmPop').hidden];
     view = 'budget'; render(); const money = !tm() && /Bills/.test(bar());
     return [a.join('/') === 'Health/Today,Eat,Recipes,Habits,Body,Meds,Trends/Journal,Health,People' && eat.join() === 'lifefood,Health,Eat' && open && ppl.join() === 'people,People,true' && money, {a, eat, open, ppl, money}]; })()""",
+  # A link to a list of recipes is caught before anything is sent; one recipe's link isn't.
+  "Recipe links: a list page isn't treated as a recipe": """(() => {
+    const u = 'https://www.allrecipes.com/recipes/16793/main-dish/quiche/'; lpRecipeFromLink(u); const err = lplLinkState && lplLinkState.err; lplLinkState = null;
+    return [err === 'list' && !LP_LIST.test('https://www.allrecipes.com/recipe/10222/raspberry-and-almond-shortbread-thumbprints/'), err]; })()""",
   # Cut for the public release: never live, even with an old "on" switch saved in the file, and gone from the sidebar.
   "Cut features stay off, even with old switches saved": """(() => {
     const L = LB(); ['tax', 'paid', 'stub', 'shift', 'lean'].forEach(k => L.on[k] = true); LPL().on.fast = true; LPL().on.household = true; LP().labs = {on: {household: true}};

@@ -18,6 +18,10 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Preview sample data moved to Settings, Save & backup.
 - The small footer on other pages now says "Your data lives on this device".
 - On phones, a double tap no longer zooms the page.
+- On phones, tapping a page's name at the top opens the section menu, so only one row of tabs shows.
+- If you picked Recipes, Vestige opens straight to them until money is set up. Home is one tap away.
+- Pasting a link to a list of recipes says so, instead of saying the recipe can't be read.
+- The welcome screen shows the update line when an update is ready.
 - Recipe links always use Vestige's recipe reader, unless you pick your own server under How links work, Advanced. A wrong sync address no longer breaks them.
 
 ## 0.9.62 — Dec 21, 2026 · Fewer save reminders
