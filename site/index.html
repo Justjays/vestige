@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ijP1d1/7n78hZ6uv8PWKZN3EUCcYXNDucQj6aLq+nRk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="32e0fedcc02c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nbLV+HUfjErLo9OnHGKSZvhwzW4K6P7F2bqZrGG0Hes=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="93bf8a953436">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2938,6 +2938,12 @@ button.lp-row:hover{background:var(--hover)}
 :root[data-accent=vestige][data-tone=rose] .btn.primary{color:#240E16;box-shadow:0 8px 18px -12px rgba(235,161,182,.6)}
 :root[data-accent=vestige][data-tone=vellum] body{--accent:#E4D5AE;--accent-2:#EFE5C8;--accent-ink:#1C170A;--accent-text:#E4D5AE;--accent-soft:rgba(228,213,174,.12);--accent-line:rgba(228,213,174,.32);--blue:#9AA6F0;--hero:linear-gradient(135deg,#3E3A33 0%,#1E2538 100%)}
 :root[data-accent=vestige][data-tone=vellum] .btn.primary{color:#1C170A;box-shadow:0 8px 18px -12px rgba(228,213,174,.6)}
+.lk-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)} .lk{margin-bottom:16px} .lk > .note{padding-bottom:16px} .lk-row:last-child{padding-bottom:0}
+.lk-t b{display:block;font-size:15px;font-weight:700} .lk-t span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.lk-o{display:flex;flex-wrap:wrap;gap:8px} .lk-o button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);font-size:14px;font-weight:600;color:var(--muted);transition:border-color .15s,color .15s}
+.lk-o button:hover{color:var(--ink)} .lk-o button.on{border-color:var(--accent);color:var(--ink)} .lk-o button:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .lk-o i{width:16px;height:16px;border-radius:50%;flex:none} .lk-c .check{margin-top:12px}
+@media (max-width:860px){ .lk-row.pc{display:none} .lk-row:has(+ .lk-row.pc:last-child){padding-bottom:0} }
+@media (max-width:700px){ .lk-row{grid-template-columns:minmax(0,1fr)} .lk-o button{flex:1 1 auto;padding:0 12px} }
 .tone-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tone-grid .btn i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-2px}
 .tone-grid .btn.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
@@ -2960,81 +2966,31 @@ button.lp-row:hover{background:var(--hover)}
 .tpl{display:flex;flex-direction:column;gap:8px}.tpl button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#2A3245);background:var(--panel-2);color:var(--ink);font:inherit;cursor:pointer}.tpl button b{display:block}.tpl button span{color:var(--muted);font-size:13px}
 .tgr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line,#2A3245);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);font:inherit;width:100%;text-align:left}.tgr:first-of-type{border-top:0}.tgr i{grid-column:1/3;display:block;height:5px;border-radius:3px;background:var(--accent);opacity:.8}.tgr small{color:var(--faint)}
 
-/* ---- sidebar styles (0.9.4): body[data-side] = fit | fit-color | fit-sleek | floating | classic | bar | rail ---- */
+/* ---- the sidebar (computers): every page in one fixed list ---- */
 @media (min-width:861px){
-body[data-side^=fit] nav{width:236px !important;padding:14px 12px 10px !important;background:var(--bg) !important;gap:0 !important}
-body[data-side^=fit] nav .brand{font-size:18px !important;font-weight:800;gap:10px !important;padding:0 10px 8px !important;cursor:pointer;flex:none}
-body[data-side^=fit] nav .spacer{display:none !important}
-body[data-side^=fit] #sidenav{flex:1 1 0;min-height:0;gap:0}
+body[data-side] nav{width:236px !important;padding:14px 12px 10px !important;background:var(--bg) !important;gap:0 !important}
+body[data-side] nav .brand{font-size:18px !important;font-weight:800;gap:10px !important;padding:0 10px 8px !important;cursor:pointer;flex:none}
+body[data-side] nav .spacer{display:none !important}
+body[data-side] #sidenav{flex:1 1 0;min-height:0;gap:0}
 .sf-p{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;flex:1 1 0;min-height:20px;max-height:38px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:600;line-height:1.2;color:var(--muted)}
 .sf-p svg.i{width:18px;height:18px;flex:none;color:var(--faint)} .sf-p span{flex:1;min-width:0;white-space:nowrap}
 .sf-p:hover{background:var(--hover);color:var(--ink)} .sf-p:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .sf-p.on,.sf-p.on:hover{background:var(--accent-soft);color:var(--accent);font-weight:800} .sf-p.on svg.i{color:var(--accent)}
 .sf-h{flex:1.35 1 0;min-height:25px;max-height:46px;display:flex;align-items:flex-end;padding:0 10px 3px;box-sizing:border-box;font-size:12px;font-weight:700;color:var(--faint)}
 .sf-n{font-style:normal;font-size:12.5px;font-weight:700;color:var(--faint);white-space:nowrap} .sf-n.late{color:var(--bad)}
-body[data-side^=fit] .side-foot{flex:none;padding:8px 52px 0 0;border-top:1px solid var(--line);margin-top:6px}
-body[data-side^=fit] .side-foot .side-item{min-height:36px;padding:0 10px;gap:12px;font-size:15px;font-weight:600;color:var(--muted)} body[data-side^=fit] .side-foot .side-item svg.i{width:18px;height:18px;color:var(--faint)}
-body[data-side^=fit] .side-foot .side-item.on,body[data-side^=fit] .side-foot .side-item.on svg.i{color:var(--accent)}
-body[data-side^=fit] nav .navright{position:absolute;right:14px;bottom:10px;padding:0;border:0} body[data-side^=fit] nav .navright::after{display:none}
-@media (max-height:760px){body[data-side^=fit] nav{padding-top:10px !important;padding-bottom:6px !important} body[data-side^=fit] nav .navright{bottom:6px} body[data-side^=fit] nav .brand{padding-bottom:4px !important} .sf-p{font-size:14px} .sf-p svg.i{width:16px;height:16px} .sf-h{flex:none;min-height:0;height:9px;align-items:center;padding:0 10px} .sf-h span{font-size:0;flex:1;height:1px;background:var(--line)} body[data-side^=fit] .side-foot{padding-top:4px;margin-top:4px}}
-/* fit-color: the same list on the card color, an icon color for each group and an outline on the page you're on */
-body[data-side=fit-color] nav,body[data-side=fit-sleek] nav{background:var(--panel) !important}
-body[data-side=fit-color] nav .logo > rect,body[data-side=fit-sleek] nav .logo > rect{display:none}
+body[data-side] .side-foot{flex:none;padding:8px 52px 0 0;border-top:1px solid var(--line);margin-top:6px}
+body[data-side] .side-foot .side-item{min-height:36px;padding:0 10px;gap:12px;font-size:15px;font-weight:600;color:var(--muted)} body[data-side] .side-foot .side-item svg.i{width:18px;height:18px;color:var(--faint)}
+body[data-side] .side-foot .side-item.on,body[data-side] .side-foot .side-item.on svg.i{color:var(--accent)}
+body[data-side] nav .navright{position:absolute;right:14px;bottom:10px;padding:0;border:0} body[data-side] nav .navright::after{display:none}
+@media (max-height:760px){body[data-side] nav{padding-top:10px !important;padding-bottom:6px !important} body[data-side] nav .navright{bottom:6px} body[data-side] nav .brand{padding-bottom:4px !important} .sf-p{font-size:14px} .sf-p svg.i{width:16px;height:16px} .sf-h{flex:none;min-height:0;height:9px;align-items:center;padding:0 10px} .sf-h span{font-size:0;flex:1;height:1px;background:var(--line)} body[data-side] .side-foot{padding-top:4px;margin-top:4px}}
+/* it sits on the card color, with an icon color for each group and an outline on the page you're on */
+body[data-side] nav{background:var(--panel) !important}
+body[data-side] nav .logo > rect{display:none}
 .sf-g1{--gc:var(--accent)} .sf-g2{--gc:#A9B2F2} .sf-g3{--gc:#6CC7B4} .sf-g4{--gc:#E8C468}
-body[data-side=fit-color] .sf-p{border:1px solid transparent;color:var(--ink)} body[data-side=fit-color] .sf-p svg.i{color:var(--gc,var(--ink))}
-body[data-side=fit-color] .sf-p.on,body[data-side=fit-color] .sf-p.on:hover{border-color:var(--accent);background:var(--panel-2);color:var(--ink)} body[data-side=fit-color] .sf-p.on svg.i{color:var(--accent)}
-body[data-side=fit-color] .sf-h,body[data-side=fit-sleek] .sf-h,body[data-side=fit-color] .sf-n:not(.late){color:var(--muted)}
-/* fit-sleek: an icon over a word, three to a row */
-body[data-side=fit-sleek] nav{width:252px !important}
-.sk-g{flex:var(--r) 1 0;min-height:calc(var(--r)*42px);max-height:calc(var(--r)*70px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:3px}
-.sk-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:12px;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.1;color:var(--ink);white-space:nowrap}
-.sk-t svg.i{width:20px;height:20px;color:#A9B2F2} .sk-t:hover{background:var(--hover)} .sk-t:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.sk-t.on,.sk-t.on:hover{border-color:var(--accent);background:var(--panel-2)} .sk-t.on svg.i{color:var(--accent)}
-.sk-d{position:absolute;top:calc(50% - 22px);left:calc(50% + 11px);width:8px;height:8px;border-radius:50%;background:var(--good)} .sk-d.late{background:var(--bad)}
-body[data-side=fit-sleek] .sf-h{flex:none;height:27px}
-@media (max-height:640px){body[data-side=fit-sleek] .sf-h{height:9px;min-height:0}}
-body[data-side=floating] nav{margin:12px 0 12px 12px;top:12px !important;height:calc(var(--vh,100vh) - 24px) !important;border:1px solid var(--line) !important;border-radius:22px !important;background:linear-gradient(180deg,var(--panel),var(--bg)) !important;box-shadow:0 18px 50px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.04)}
-body[data-side=floating] nav .brand{padding:2px 10px 6px !important}
-body[data-side=floating] .side-label{font-size:11.5px;letter-spacing:.02em;padding:11px 12px 4px}
-body[data-side=floating] .side-item{padding:3px 8px 3px 5px;border-radius:13px;gap:11px;transition:background .15s}
-body[data-side=floating] .side-item svg.i{width:30px;height:30px;padding:7px;border-radius:10px;background:var(--panel-2);color:var(--muted);transition:background .15s,color .15s,box-shadow .15s}
-body[data-side=floating] .side-item:hover svg.i{color:var(--ink)}
-body[data-side=floating] .side-item.on{background:var(--accent-soft);color:var(--ink)}
-body[data-side=floating] .side-item.on svg.i{background:linear-gradient(145deg,var(--accent-2),var(--accent));color:var(--accent-ink);box-shadow:0 6px 16px -4px var(--accent-line)}
-body[data-side=floating] nav .navright{border-top:0;margin:4px 0 0;padding:8px 10px;background:var(--panel-2);border-radius:14px}
-body[data-side=bar] .side-item{padding:10px 12px 10px 14px;border-radius:0 12px 12px 0;margin-left:-14px;padding-left:26px;font-weight:600;color:var(--muted)}
-body[data-side=bar] .side-item svg.i{color:var(--muted)}
-body[data-side=bar] .side-item:hover{color:var(--ink);background:var(--hover)}
-body[data-side=bar] .side-item.on{background:linear-gradient(90deg,var(--accent-soft),transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
-body[data-side=bar] .side-item.on svg.i{color:var(--accent)}
-body[data-side=bar] .side-label{padding:20px 0 6px 12px;font-size:11.5px;color:var(--faint);display:flex;align-items:center;gap:10px}
-body[data-side=bar] .side-label::after{content:"";flex:1;height:1px;background:var(--line)}
-body[data-side=rail] nav{width:78px !important;padding:18px 15px 14px !important;align-items:center}
-body[data-side=rail] nav .brand{padding:2px 0 14px !important}
-body[data-side=rail] .sidenav{align-items:center;width:100%}
-body[data-side=rail] .side-label{font-size:0;height:1px;width:26px;padding:0;margin:12px 0;background:var(--line)}
-body[data-side=rail] .side-item{width:48px;height:44px;padding:0;justify-content:center;border-radius:14px}
-body[data-side=rail] .side-item svg.i{width:22px;height:22px}
-body[data-side=rail] .side-item.on{background:var(--accent);box-shadow:0 8px 20px -8px var(--accent-line)}
-body[data-side=rail] .side-item.on svg.i{color:var(--accent-ink)}
-body[data-side=rail] .side-item span{display:none}
-body[data-side=rail] .side-item:hover span,body[data-side=rail] .side-item:focus-visible span{display:block;position:fixed;margin-left:60px;padding:6px 11px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;z-index:80;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
-body[data-side=rail] .side-item .navbadge{position:absolute;top:3px;right:2px;margin:0}
-body[data-side=rail] nav .navright{padding:10px 0 0;justify-content:center !important}
-body[data-side=rail] nav .navright::after{display:none}
+body[data-side] .sf-p{border:1px solid transparent;color:var(--ink)} body[data-side] .sf-p svg.i{color:var(--gc,var(--ink))}
+body[data-side] .sf-p.on,body[data-side] .sf-p.on:hover{border-color:var(--accent);background:var(--panel-2);color:var(--ink)} body[data-side] .sf-p.on svg.i{color:var(--accent)}
+body[data-side] .sf-h,body[data-side] .sf-n:not(.late){color:var(--muted)}
 }
-.side-pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.side-pick button{all:unset;cursor:pointer;box-sizing:border-box;width:112px;padding:8px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:600;text-align:center;color:var(--muted)}
-.side-pick button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--ink)}
-.side-pick button:focus-visible{outline:2px solid var(--accent)}
-.side-pick .sp-m{display:flex;gap:4px;height:46px;margin-bottom:7px;padding:5px;border-radius:8px;background:var(--bg)}
-.side-pick .sp-m i{display:block;border-radius:5px;background:var(--panel-2);width:22px}.side-pick .sp-m u{flex:1;border-radius:4px;background:var(--panel)}
-.side-pick .sp-m.fit i{background:repeating-linear-gradient(180deg,var(--faint) 0 3px,transparent 3px 8px);border-radius:2px;opacity:.7}
-.side-pick .sp-m.fit-color i{background:linear-gradient(180deg,var(--accent) 0 3px,transparent 3px 10px,#A9B2F2 10px 13px,transparent 13px 20px,#6CC7B4 20px 23px,transparent 23px 30px,#E8C468 30px 33px,transparent 33px);border-radius:0}
-.side-pick .sp-m.fit-sleek i{background:radial-gradient(circle,#A9B2F2 0 2px,transparent 2.5px) 0 0/8px 9px;width:24px;border-radius:0}
-.side-pick .sp-m.floating i{margin:1px;border-radius:7px;border:1px solid var(--line);box-shadow:0 0 0 1px var(--accent-soft)}
-.side-pick .sp-m.bar i{border-radius:0;box-shadow:inset 3px 0 0 var(--accent)}
-.side-pick .sp-m.rail i{width:9px}
 
 .brief{margin-bottom:16px;background:linear-gradient(160deg,var(--panel),var(--panel-2))}
 .br-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}.br-h>div{flex:1}.br-h b{display:block;font-size:22px;letter-spacing:-.02em}.br-h span{color:var(--muted);font-size:14px}
@@ -3252,12 +3208,6 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .txl .tx-date{flex:0 0 auto;min-width:52px;text-align:right;font-size:13px;color:var(--muted)}.txl .tx-date small{display:block;font-size:11px}
 .txl .act-amt{min-width:92px}
 @media(max-width:640px){.txl .tx-date{min-width:42px;font-size:12px}.txl .act-amt{min-width:74px}}
-.side-group{display:contents}.side-group.shut{display:none}
-.side-fold{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;cursor:pointer;font-family:inherit;text-align:left;flex:none}
-.side-fold i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 0;transition:transform .15s}
-.side-fold[aria-expanded=false] i{transform:rotate(-45deg);margin-top:0}
-body[data-side=rail] .side-fold{display:block;pointer-events:none;width:26px}body[data-side=rail] .side-fold>*{display:none}
-body[data-side=rail] .side-group.shut{display:contents}
 .tx-lbl{display:flex;align-items:center;gap:10px}.tx-lbl .pn-arrow{width:28px;height:28px;font-size:16px}
 .btile.txt .bx2-nm small em{font-style:normal;color:var(--c)}.btile.txt .bx2-amt.pos{color:var(--good)}
 .btile.txt .act-tag{margin-left:6px;vertical-align:middle}
@@ -8208,13 +8158,12 @@ views.settings = () => {
     <div class="card st-card"><h2>People</h2><p class="note">${(ROOT().people || []).length ? `${allProfiles().map(p => esc(p.name)).join(" and ")} each have their own money in this save file. You're viewing <b>${esc(activeName())}</b>.` : "Add a partner to track their money separately, with the option to split bills."}</p><div class="st-btns"><button class="btn" data-act="profileMenu">${(ROOT().people || []).length ? "Manage people" : "Add a partner"}</button></div></div>`;
   if (stTab === "app") body = `
     ${pnSection("Display")}
-    <div class="grid g2 st-grid">
-      <div class="card st-card st-themes"><h2>Sidebar</h2><p class="note" style="margin:0">Choose how the menu on the left looks on a computer. It applies to this device.</p><div class="side-pick" role="group" aria-label="Sidebar style">${SIDE_STYLES.map(([k, n]) => `<button type="button" data-side-set="${k}" class="${curSide() === k ? "on" : ""}" aria-pressed="${curSide() === k}"><div class="sp-m ${k}"><i></i><u></u></div>${n}</button>`).join("")}</div></div>
-      <div class="card st-card st-themes"><h2>Font</h2><p class="note" style="margin:0">The lettering used everywhere in Vestige. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Font">${Object.entries(FONTS).map(([k, F]) => `<button type="button" class="btn small ${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}">${F.name}</button>`).join("")}</div></div>
-      <div class="card st-card st-themes"><h2>Tab style</h2><p class="note" style="margin:0">How the tabs at the top of each page look. Switch back to the old pills any time. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Tab style">${[["hud", "New: icon tabs"], ["classic", "Classic pills"]].map(([k, n]) => `<button type="button" class="btn small ${curTabs() === k ? "on" : ""}" data-tabs-set="${k}" aria-pressed="${curTabs() === k}">${n}</button>`).join("")}</div></div>
-      <div class="card st-card st-themes"><h2>Color</h2><p class="note" style="margin:0">Pick the color for buttons, highlights and cards. It applies to this device.</p><div class="tone-grid" role="group" aria-label="Color">${TONES.map(([k, n, c]) => `<button type="button" class="btn small ${curTone() === k ? "on" : ""}" data-tone-set="${k}" aria-pressed="${curTone() === k}"><i style="background:${c}"></i>${n}</button>`).join("")}</div></div>
-      <div class="card st-card st-themes"><h2>Text size</h2><div class="seg st-theme" role="group" aria-label="Text size">${TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`).join("")}</div>
-        <label class="check" style="margin-top:12px"><input type="checkbox" data-act="toggleFit" ${fitOn() ? "checked" : ""}> <span>Grow with the window: the wider the window, the bigger everything gets</span></label><p class="note small" style="margin-bottom:0">Saved on this device only. Phones and tablets use the device's own text size.</p></div>
+    <div class="card st-card lk"><h2>Look</h2><p class="note" style="margin:0">How Vestige looks on this device. Changes show right away.</p>
+      ${[["Font", "Font", Object.entries(FONTS).map(([k, F]) => `<button type="button" class="${curFont() === k ? "on" : ""}" data-font-set="${k}" aria-pressed="${curFont() === k}">${F.name}</button>`)],
+        ["Color", "Buttons and highlights", TONES.map(([k, n, c]) => `<button type="button" class="${curTone() === k ? "on" : ""}" data-tone-set="${k}" aria-pressed="${curTone() === k}"><i style="background:${c}"></i>${n}</button>`)],
+        ["Tab style", "The tabs at the top of a page", [["hud", "Icon over word"], ["classic", "Pills"]].map(([k, n]) => `<button type="button" class="${curTabs() === k ? "on" : ""}" data-tabs-set="${k}" aria-pressed="${curTabs() === k}">${n}</button>`)],
+        ["Text size", "Phones use their own setting", TSIZES.map(([v, l]) => `<button type="button" data-tsize="${v}" class="${String(textScale()) === v ? "on" : ""}" aria-pressed="${String(textScale()) === v}">${l}</button>`), `<label class="check"><input type="checkbox" data-act="toggleFit" ${fitOn() ? "checked" : ""}> <span>Make everything bigger in a wide window</span></label>`]
+      ].map(([t, d, B, more]) => `<div class="lk-row ${t === "Text size" ? "pc" : ""}"><div class="lk-t"><b>${t}</b>${d === t ? "" : `<span>${d}</span>`}</div><div class="lk-c"><div class="lk-o" role="group" aria-label="${t}">${B.join("")}</div>${more || ""}</div></div>`).join("")}
     </div>
     <div class="card st-card"><h2>Sections</h2><p class="note" style="margin:0 0 10px">Not every part of Vestige is for everyone. Hide the ones you don't need.</p><button class="btn" data-act="stTab" data-id="sections">Choose sections</button></div>
     ${pnSection("Reminders")}
@@ -12417,11 +12366,7 @@ const SIDE_FOOT = [["settings", "Settings", "cog"]];
 const SIDE_OF = {liferecipes: "health", lifefood: "health", lifemeals: "health", lifehabits: "health", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 const sideItem = (v, l, ic, cur, n) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`;
 const sideFootHTML = () => SIDE_FOOT.map(([v, l, ic]) => sideItem(v, l, ic, SIDE_OF[view] || view, 0)).join("");
-// Section headings fold their items away. The choice stays on this device; going to a page opens its section.
-const FOLD_KEY = "vestige-side-fold";
-let sideFolds = (() => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch(e) { return {}; } })(), sideLast = null;
-const saveFolds = () => { try { localStorage.setItem(FOLD_KEY, JSON.stringify(sideFolds)); } catch(e) {} };
-// "Color" (the default) and "Plain": every page in one fixed list. Nothing opens, closes or scrolls; the rows share the height of the window.
+// Every page in one fixed list. Nothing opens, closes or scrolls; the rows share the height of the window.
 // Short notes beside a page, only when something there needs you. [text, late?]
 const SIDE_NOTES = {
   dashboard: () => { const n = inboxItems().length; return n && [`${n} new`]; },
@@ -12438,20 +12383,7 @@ const sideNoteHTML = n => n ? `<em class="sf-n ${n[1] ? "late" : ""}">${n[0]}</e
 function sideFitHTML(cur){
   return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}${items.map(([v, n, ic]) => `<button type="button" class="sf-p sf-g${["", "Money", "House", "You", "Growth"].indexOf(l || "")} ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
 }
-// "Sleek": the same pages as an icon over a word, three to a row. A dot stands in for the note, which shows on hover and is read aloud.
-function sideSleekHTML(cur){
-  return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}<div class="sk-g" style="--r:${Math.ceil(items.length / 3)}">${items.map(([v, n, ic]) => { const m = sideNote(v);
-    return `<button type="button" class="sk-t ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""} ${m ? `title="${m[0]}" aria-label="${n}, ${m[0]}"` : ""}>${icon(ic, "i")}<span>${n}</span>${m ? `<i class="sk-d ${m[1] ? "late" : ""}"></i>` : ""}</button>`; }).join("")}</div>`).join("");
-}
-function sideHTML(){
-  if (curSide() === "fit-sleek") return sideSleekHTML(SIDE_OF[view] || view);
-  if (sideFits()) return sideFitHTML(SIDE_OF[view] || view);
-  const cur = SIDE_OF[view] || view, n = (() => { try { return inboxItems().length; } catch(e) { return 0; } })();
-  const groups = SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length);
-  if (cur !== sideLast) { sideLast = cur; const g = groups.find(([l, it]) => l && it.some(x => x[0] === cur)); if (g && sideFolds[g[0]]) { delete sideFolds[g[0]]; saveFolds(); } }
-  return groups.map(([label, items]) => `${label ? `<button type="button" class="side-label side-fold" data-act="sideFold" data-id="${label}" aria-expanded="${!sideFolds[label]}"><span>${label}</span><i aria-hidden="true"></i></button>` : ""}<div class="side-group ${label && sideFolds[label] ? "shut" : ""}">${items.map(([v, l, ic]) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`).join("")}</div>`).join("");
-}
-Object.assign(actions, { sideFold(l){ if (sideFolds[l]) delete sideFolds[l]; else sideFolds[l] = 1; saveFolds(); $("#sidenav").innerHTML = sideHTML(); const b = document.querySelector(`.side-fold[data-id="${l}"]`); if (b) b.focus({preventScroll: true}); } });
+function sideHTML(){ return sideFitHTML(SIDE_OF[view] || view); }
 const sideMode = () => innerWidth >= 861;
 // ================= END SIDEBAR =================
 // ================= LIFE (test, Dec 8, 2026): food & calories, meals, habits & to-dos =================
@@ -15519,10 +15451,7 @@ const ACCENTS = {
   vestige: {name: "Vestige", desc: "Ember on midnight navy", light: "#FF7A45", dark: "#FF7A45", sw: ["#FF7A45", "#9AA6F0"]},
 };const curAccent = () => "vestige";
 const TONE_KEY = "vestige-tone", TONES = [["ember","Ember","#FF7A45"],["verdigris","Verdigris","#4FB8A4"],["dusk","Dusk","#9AA6F0"],["rose","Rose","#EBA1B6"],["vellum","Vellum","#E4D5AE"]];   // the color choice, kept per device
-const SIDE_STYLES = [["fit-color", "Color"], ["fit-sleek", "Sleek"], ["fit", "Plain"], ["floating", "Floating"], ["classic", "Classic"], ["bar", "Accent bar"], ["rail", "Rail"]];
 const curTabs = () => { try { return localStorage.getItem("vestige-tab-style") === "classic" ? "classic" : "hud"; } catch(e) { return "hud"; } };
-const curSide = () => { try { const v = localStorage.getItem("vestige-side-look"); return SIDE_STYLES.some(x => x[0] === v) ? v : "fit-color"; } catch(e) { return "fit-color"; } };
-const sideFits = () => curSide().startsWith("fit");   // the styles that show every page at once
 const curTone = () => { try { const t = localStorage.getItem(TONE_KEY); return TONES.some(x => x[0] === t) ? t : "ember"; } catch(e) { return "ember"; } };
 const accentFor = (palette, accent) => ACCENTS[accent || curAccent()][PALETTES[palette].mode === "light" ? "light" : "dark"];
 // Every earlier theme opens as Dark (they were all dark themes)
@@ -15539,7 +15468,7 @@ function applyTheme(){
   root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent(); root.dataset.tone = curTone();
   $$("[data-tone-set]").forEach(b => { b.classList.toggle("on", b.dataset.toneSet === curTone()); b.setAttribute("aria-pressed", b.dataset.toneSet === curTone()); });
   root.dataset.tabs = curTabs(); $$("[data-tabs-set]").forEach(b => { b.classList.toggle("on", b.dataset.tabsSet === curTabs()); b.setAttribute("aria-pressed", b.dataset.tabsSet === curTabs()); });
-  document.body.dataset.side = curSide(); $$("[data-side-set]").forEach(b => { b.classList.toggle("on", b.dataset.sideSet === curSide()); b.setAttribute("aria-pressed", b.dataset.sideSet === curSide()); });
+  document.body.dataset.side = "color"; try { localStorage.removeItem("vestige-side-look"); localStorage.removeItem("vestige-side-fold"); } catch(e) {}   // there used to be a choice of sidebars
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", P.meta);
   $$("[data-palette-set]").forEach(b => { b.classList.toggle("on", b.dataset.paletteSet === p); b.setAttribute("aria-pressed", b.dataset.paletteSet === p); });
   $$("[data-accent-set]").forEach(b => { b.classList.toggle("on", b.dataset.accentSet === root.dataset.accent); b.setAttribute("aria-pressed", b.dataset.accentSet === root.dataset.accent); });
@@ -15548,8 +15477,7 @@ function applyTheme(){
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-accent-set]"); if (b) { try { localStorage.setItem(ACCENT_KEY, b.dataset.accentSet); } catch(err) {} applyTheme(); } });
 document.addEventListener("click", e => { const b = e.target.closest("[data-tabs-set]"); if (b) { try { localStorage.setItem("vestige-tab-style", b.dataset.tabsSet); } catch(err) {} applyTheme(); } });
-document.addEventListener("click", e => { if (sideFits() && e.target.closest("nav .brand")) actions.go("dashboard"); });
-document.addEventListener("click", e => { const b = e.target.closest("[data-side-set]"); if (b) { try { localStorage.setItem("vestige-side-look", b.dataset.sideSet); } catch(err) {} applyTheme(); render(); } });
+document.addEventListener("click", e => { if (e.target.closest("nav .brand")) actions.go("dashboard"); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-tone-set]"); if (b) { try { localStorage.setItem(TONE_KEY, b.dataset.toneSet); } catch(err) {} applyTheme(); } });
 mq.addEventListener("change", applyTheme);
 document.addEventListener("click", e => { const b = e.target.closest("[data-palette-set]"); if (b) { try { localStorage.setItem(PALETTE_KEY, b.dataset.paletteSet); } catch(err) {} applyTheme(); } });
