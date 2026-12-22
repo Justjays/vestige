@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-uz5TmHuMs+4ysV7xiG344vejrdIUfSft05mYXJq3IaU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="33ae0b4ab59c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ezmZ9/LH2a4Jibp9haTVFGcTlYFcSnRXp9aNOFC+usI=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="1fa4c352a306">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1616,6 +1616,10 @@ dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-ba
 @media (max-width:1180px){ .gr-grid{grid-template-columns:repeat(3,minmax(0,1fr))} .gr-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:860px){ .gr-more{scroll-margin:140px 0 calc(76px + env(safe-area-inset-bottom))} }
 @media (max-width:600px){ .gr-card .tm{display:none} .gr-more .d-acts .btn{flex:1 1 auto;min-height:42px} .gr-grid,.gr-grid.n3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .gr-card{padding:16px 8px 14px} .gr-svg{max-width:118px} .gr-more{padding:18px 16px} .gr-box{grid-template-columns:repeat(2,minmax(0,1fr))} .gr-box div{padding:10px 12px;font-size:15px} .gr-box div:first-child{grid-column:1/-1} .gr-bars{gap:6px} .gr-bars div{font-size:11px} }
+
+/* sleep: going to bed, then waking up */
+.sl-alt{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px} .sl-sum{margin:0 0 14px;min-height:30px;font-size:15px;color:var(--muted)} .sl-sum b{font-size:22px;font-weight:700;color:var(--ink)} .sl-now{margin:0 0 12px;font-size:14px;color:var(--muted)} .sl-now b{color:var(--ink)}
+.sl-q{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px} .sl-q label{position:relative;margin:0;cursor:pointer} .sl-q input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer} .sl-q span{display:grid;place-items:center;min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);font-size:13px;font-weight:600;color:var(--muted)} .sl-q input:checked + span{border-color:var(--accent);color:var(--ink)} .sl-q input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
 
 /* patch notes, in the SLEEK style: icon-over-word tabs, then plain rows with a small icon */
 .pnl-find{position:relative;margin:0 0 14px} .pnl-find svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round} .pnl-find input{width:100%;box-sizing:border-box;padding-left:42px}
@@ -7933,7 +7937,7 @@ function pkgShape(d){
     if (isObj(d.vault)) { list(d.vault, "items"); d.vault.items.forEach(x => { if (x.sec && !isObj(x.sec)) delete x.sec; }); if (d.vault.sheet && !isObj(d.vault.sheet)) delete d.vault.sheet; if (d.vault.check && !isObj(d.vault.check)) delete d.vault.check; }
     if (isObj(d.ppl)) { list(d.ppl, "people"); d.ppl.people.forEach(p => { for (const k of ["log", "gifts", "dates"]) p[k] = (Array.isArray(p[k]) ? p[k] : []).filter(isObj); p.gifts.forEach(g => { if (typeof g.id !== "string" || !g.id) g.id = uid(); nums(g, ["cost"]); }); p.dates.forEach(g => { if (typeof g.id !== "string" || !g.id) g.id = uid(); }); nums(p, ["every"]); }); }
     if (isObj(d.learn)) { for (const k of ["courses", "books", "sessions", "decks"]) list(d.learn, k); d.learn.courses.forEach(c => nums(c, ["total", "done"])); d.learn.books.forEach(b => nums(b, ["pages", "page", "rating"])); d.learn.sessions.forEach(x => nums(x, ["mins", "units"])); d.learn.decks.forEach(k => { k.cards = (Array.isArray(k.cards) ? k.cards : []).filter(isObj); k.cards.forEach(c => { if (typeof c.id !== "string" || !c.id) c.id = uid(); nums(c, ["box"]); }); }); }
-    if (isObj(d.hl)) { for (const k of ["sleep", "meds"]) list(d.hl, k); d.hl.sleep.forEach(x => nums(x, ["hrs", "q"])); d.hl.meds.forEach(m => { m.taken = (Array.isArray(m.taken) ? m.taken : []).filter(x => typeof x === "string").slice(-400); m.slots = (Array.isArray(m.slots) ? m.slots : []).filter(x => ["am", "noon", "pm", "bed", "prn"].includes(x)); nums(m, ["days"]); }); nums(d.hl, ["sleepGoal"]); }
+    if (isObj(d.hl)) { for (const k of ["sleep", "meds"]) list(d.hl, k); d.hl.sleep.forEach(x => nums(x, ["hrs", "q"])); d.hl.meds.forEach(m => { m.taken = (Array.isArray(m.taken) ? m.taken : []).filter(x => typeof x === "string").slice(-400); m.slots = (Array.isArray(m.slots) ? m.slots : []).filter(x => ["am", "noon", "pm", "bed", "prn"].includes(x)); nums(m, ["days"]); }); nums(d.hl, ["sleepGoal"]); const ss = d.hl.sleepStart; if (isObj(ss) && Number(ss.at) > 0) d.hl.sleepStart = {at: Number(ss.at)}; else delete d.hl.sleepStart; }
     if (isObj(d.play)) { for (const k of ["games", "sessions", "goals", "projects"]) list(d.play, k); d.play.sessions.forEach(x => nums(x, ["mins", "gain"])); d.play.goals.forEach(g => { g.steps = (Array.isArray(g.steps) ? g.steps : []).filter(isObj); g.steps.forEach(i => { if (typeof i.id !== "string" || !i.id) i.id = uid(); }); nums(g, ["target", "current"]); }); d.play.projects.forEach(p => { p.steps = (Array.isArray(p.steps) ? p.steps : []).filter(isObj); p.steps.forEach(i => { if (typeof i.id !== "string" || !i.id) i.id = uid(); }); }); }
     if (isObj(d.career)) { for (const k of ["certs", "dates"]) list(d.career, k); d.career.certs.forEach(c => nums(c, ["cost", "ceNeed", "ceDone", "months"])); }
     if (isObj(d.hm)) { for (const k of ["tasks", "items", "lists", "projects"]) list(d.hm, k); d.hm.lists.forEach(l => { l.items = (Array.isArray(l.items) ? l.items : []).filter(isObj); l.items.forEach(i => { if (typeof i.id !== "string" || !i.id) i.id = uid(); }); }); d.hm.projects.forEach(p => { p.items = (Array.isArray(p.items) ? p.items : []).filter(isObj); p.items.forEach(i => { if (typeof i.id !== "string" || !i.id) i.id = uid(); nums(i, ["cost"]); }); nums(p, ["budget"]); }); d.hm.tasks.forEach(t => nums(t, ["n"], 1)); d.hm.items.forEach(i => nums(i, ["price"])); }
@@ -11694,11 +11698,11 @@ function hxTodayHTML(){
     hxRing(tg && tg.p ? T.p / tg.p : 0, HX_C.protein, "Protein", tg && tg.p ? `${Math.round(T.p)} / ${tg.p} g` : `${Math.round(T.p)} g`, "hlGo", "eat"),
     hxRing(water / wGoal, HX_C.water, "Water", `${water} / ${wGoal} cups`, "lpWater", 1, `Water: ${water} of ${wGoal} cups. Tap to add a cup`),
     hxRing(due.length ? dn / due.length : 0, HX_C.habits, "Habits", due.length ? `${dn} / ${due.length}` : "None due", "hlGo", "habits"),
-    hxRing(sl ? Number(sl.hrs) / sg : 0, HX_C.sleep, "Sleep", sl ? `${sl.hrs} h` : "Not logged", "hlSleep", null, sl ? `Slept ${sl.hrs} hours` : "Log last night's sleep"),
+    hxRing(sl ? Number(sl.hrs) / sg : 0, HX_C.sleep, "Sleep", slOn() ? `Since ${slOn()}` : sl ? `${sl.hrs} h` : "Not logged", "hlSleep", null, slOn() ? `Asleep since ${slOn()}. Tap when you're awake` : sl ? `Slept ${sl.hrs} hours` : "Log your sleep"),
     hxRing(ds.due ? ds.done / ds.due : 0, HX_C.meds, "Meds", ds.due ? `${ds.done} / ${ds.due}` : "None today", "hlGo", "meds")].join("");
   const left = [tg && T.cal < tg.cal ? `${kcal(tg.cal - T.cal)} kcal left` : "", water < wGoal ? `${wGoal - water} cups of water to go` : "", due.length - dn ? `${due.length - dn} habit${due.length - dn === 1 ? "" : "s"} left` : "", ds.due - ds.done ? `${ds.due - ds.done} dose${ds.due - ds.done === 1 ? "" : "s"} to take` : ""].filter(Boolean);
   const hero = `<div class="card hx-hero"><h2>${hxGreeting()}</h2><div class="sub">${longDate(t)}${left.length ? " · " + left.slice(0, 2).join(" · ") : " · You're on top of today"}</div><div class="hx-rings">${rings}</div>
-    <div class="hx-quick"><button class="btn small primary" data-act="hxAddFood">+ Food</button><button class="btn small" data-act="lpWater" data-id="1">+ Water</button><button class="btn small" data-act="lpWeigh">Weigh in</button><button class="btn small" data-act="hlSleep">Log sleep</button>${HL().meds.length ? `<button class="btn small" data-act="hlGo" data-id="meds">Meds</button>` : ""}</div></div>`;
+    <div class="hx-quick"><button class="btn small primary" data-act="hxAddFood">+ Food</button><button class="btn small" data-act="lpWater" data-id="1">+ Water</button><button class="btn small" data-act="lpWeigh">Weigh in</button><button class="btn small" data-act="hlSleep">${slOn() ? "I'm awake" : "Sleep"}</button>${HL().meds.length ? `<button class="btn small" data-act="hlGo" data-id="meds">Meds</button>` : ""}</div></div>`;
   const E = lpEntries(t), meals = LP_MEALS.map(([k, l]) => { const es = E.filter(e => (e.meal || lpMealGuess()) === k), sum = es.reduce((a, e) => a + (e.cal || 0) * (Number(e.qty) || 1), 0);
     return `<div class="hx-meal"><div class="hx-meal-h"><b>${l}</b><span class="k">${sum ? kcal(sum) + " kcal" : ""}</span><button class="btn small ghost" data-act="hxAddFood" data-id="${k}" aria-label="Add to ${l}">+ Add</button></div>${es.map(e => `<div class="hx-food"><span>${esc(e.name || "Food")}${(Number(e.qty) || 1) !== 1 ? ` × ${e.qty}` : ""}</span><span>${kcal((e.cal || 0) * (Number(e.qty) || 1))}</span><a href="#" data-act="hxEntry" data-id="${esc(e.id)}" aria-label="Edit ${esc(e.name || "entry")}">Edit</a></div>`).join("")}</div>`; }).join("");
   const habits = due.map(h => { const on = lpDid(h, t), st = lpStreak(h); return `<div class="hx-check"><button type="button" class="hm-chk ${on ? "on" : ""}" data-act="lpHabit" data-id="${esc(h.id)}" aria-pressed="${on}" aria-label="${esc(h.name)}">${on ? lnChk(1) : ""}</button><div class="br-t"><b ${on ? 'style="opacity:.6"' : ""}>${esc(h.name)}</b></div>${st >= 2 ? `<span class="hx-flame">${st}-day streak</span>` : ""}</div>`; }).join("");
@@ -11735,13 +11739,67 @@ function hxTrendsHTML(){
     ${card("Weight", wl.length ? `${wl[wl.length - 1].lb} <small>lb</small>` : "—", wl.length > 1 ? lpChange(lpWeights()) : "Weigh in a few times to see a trend", hxSpark(wv.map(v => v == null ? null : v - wMin), HX_C.protein))}
     ${card("Medications", avg(med) != null ? `${Math.round(avg(med))}<small>% of doses</small>` : "—", HL().meds.length ? "Doses checked off each day" : "Add medications to track them", hxSpark(med, HX_C.meds, 100))}</div>${hxPatternsCard()}<p class="hl-note">Last 30 days. Faded bars fell short of the goal; gray means nothing was logged.</p>`;
 }
+// ---- Sleep in two steps: the time you go to bed is kept (S.hl.sleepStart) until you say you're awake, on any synced device
+const slHM = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+const slSay = d => { const h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+// The moment a clock time (HH:MM) falls on, dayShift days from the given moment's day
+const slAt = (ms, hm, dayShift = 0) => { const d = new Date(ms), [h, m] = hm.split(":").map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + dayShift, h, m).getTime(); };
+// Turns two clock times into one night. startAt: when you tapped Good night (0 if you didn't). Real moments are compared, so midnight and clock changes come out right.
+function slNight(bedHM, wakeHM, startAt, now = Date.now()){
+  if (!/^\d\d:\d\d$/.test(bedHM || "")) return {err: "bed", msg: "Enter when you went to sleep"};
+  if (!/^\d\d:\d\d$/.test(wakeHM || "")) return {err: "wake", msg: "Enter when you woke up"};
+  let bed, wake;
+  if (startAt) {
+    bed = [-1, 0, 1].map(k => slAt(startAt, bedHM, k)).sort((a, b) => Math.abs(a - startAt) - Math.abs(b - startAt))[0];
+    wake = [0, 1, 2].map(k => slAt(bed, wakeHM, k)).find(x => x >= bed);
+    if (wake > now + 6e5) return {err: "wake", msg: "That time hasn't come yet"};
+  } else {
+    wake = [0, -1].map(k => slAt(now, wakeHM, k)).find(x => x <= now + 6e5);
+    bed = [0, -1].map(k => slAt(wake, bedHM, k)).find(x => x < wake);
+  }
+  const hrs = Math.round((wake - bed) / 36e4) / 10;
+  if (hrs < .2) return {err: "wake", msg: "That's too short to log"};
+  if (hrs > 20) return {err: "wake", msg: "That's more than 20 hours. Check the times"};
+  return {hrs, date: iso(new Date(wake)), bed: slSay(new Date(bed)), wake: slSay(new Date(wake))};
+}
+function slBedForm(){
+  modal("Going to bed?", `<div class="field"><label for="slBedT">Going to sleep at</label><input id="slBedT" name="bed" type="time" required value="${slHM(new Date())}"></div>
+    <p class="note" style="margin:0">Come back when you're up and tap <b>I'm awake</b>. Vestige works out the hours.</p>
+    <div class="sl-alt"><button type="button" class="gr-link" data-act="slWake">Already up? Log last night</button><button type="button" class="gr-link" data-act="hlSleepPast">Another night</button></div>`, fd => {
+    if (!/^\d\d:\d\d$/.test(fd.bed || "")) { alertField("bed", "Pick a time"); return false; }
+    // the closest one: a little ahead is tonight, anything else already happened
+    const now = Date.now(), at = [0, -1, 1].map(k => slAt(now, fd.bed, k)).filter(x => x <= now + 3 * 36e5).sort((a, b) => b - a)[0];
+    HL().sleepStart = {at}; save(); toast(`Good night. Asleep from ${slSay(new Date(at))}`, () => { delete HL().sleepStart; save(); });
+  }, "Good night");
+}
+function slWakeForm(startAt){
+  const now = Date.now(), stale = startAt && now - startAt > 20 * 36e5, bed0 = startAt ? new Date(startAt) : null, had = HL().sleep.find(x => x.date === todayISO() && x.wake && Number(x.hrs) > 0);
+  modal(startAt ? hxGreeting() : "Log last night", `${stale ? `<p class="note" style="margin-top:0">You went to bed ${shortDate(iso(bed0))} and didn't say when you woke up.</p>` : ""}
+    <div class="row2"><div class="field"><label for="slB">Went to sleep</label><input id="slB" name="bed" type="time" required value="${bed0 ? slHM(bed0) : ""}"></div>
+    <div class="field"><label for="slW">Woke up</label><input id="slW" name="wake" type="time" required value="${stale ? "" : slHM(new Date())}"></div></div>
+    <p class="sl-sum" id="slSum" aria-live="polite"></p>
+    <div class="field"><label id="slQ">How rested do you feel? <span class="muted">(optional)</span></label><div class="sl-q" role="radiogroup" aria-labelledby="slQ">${["Awful", "Poor", "Okay", "Good", "Great"].map((l, i) => `<label><input type="radio" name="q" value="${i + 1}"><span>${l}</span></label>`).join("")}</div></div>
+    ${had && !stale ? `<label class="check"><input type="checkbox" name="add" checked> <span>Add to the ${had.hrs} hours already logged today</span></label>` : ""}
+    <div class="sl-alt">${startAt ? `<button type="button" class="gr-link" data-act="slForget">I didn't sleep, clear it</button>` : `<button type="button" class="gr-link" data-act="slBed">Going to bed now?</button><button type="button" class="gr-link" data-act="hlSleepPast">Another night, or just the hours</button>`}</div>`, fd => {
+    const n = slNight(fd.bed, fd.wake, startAt); if (n.err) { alertField(n.err, n.msg); return false; }
+    const H = HL(), old = H.sleep.find(x => x.date === n.date), more = !!(old && fd.add && old.wake), hrs = more ? Math.min(24, Math.round((Number(old.hrs) + n.hrs) * 10) / 10) : n.hrs;
+    const rec = {date: n.date, hrs, q: Number(fd.q) || (more ? old.q : "") || "", bed: more ? old.bed : n.bed, wake: n.wake};
+    if (old) Object.assign(old, rec); else H.sleep.push(Object.assign({id: uid()}, rec));
+    const J = LP().journal[n.date]; if (J && J.sleep) J.sleep = hrs;   // the journal keeps its own copy of the hours
+    delete H.sleepStart; save(); toast(`${n.hrs} hours of sleep logged`);
+  }, startAt ? "I'm awake" : "Save");
+  const sum = () => { const n = slNight($("#slB").value, $("#slW").value, startAt); $("#slSum").innerHTML = n.err ? (($("#slB").value && $("#slW").value) ? n.msg : "") : `<b>${n.hrs}</b> hours`; };
+  ["slB", "slW"].forEach(k => $("#" + k).addEventListener("input", sum)); sum();
+}
+const slOn = () => HL().sleepStart ? slSay(new Date(HL().sleepStart.at)) : "";
 function hxBodyHTML(){
   const L = hlSleepLast(), t = todayISO(), sg = hxSleepGoal(), days = Array.from({length: 14}, (_, i) => addDays(t, i - 13)), by = Object.fromEntries(L.map(x => [x.date, x])), vals = days.map(d => by[d] ? Number(by[d].hrs) : null), got = vals.filter(v => v != null), avgS = got.length ? Math.round(got.reduce((a, b) => a + b, 0) / got.length * 10) / 10 : null, w = LP().water[t] || 0, tg = lpTargets(), g = tg ? tg.water : 8;
   return `<div class="t-grid lp-grid"><div class="card"><h2>Weight <button type="button" class="btn small primary" data-act="lpWeigh">Weigh in</button></h2>${lpWeightCard()}</div>
-    <div class="card"><h2>Sleep <span style="display:flex;gap:8px"><button class="btn small ghost" data-act="hxSleepGoal">Goal: ${sg} h</button><button class="btn small primary" data-act="hlSleep">Log sleep</button></span></h2>
+    <div class="card"><h2>Sleep <span style="display:flex;gap:8px"><button class="btn small ghost" data-act="hxSleepGoal">Goal: ${sg} h</button><button class="btn small primary" data-act="hlSleep">${slOn() ? "I'm awake" : "Log sleep"}</button></span></h2>
+      ${slOn() ? `<p class="sl-now">Went to sleep at <b>${slOn()}</b></p>` : ""}
       <div style="display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div><div class="hx-big">${L[0] ? L[0].hrs : "—"} <small>h last logged</small></div></div><div><div class="hx-big">${avgS != null ? avgS : "—"} <small>h 2-week average</small></div></div></div>
       ${hxSpark(vals, HX_C.sleep, sg)}<div class="muted small" style="display:flex;justify-content:space-between;margin-top:4px"><span>${shortDate(days[0])}</span><span>Today</span></div>
-      ${L.length ? `<table class="gar-tbl" style="margin-top:10px">${L.slice(0, 4).map(x => `<tr><td>${shortDate(x.date)}</td><td><b>${x.hrs} h</b>${x.bed && x.wake ? ` · ${esc(x.bed)} to ${esc(x.wake)}` : ""}${x.q ? ` · rested ${x.q}/5` : ""}</td><td class="num"><button class="btn small ghost" data-act="hlSleepEdit" data-id="${esc(x.id)}">Edit</button></td></tr>`).join("")}</table>` : `<div class="empty" style="padding:10px 0">Log when you went to bed and woke up, or just the hours.</div>`}</div></div>
+      ${L.length ? `<table class="gar-tbl" style="margin-top:10px">${L.slice(0, 4).map(x => `<tr><td>${shortDate(x.date)}</td><td><b>${x.hrs} h</b>${x.bed && x.wake ? ` · ${esc(x.bed)} to ${esc(x.wake)}` : ""}${x.q ? ` · rested ${x.q}/5` : ""}</td><td class="num"><button class="btn small ghost" data-act="hlSleepEdit" data-id="${esc(x.id)}">Edit</button></td></tr>`).join("")}</table>` : `<div class="empty" style="padding:10px 0">Tap Log sleep when you go to bed, and again when you wake up.</div>`}</div></div>
     <div class="card" style="margin-top:16px"><h2>Water today</h2><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${Array.from({length: Math.max(g, w)}, (_, i) => `<button class="hx-dose ${i < w ? "on" : ""}" style="${i < w ? "background:color-mix(in srgb,#6db3e8 25%,transparent)" : ""}" data-act="lpWater" data-id="${i < w ? -1 : 1}" aria-label="${i < w ? "Remove a cup" : "Add a cup"}">${i < w ? "●" : "○"}</button>`).join("")}<span class="muted small" style="margin-left:6px">${w} of ${g} cups</span></div></div>
     <div style="height:16px"></div>${lpBodyHTML()}`;
 }
@@ -11764,7 +11822,16 @@ Object.assign(actions, {
   hxDose(k){ const [id, s] = k.split("|"), m = HL().meds.find(x => x.id === id); if (!m) return; const key = hxKey(todayISO(), s), i = (m.taken = m.taken || []).indexOf(key); if (i >= 0) m.taken.splice(i, 1); else m.taken.push(key); m.taken = m.taken.slice(-400); save(); },
   hxPrn(id){ const m = HL().meds.find(x => x.id === id); if (!m) return; const key = `${todayISO()}|prn|${Date.now() % 100000}`; (m.taken = m.taken || []).push(key); save(); toast(`${m.name}: dose logged`, () => { m.taken = m.taken.filter(x => x !== key); save(); }); },
   hxSleepGoal(){ labForm("Sleep goal", [["g", "Hours a night", "num", {req: 1, def: hxSleepGoal()}]], {}, out => { const g = Number(out.g); if (!(g >= 4 && g <= 12)) { alertField("g", "Pick between 4 and 12 hours"); return false; } HL().sleepGoal = g; save(); }); },
-  hlSleep(){ labForm("Log sleep", [["date", "Morning you woke up", "date", {req: 1, def: todayISO()}], ["bed", "Went to bed", "text", {max: 8, ph: "10:45 pm"}], ["wake", "Woke up", "text", {max: 8, ph: "6:30 am"}], ["hrs", "Or just the hours", "num", {ph: "7.5"}], ["q", "How rested (1 to 5, optional)", "num", {}]], {}, out => {
+  hlSleep(){
+    const st = HL().sleepStart, h = new Date().getHours();
+    if (st) return slWakeForm(st.at);
+    if (h >= 4 && h < 12 && !HL().sleep.some(x => x.date === todayISO())) return slWakeForm(0);   // a morning with nothing logged: most likely last night
+    slBedForm();
+  },
+  slBed(){ $("#modal").close(); slBedForm(); },
+  slWake(){ $("#modal").close(); slWakeForm(0); },
+  slForget(){ const H = HL(), st = H.sleepStart; $("#modal").close(); delete H.sleepStart; save(); toast("Cleared", () => { HL().sleepStart = st; save(); }); },
+  hlSleepPast(){ if ($("#modal").open) $("#modal").close(); labForm("Log another night", [["date", "Morning you woke up", "date", {req: 1, def: todayISO()}], ["bed", "Went to bed", "text", {max: 8, ph: "10:45 pm"}], ["wake", "Woke up", "text", {max: 8, ph: "6:30 am"}], ["hrs", "Or just the hours", "num", {ph: "7.5"}], ["q", "How rested (1 to 5, optional)", "num", {}]], {}, out => {
       const tm = s => { const m = String(s || "").trim().toLowerCase().match(/^(\d{1,2})(?::(\d\d))?\s*(am|pm|a|p)?$/); if (!m) return null; let h = Number(m[1]) % 12, mi = Number(m[2] || 0); const ap = m[3] ? m[3][0] : ""; if (ap === "p") h += 12; else if (!ap && Number(m[1]) === 12) h = 12; else if (!ap && Number(m[1]) > 12) h = Number(m[1]); return h * 60 + mi; };
       let hrs = Number(out.hrs) || 0; if (out.bed && out.wake) { const b = tm(out.bed), w = tm(out.wake); if (b == null || w == null) { alertField(b == null ? "bed" : "wake", "Use a time like 10:45 pm"); return false; } hrs = Math.round(((w - b + 1440) % 1440) / 6) / 10; }
       if (!(hrs > 0 && hrs <= 24)) { alertField("hrs", "Enter bed and wake times, or the hours you slept"); return false; }
