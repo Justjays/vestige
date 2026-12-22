@@ -9,7 +9,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Add a goal is an empty ring after your goals, with three plain-word choices and the ready-made goals. Skip this month is a small link. Delete is inside Edit.
 - What would it take? was removed from Goals.
 - Sleep is logged in two steps: Good night when you go to bed, I'm awake when you're up. Naps can be added to the same day, and past nights or just the hours still work.
-- New font, Geist, with Figtree and Nunito as choices.
+- New font, Inter, with Figtree and Nunito as choices.
 - One sidebar on computers, with a color for each group. The other sidebar styles are gone.
 - Font, color, tab style and text size share one Look card in Settings, App & display.
 - One line at the top of the page says when an update is ready, and once more after it loads. It replaces two pop-ups and the banner on Home.
