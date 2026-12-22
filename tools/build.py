@@ -8,7 +8,8 @@ app shows a blank page, so the deploy workflow runs `--check` and refuses to pub
   python3 tools/build.py          # update the stamp in place
   python3 tools/build.py --check  # exit 1 if the stamp is out of date (used by the deploy)
 """
-import re, hashlib, base64, sys, os
+import re, hashlib, base64, sys, os, json
+from datetime import datetime
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PATH = "site/index.html"
 orig = open(PATH, encoding="utf-8").read()
@@ -22,6 +23,12 @@ h = base64.b64encode(hashlib.sha256(scripts[0].encode("utf-8")).digest()).decode
 csp = ("default-src 'self'; script-src 'sha256-" + h + "' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
        "font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; "
        "media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'")
+# Patch notes: one entry per day since Dec 19, 2026, so a busy day doesn't bury what matters (see CONTRIBUTING.md, Releases)
+notes = json.JSONDecoder().raw_decode(s, s.index("const PATCH_NOTES = ") + len("const PATCH_NOTES = "))[0]
+recent = [x["date"] for x in notes if datetime.strptime(re.sub(r"\u2013\d+", "", x["date"]), "%b %d, %Y") >= datetime(2026, 12, 19)]
+twice = sorted({x for x in recent if recent.count(x) > 1})
+if twice:
+    print(f"PATCH_NOTES has more than one entry for {', '.join(twice)}. Add the change to that day's entry instead, and keep the version."); sys.exit(1)
 stamp = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
 assert s.count('<meta charset="UTF-8">') == 1
 s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + f'\n<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="vestige-build" content="{stamp}">', 1)

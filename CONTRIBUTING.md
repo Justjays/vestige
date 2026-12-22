@@ -50,7 +50,13 @@ Both use two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_
 
 ## Releases
 
-A release bumps `APP_VERSION` and `APP_BUILD` (the build number only ever goes up), adds an entry to `PATCH_NOTES` and `WHATS_NEW`, bumps `CACHE` in `site/sw.js`, and adds a section to `CHANGELOG.md`.
+**One version per day, at most.** Small updates used to get their own number, which buried the ones that mattered.
+
+- **First release of the day:** bump `APP_VERSION` and `APP_BUILD`, rename `CACHE` in `site/sw.js`, add one entry to `PATCH_NOTES`, and add a section to `CHANGELOG.md`.
+- **Anything else that day:** keep the version. Bump only `APP_BUILD` and the build number at the end of `CACHE` (for example, `vestige-0-9-62-b5075`), and add to that day's entry. Phones still pick up the change, because updates are found by the build stamp.
+- **Work on the test link** gets no version until it goes live.
+- **Write the result, not the steps.** If something changed twice in a day, describe how it ended up. Skip fixes to things nobody had seen yet.
+- `python3 tools/build.py --check` refuses two `PATCH_NOTES` entries with the same date.
 
 ## Reporting bugs
 

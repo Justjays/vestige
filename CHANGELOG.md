@@ -1,12 +1,13 @@
 # Changelog
 
-What changed in each Vestige release, from the first build to now. The same notes are in the app under **your menu → What's new → See all patch notes**.
+What changed in each Vestige release, from the first build to now. The app shows a shorter version, with each day's changes in one entry, under **your menu → What's new → See all patch notes**.
 
-Vestige is in pre-release. Versions run 0.0.1 to 0.9.1, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
+Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
 ## 0.9.62 — Dec 21, 2026 · Fewer save reminders
 - The Unsaved changes bar no longer shows up every time you open Vestige. Your changes are still kept on your device as you make them.
 - Vestige reminds you to save a backup about once a week instead, and saving to a file counts as a backup.
+- Patch notes are easier to read: each day's changes are together in one entry.
 
 ## 0.9.61 — Dec 21, 2026 · Pending charges counted once
 - Home no longer takes pending charges out of a balance that already had them taken out. With bank sync, the big number is what you really have.
