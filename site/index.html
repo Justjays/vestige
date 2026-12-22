@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0yJjdWuKeAWpkqyfmSiS23bTKmdp9lNcUfWCnLavk0k=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="f35352d36406">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ltZgO4bXZzmOms+1heSJWSy+Ahjwa0j2978ZFOYKL4c=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="90d9b597a84b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3271,28 +3271,23 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
   html[data-tabs=hud] .subnav-d .sn-row > .sn-tab{min-width:0;padding:10px 2px 9px;font-size:10.5px;letter-spacing:-.02em}
   html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:68px}
 }
-/* Phones: where a page has tabs of its own, its name in the top bar opens the section menu, so only one row of tabs shows */
-.tm-btn,.tm-pop{display:none}
+/* Phones: a page's own tabs join the top bar as a second row. Scrolling slides the logo and section tabs away and that row stays. */
+#subnavP,.sl-cap{display:none}
 @media (max-width:860px){
-  body.tmenu .topbar .bw,body.tmenu #view > .tm-src{display:none !important}
-  body.tmenu .tm-btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-6px 0;padding:0 8px 0 0;font-size:20px;font-weight:700;letter-spacing:-.03em;color:var(--ink);-webkit-tap-highlight-color:transparent}
-  .tm-btn svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
-  .tm-btn[aria-expanded=true] svg{transform:rotate(180deg)}
-  .tm-btn:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px;border-radius:10px}
-  body.tmenu .topbar .subnav{border-top:0;margin-top:0}
-  html[data-tabs=hud] body.tmenu #subnavM .sn-row > .sn-tab{flex:1 0 auto}
-  body.tmenu.tm-solo .topbar .subnav{display:none} body.tmenu.tm-solo .topbar{padding-bottom:12px}
-  body.tmenu .tm-pop:not([hidden]){display:block;position:absolute;z-index:5;left:8px;right:8px;top:calc(max(12px,env(safe-area-inset-top)) + 46px);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:tmIn .16s ease-out}
-  .topbar .tm-pop .sn-row{padding:0 !important}
-  html[data-tabs=hud] .topbar .tm-pop .sn-row > .sn-tab{flex:1 1 0;padding:11px 3px 10px;font-size:12.5px}
+  body.slide #view > .sl-src{display:none !important}
+  body.slide .topbar{top:calc(env(safe-area-inset-top) - var(--slide,0px));background:color-mix(in srgb,var(--bg) 97%,transparent) !important}
+  html body.slide .topbar .subnav{border-top:0;margin-top:0}
+  html body.slide .topbar #subnavP{display:block}
+  html[data-tabs=hud] body.slide #subnavM .sn-row{padding-top:0;padding-bottom:2px}
+  html[data-tabs=hud] body.slide #subnavP .sn-row > .sn-tab{flex:1 0 auto}
+  /* installed on a phone with a notch: keeps the rows that slid away from showing behind the clock */
+  body.slide .sl-cap{display:block;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:31;background:var(--bg)}
 }
-@keyframes tmIn{from{opacity:0;transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){ .tm-btn svg{transition:none} body.tmenu .tm-pop:not([hidden]){animation:none} }
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-tile"><svg class="sp-logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgSpG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgSpE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgSpE)"/><g fill="none" stroke="url(#vgSpG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg></div><b>Vestige</b></div>
-<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg><span class="bw">Vestige</span><button type="button" class="tm-btn" id="tmBtn" data-act="titleMenu" aria-haspopup="true" aria-expanded="false" aria-controls="tmPop" hidden><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="tm-pop" id="tmPop" hidden></div></div>
+<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige</span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="subnav" id="subnavP"></div></div><div class="sl-cap" aria-hidden="true"></div>
 <div class="scrim" id="scrim"></div>
 <nav>
   <div class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgNavG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgNavE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgNavE)"/><g fill="none" stroke="url(#vgNavG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige</div>
@@ -15709,30 +15704,26 @@ views.lifetoday = () => journalHTML();
 { const _bl = briefLines, _bn = briefNudges; briefLines = function(){ return secBriefFilter(_bl.apply(this, arguments)); }; briefNudges = function(){ return secBriefFilter(_bn.apply(this, arguments)); }; }
 { const _go9 = actions.go; actions.go = function(id){ if (!viewOn(id)) { toast(`${secName(id)} is hidden. Turn it on in Settings, Sections.`); return; } return _go9.apply(this, arguments); }; }
 { const _r6 = render; render = function(...a){ try { if (!viewOn(view)) view = "dashboard"; } catch(e) {} const out = _r6.apply(this, a); try { const yv = ["lifetoday", "health", "people"].find(viewOn); $$("[data-you]").forEach(b => { if (yv) b.dataset.view = yv; b.style.display = yv ? "" : "none"; }); const tb = $(".tabbar"); if (tb) tb.classList.toggle("no-you", !yv); } catch(e) {} return out; }; }
-// Phones: one row of tabs in the top bar. You, House, Growth and Reports have tabs of their own, so there the page's name opens the
-// section menu and its tabs take the row. The page's own copy of the tabs stays put for computers (hidden on phones by CSS).
-const TM_GROUPS = ["life", "home", "growth"], TM_TABS = ["hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab"];
-function titleMenuSync(){
-  const btn = $("#tmBtn"), pop = $("#tmPop"), row = $("#subnavM"), g = GROUPS[GROUP_OF[view]]; if (!btn || !pop || !row) return;
-  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && TM_TABS.includes(s.firstElementChild.dataset.act));
-  const use = !!g && g.tabs.filter(([v]) => viewOn(v)).length > 1 && (!!src || TM_GROUPS.includes(GROUP_OF[view]));
-  document.body.classList.toggle("tmenu", use); document.body.classList.toggle("tm-solo", use && !src);
-  btn.hidden = !use;
-  if (!use || pop.dataset.page !== view) titleMenuClose();
-  if (!use) return;
-  pop.dataset.page = view; btn.querySelector("span").textContent = sectionLabel() || TITLES[view]; pop.innerHTML = row.innerHTML;
-  if (!src) { row.innerHTML = ""; return; }
-  src.classList.add("tm-src");
+// Phones: where a page has tabs of its own, they join the top bar under the section tabs. The bar sticks with its upper part above the
+// screen, so scrolling slides the logo and section tabs away and leaves the page's tabs. Computers keep the page's own copy.
+const SL_TABS = ["hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab"];
+const slideTop = () => parseFloat(document.body.style.getPropertyValue("--slide")) || 0;
+function slideMeasure(){ const row = $("#subnavP"), bar = $(".topbar"); if (row && bar && row.offsetParent) document.body.style.setProperty("--slide", Math.max(0, row.offsetTop) + "px"); }
+function slideSync(){
+  const row = $("#subnavP"), sec = $("#subnavM"); if (!row || !sec) return;
+  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && SL_TABS.includes(s.firstElementChild.dataset.act)), use = !!src && !!sec.querySelector(".sn-tab");
+  document.body.classList.toggle("slide", use); row.innerHTML = ""; if (!use) return;
+  src.classList.add("sl-src");
   row.innerHTML = `<div class="sn-row" role="tablist"></div>`;
   [...src.children].forEach(b => { const t = b.cloneNode(true), on = b.classList.contains("on"); t.className = "sn-tab" + (on ? " on" : ""); t.setAttribute("role", "tab"); t.setAttribute("aria-selected", on);
     const i = t.querySelector("svg.tab-i"); if (i) i.setAttribute("class", "ico sn-ico"); row.firstElementChild.append(t); });
   const on = row.querySelector(".on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2;
+  slideMeasure();
 }
-function titleMenuClose(){ const p = $("#tmPop"), b = $("#tmBtn"); if (p) p.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); }
-Object.assign(actions, { titleMenu(){ const p = $("#tmPop"), open = p.hidden; p.hidden = !open; $("#tmBtn").setAttribute("aria-expanded", String(open)); } });
-document.addEventListener("click", e => { if (!e.target.closest("#tmBtn")) titleMenuClose(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#tmPop").hidden) { titleMenuClose(); $("#tmBtn").focus(); } });
-{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { titleMenuSync(); } catch(e) { console.error(e); } return out; }; }
+// Picking one of the page's tabs while the bar is slid away keeps it that way and starts the new tab at its top
+document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
+window.addEventListener("resize", slideMeasure);
+{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
 // Unlocking one device unlocks the others: the key rides inside the locked sync copy (never in backup files).
