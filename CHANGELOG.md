@@ -8,6 +8,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Savings goals and sinking funds are cards with two rings: everything saved, and this month's share. Tapping one opens your pace, what you've added over six months, and the buttons.
 - Add a goal is an empty ring after your goals, with three plain-word choices and the ready-made goals. Skip this month is a small link. Delete is inside Edit.
 - What would it take? was removed from Goals.
+- Sleep is logged in two steps: Good night when you go to bed, I'm awake when you're up. Naps can be added to the same day, and past nights or just the hours still work.
 - New font, Plus Jakarta Sans, with Figtree and Nunito as choices.
 - One sidebar on computers, with a color for each group. The other sidebar styles are gone.
 - Font, color, tab style and text size share one Look card in Settings, App & display.
