@@ -17,6 +17,8 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - What's new, About and Security sit at the bottom of every Settings tab, next to your version number, in place of the About card.
 - Preview sample data moved to Settings, Save & backup.
 - The small footer on other pages now says "Your data lives on this device".
+- Sync: an empty device can no longer replace the data on your other devices. It gets the synced data back instead. Before, a paired device that lost its data could blank the others and keep showing the welcome screen.
+- Sync: devices that still had the relay's old address switch to the new one by themselves. Turning on sync on an empty device asks first.
 - On phones, a double tap no longer zooms the page.
 - On phones, pages with two rows of tabs slide the logo and section tabs away as you scroll. The page's own tabs stay at the top.
 - On phones, More is a full page instead of a pop-up.

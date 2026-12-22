@@ -40,6 +40,16 @@ CHECKS = {
   "Recipe links: a list page isn't treated as a recipe": """(() => {
     const u = 'https://www.allrecipes.com/recipes/16793/main-dish/quiche/'; lpRecipeFromLink(u); const err = lplLinkState && lplLinkState.err; lplLinkState = null;
     return [err === 'list' && !LP_LIST.test('https://www.allrecipes.com/recipe/10222/raspberry-and-almond-shortbread-thumbprints/'), err]; })()""",
+  # Sync: a blank copy on the relay must not replace data here, and a blank device must take the relay's data back, not send its own blank.
+  "Sync: a blank device never erases another device's data": """(async () => {
+    const f = window.fetch, full = JSON.parse(JSON.stringify(S)); delete full.demo; full.modifiedAt = 1000; let sent = 0, box;
+    Object.assign(SY, await syncDerive('ABCD-EFGH-JKMN-PQRS'), {on: true, reset: false, relay: 'https://relay.test', ver: 1, pushedMod: 1000});
+    window.fetch = async (u, o) => o && o.method === 'PUT' ? (sent++, new Response('{"ver":3}', {status: 200})) : new Response(box, {status: 200, headers: {'x-ver': '2'}});
+    try {
+      S = migrate(JSON.parse(JSON.stringify(full))); const n = S.bills.length; box = await syncLock({...freshData(), modifiedAt: 9e12}); const a = await syncPull({silent: true}), kept = S.bills.length === n, back = await syncPush();
+      S = freshData(); H = {checking: {rows: []}, savings: {rows: []}}; const none = await syncPush(), s1 = sent; box = await syncLock(full); const b = await syncPull({silent: true});
+      return [n > 0 && a === 'ours-newer' && kept && back === 'sent' && none === 'same' && s1 === 1 && b === 'applied' && S.bills.length === n && !needsSetup(), {n, a, kept, back, none, s1, b, got: S.bills.length}];
+    } finally { window.fetch = f; SY.on = false; } })()""",
   # Cut for the public release: never live, even with an old "on" switch saved in the file, and gone from the sidebar.
   "Cut features stay off, even with old switches saved": """(() => {
     const L = LB(); ['tax', 'paid', 'stub', 'shift', 'lean'].forEach(k => L.on[k] = true); LPL().on.fast = true; LPL().on.household = true; LP().labs = {on: {household: true}};
