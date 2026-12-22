@@ -30,6 +30,13 @@ CHECKS = {
     const need = Math.round(1000 / Math.max(1, monthsBetween(ym, g.date.slice(0, 7))) * 100) / 100, ring = k => { const c = document.querySelector('[data-ring="qa1' + k + '"]'); return c ? Number(c.dataset.p) : 0; };
     const add = document.querySelectorAll('.gr-add').length === 1, gone = !/What would it take/i.test(document.querySelector('#view').innerText);
     return [Math.abs(ring('o') - .25) < 1e-9 && Math.abs(ring('i') - Math.min(1, 100 / need)) < 1e-9 && add && gone, {o: ring('o'), i: ring('i'), need, add, gone}]; })()""",
+  # Phones: the page's name opens the sections, and the top bar holds a copy of the page's own tabs that still works.
+  "Title menu: Health's tabs move to the top bar and Journal and People to the menu": """(() => {
+    const bar = () => [...document.querySelectorAll('#subnavM .sn-tab')].map(b => b.textContent.trim()).join(), menu = () => [...document.querySelectorAll('#tmPop .sn-tab')].map(b => b.textContent.trim()).join(), name = () => document.querySelector('#tmBtn span').textContent, tm = () => document.body.classList.contains('tmenu');
+    view = 'health'; hlTab = 'today'; render(); const a = [name(), bar(), menu()]; document.querySelector('#subnavM [data-id="eat"]').click(); const eat = [view, name(), document.querySelector('#subnavM .on').textContent.trim()];
+    document.querySelector('#tmBtn').click(); const open = !document.querySelector('#tmPop').hidden; document.querySelector('#tmPop [data-id="people"]').click(); const ppl = [view, name(), document.querySelector('#tmPop').hidden];
+    view = 'budget'; render(); const money = !tm() && /Bills/.test(bar());
+    return [a.join('/') === 'Health/Today,Eat,Recipes,Habits,Body,Meds,Trends/Journal,Health,People' && eat.join() === 'lifefood,Health,Eat' && open && ppl.join() === 'people,People,true' && money, {a, eat, open, ppl, money}]; })()""",
   # Cut for the public release: never live, even with an old "on" switch saved in the file, and gone from the sidebar.
   "Cut features stay off, even with old switches saved": """(() => {
     const L = LB(); ['tax', 'paid', 'stub', 'shift', 'lean'].forEach(k => L.on[k] = true); LPL().on.fast = true; LPL().on.household = true; LP().labs = {on: {household: true}};
