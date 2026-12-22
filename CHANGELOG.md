@@ -27,6 +27,8 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - On phones, More is a full page instead of a pop-up.
 - If you picked Recipes, Vestige opens straight to them until money is set up. Home is one tap away.
 - Pasting a link to a list of recipes says so, instead of saying the recipe can't be read.
+- The welcome screen has a Look around with sample data button.
+- Security: habit names, to-dos, photos in backups and shared household items are cleaned or escaped before they're shown. A tampered file could have put its own markup on a page, though the security policy already blocked it from running script.
 - The welcome screen can be closed, and never comes back in a new window once you tap anything on it. Everything opens the regular Home. Tapping a tab leaves money setup.
 - The welcome screen shows the update line when an update is ready.
 - Recipe links always use Vestige's recipe reader, unless you pick your own server under How links work, Advanced. A wrong sync address no longer breaks them.
