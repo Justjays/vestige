@@ -4,6 +4,11 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.63 — Dec 22, 2026 · A tidier end to Settings
+- What's new, About and Security sit at the bottom of every Settings tab, next to your version number, in place of the About card.
+- Preview sample data moved to Settings, Save & backup.
+- The small footer on other pages now says "Your data lives on this device".
+
 ## 0.9.62 — Dec 21, 2026 · Fewer save reminders
 - The Unsaved changes bar no longer shows up every time you open Vestige. Your changes are still kept on your device as you make them.
 - Vestige reminds you to save a backup about once a week instead, and saving to a file counts as a backup.
