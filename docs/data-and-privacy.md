@@ -1,6 +1,6 @@
 # Data and privacy
 
-Vestige has no accounts and no server that holds your data. This page explains where your data lives, how to keep it safe, and the one optional case where anything leaves your device.
+Vestige has no accounts and no database of your data. This page explains where your data lives, how to keep it safe, and the few optional cases where anything leaves your device.
 
 ## Where your data lives
 
@@ -17,7 +17,7 @@ That has two consequences worth knowing:
 
 In **Chrome or Edge on a computer**, Vestige can keep a file on your computer up to date for you: pick it once, and every change is written to it a moment later.
 
-- Set it up in **Settings → Save & backup → Your save file**, or from **Choose a save file** on Today.
+- Set it up in **Settings → Save & backup → Your save file**, or from **Choose a save file** on Home.
 - Put the file somewhere that's backed up, like iCloud Drive, OneDrive, Google Drive or Dropbox.
 - You can **password-protect** the save file. Vestige locks it before writing, and you'll need the password to open it. If you forget the password, the file can't be unlocked, by anyone.
 - On a new computer or browser, choose **Open my save file** on the welcome screen to pick up where you left off.
@@ -30,7 +30,7 @@ A backup is a dated snapshot file, such as `vestige-backup-2026-12-04.json`, tha
 
 - Make one in **Settings → Save & backup → Save backup file**. Backups include receipt photos.
 - Bring one back with **Restore from backup…**.
-- Vestige reminds you on Today when you haven't made a backup in a while.
+- Vestige reminds you on Home when you haven't made a backup in a while.
 
 ## Automatic safety copies
 
@@ -42,9 +42,9 @@ Vestige opens save files and backups made by every earlier version, so nothing y
 
 ## What Vestige never does
 
-- It never asks for your bank username or password, and never connects to your bank. Bank transactions come in only when you import a file you downloaded yourself.
+- It never sees your bank username or password. Your bank is connected only if you turn on [bank sync](#what-bank-sync-does-only-if-you-turn-it-on).
 - It has no analytics, no ads and no tracking.
-- It never sends your data anywhere, except the optional sync below. **Recipes from a link** send only that link to Vestige's recipe reader, which opens the page and sends back the recipe. It keeps no record of which recipes you save. **Save from Safari** (an iPhone Shortcut) uses no server at all: the recipe is copied from the page you have open and pasted into Vestige.
+- It never sends your data anywhere, except the optional sync and bank sync below. **Recipes from a link** send only that link to Vestige's recipe reader, which opens the page and sends back the recipe. It keeps no record of which recipes you save. **Save from Safari** (an iPhone Shortcut) uses no server at all: the recipe is copied from the page you have open and pasted into Vestige.
 
 ## What sync sends (only if you turn it on)
 
@@ -54,6 +54,17 @@ Vestige opens save files and backups made by every earlier version, so nothing y
 - The locked copy goes to **a relay that you set up** on your own Cloudflare account. The relay only holds the scrambled copy, one per set of paired devices, replaced each time you sync. It keeps no history.
 - **The pairing phrase and the key never leave your devices.** The relay can't read your data, and neither can the person who runs it.
 - Anyone with **both** your pairing phrase **and** your relay address could unlock your synced data, so keep the phrase to yourself.
+
+## What bank sync does (only if you turn it on)
+
+Bank sync is an optional add-on, in private testing for now. Without it, bank transactions come in only when you type them or import a file.
+
+- You sign in to your bank on **Plaid's** page. Vestige never sees your username or password.
+- New transactions and balances pass through Vestige's bank sync server to your device. The server **doesn't store them**.
+- To stay connected, the server keeps Plaid's access pass (encrypted), your bank's name, your account names, the last 4 digits and type of each account, and a bookmark of where the last sync stopped.
+- Disconnecting a bank deletes all of that and tells Plaid to end the connection.
+
+More detail: [Bank sync and Plaid](https://vestige.help/trust/bank-sync).
 
 ## Hide amounts
 

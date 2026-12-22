@@ -22,7 +22,7 @@ Vestige is a web app that updates itself, so only the newest version is supporte
 
 | Version | Supported |
 | --- | --- |
-| Latest release (Vestige 1.9.1, Life 1.9.1) | Yes |
+| Latest release (0.9.x) | Yes |
 | Anything older | No, please update first |
 
 ## Reporting a problem
@@ -38,7 +38,7 @@ Please don't test against other people's sync relays, and never include anyone's
 
 ## How Vestige protects your data, in plain words
 
-**No server holds your data.** Vestige is a static web page. Everything you enter is stored in your browser on your device. There are no Vestige accounts, and no Vestige database to break into.
+**No database of your data.** Vestige is a static web page. Everything you enter is stored in your browser on your device. There are no Vestige accounts, and no Vestige database to break into.
 
 **The page only runs its own code.** A strict Content-Security-Policy allows only Vestige's single built-in script (matched by its SHA-256 fingerprint). It blocks scripts from anywhere else, blocks the page from being framed by other sites, and blocks forms from posting anywhere. Everything you type is escaped before it's shown, so a booby-trapped bank file or backup can't run code.
 
@@ -51,6 +51,8 @@ Please don't test against other people's sync relays, and never include anyone's
 - The relay receives only the locked copy, plus a mailbox ID and a separate access code, both also derived from the phrase in a way that can't be reversed. It never sees the phrase, the unlock key or your data.
 - The relay only accepts locked Vestige copies, caps each at 20 MB, and holds a limited number of mailboxes, so a stranger who finds a relay address can't read it or fill it with junk.
 - Anyone who has **both** your pairing phrase and your relay address could unlock your synced data. Keep the phrase private, and use **Make a new phrase** if a device is lost.
+
+**Bank sync is optional and separate.** It runs on its own server and uses Plaid. You sign in on Plaid's page, so Vestige never sees your bank login. Transactions and balances pass through and aren't stored. Plaid's access pass is kept encrypted with AES-256-GCM. What it keeps is listed on [vestige.help](https://vestige.help/trust/bank-sync).
 
 **Your own relay.** Sync is bring-your-own-relay: each person runs the relay on their own Cloudflare account, so no shared server collects everyone's locked copies.
 

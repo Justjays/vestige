@@ -3,13 +3,13 @@
 ## General
 
 **Is Vestige really free?**
-Yes. No ads, no paid tier, no tracking, and that won't change.
+Yes. Every section is free, with no ads and no tracking. Bank sync will be an optional paid add-on, because Plaid charges for each connection. You never need it.
 
 **Do I need an account?**
 No. There's nothing to sign up for.
 
 **Does Vestige connect to my bank?**
-No. You enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import & export**. Vestige skips anything you already have.
+Only if you want it to. You can enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import & export**. Vestige skips anything you already have. Bank sync, through Plaid, is an optional add-on in private testing. See [Data and privacy](data-and-privacy.md).
 
 **Does Marking a bill paid change my balance?**
 Not by default. It only checks the bill off. Your balances change when you update them from your bank. To have balances move with new transactions instead, see **Settings → Accounts & pay → How balances change**.
@@ -18,7 +18,7 @@ Not by default. It only checks the bill off. Your balances change when you updat
 Yes: **Settings → Accounts & pay → How you're paid**. Switching only shows or hides things. Hours, pay rates and logged paychecks are kept.
 
 **Where did the Calendar go?**
-It's inside **Bills** now. Use the **List / Calendar** switch at the top.
+It's in **Plans** now, with paydays, bills, to-dos and important dates together.
 
 ## My data is missing
 

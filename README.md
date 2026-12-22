@@ -3,26 +3,26 @@
 <h1 align="center">Vestige</h1>
 
 <p align="center"><b>A free money and life planner that keeps everything on your own device.</b><br>
-No accounts, no bank logins, no subscription.</p>
+No account to create, no ads, no tracking.</p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Vestige-0.9.38%20pre--release-2f6fed" alt="Vestige 0.9.38 pre-release"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Vestige-pre--release-2f6fed" alt="Vestige is in pre-release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-555" alt="License: AGPL-3.0"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/security%20headers-A%2B-2e9e6a" alt="Security headers: A+"></a>
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/CodeQL-weekly%20%2B%20every%20change-555" alt="CodeQL scans every change and weekly"></a>
 </p>
 
-<p align="center"><a href="https://app.vestige.help"><b>Open Vestige</b></a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a> · <a href="CHANGELOG.md">What's new</a></p>
+<p align="center"><a href="https://app.vestige.help"><b>Open Vestige</b></a> · <a href="https://vestige.help">Website</a> · <a href="docs/getting-started.md">Getting started</a> · <a href="docs/faq.md">FAQ</a> · <a href="CHANGELOG.md">What's new</a></p>
 
 <p align="center"><img src="docs/images/home-desktop.png" width="760" alt="Vestige Home page on a computer, with checking, savings and bills before payday"></p>
 
-> **Status: pre-release.** Vestige is new, built by one person with a lot of help from AI, and it has **not had an independent security review**. It's designed so a bug can't expose anyone else's data (there's no server or database holding it), but please treat it as early software and keep backups. Security reviews are welcome; see [SECURITY.md](SECURITY.md).
+> **Status: pre-release.** Vestige is new, built by one person with a lot of help from AI, and it has **not had an independent security review**. It's designed so a bug can't expose anyone else's data (there's no database of everyone's data), but please treat it as early software and keep backups. Security reviews are welcome; see [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Why it exists
 
-Every good budgeting app I tried started out helpful and then put the features that mattered behind a subscription. The people who need help with money the most are the ones who can least afford another monthly bill. So I built a free one, and then kept going until it covered the rest of everyday life too. AI helped write most of the code, which is one more reason Vestige will never charge a cent.
+Every good budgeting app I tried started out helpful and then put the features that mattered behind a subscription. The people who need help with money the most are the ones who can least afford another monthly bill. So I built a free one, and then kept going until it covered the rest of everyday life too. The app is free and stays free. Optional extras that cost money to run, like bank sync, will be paid add-ons you never need.
 
 ## What's inside
 
@@ -35,6 +35,7 @@ Everything lives in one app and one save file. The sidebar is grouped like this:
 
 **Money**
 - **Budget:** your month's plan by paycheck, category limits, rollover, and month-by-month history.
+- **Transactions:** everything in and out, searchable across every month.
 - **Bills:** recurring bills grouped by payday, payment plans, buy now pay later, subscriptions, and money coming back to you.
 - **Goals:** savings goals and a debt payoff plan with a date on it.
 - **Net worth:** what you own minus what you owe, over time.
@@ -55,7 +56,7 @@ Everything lives in one app and one save file. The sidebar is grouped like this:
 - **Learn:** courses, reading, flashcards and study time.
 - **Play:** long-grind game goals, your sessions, and what to play next.
 
-Only want the money side? Turn Life off in Settings and Health, Learn and Play leave the sidebar. Nothing you logged is deleted.
+Only want some of it? Hide any section in **Settings → Sections**. Nothing you entered is deleted.
 
 ## Screenshots
 
@@ -88,8 +89,8 @@ All pictures use Vestige's built-in sample family, not anyone's real data.
 
 ## Why people use it
 
-- **Free.** No subscription, no ads, no paid tier, no tracking.
-- **No bank links to break.** Nothing to reconnect and no logins to hand over.
+- **Free.** Every section is included, with no ads and no tracking.
+- **Your bank is optional.** Type things in, import a file from your bank, or use bank sync when it opens up. Everything else works the same either way.
 - **Plans around your paychecks.** See which bills each paycheck covers and what's left, including hourly pay with overtime.
 - **Your data is in your own files.** Keep a save file or backups and nobody can take your history away, even if this project ended tomorrow.
 - **Money and life in one place.** Budget, calendar, meals, habits and the car share one app.
@@ -97,10 +98,11 @@ All pictures use Vestige's built-in sample family, not anyone's real data.
 
 ## Your privacy, in plain words
 
-- Everything you enter is saved **on your device**, in your browser. There is no Vestige account and no Vestige server holding your data.
-- Vestige never asks for your bank login. You add transactions yourself or import a file you downloaded from your bank.
+- Everything you enter is saved **on your device**, in your browser. There is no Vestige account and no database of what you enter.
+- Vestige never sees your bank login. You add transactions yourself, import a file you downloaded from your bank, or use bank sync, where you sign in on Plaid's page.
 - Nothing is sent anywhere unless you switch it on:
   - **Sync** between your own devices sends a **locked (encrypted) copy** through a relay that **you** set up. The key to unlock it never leaves your devices.
+  - **Bank sync** (optional, in private testing) passes new transactions and balances from Plaid to your device through a small Vestige server. It doesn't store them. It keeps only what it needs to stay connected, with Plaid's access pass encrypted. [Exactly what it keeps](https://vestige.help/trust/bank-sync).
   - **Barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to Vestige's recipe reader (or your own server, if you run one).
 
 See [Data and privacy](docs/data-and-privacy.md) for the details.
@@ -111,12 +113,7 @@ Open **[app.vestige.help](https://app.vestige.help)** in Safari, Chrome or Edge.
 
 ## What's new
 
-**Latest: Vestige 0.9.38** (Dec 19, 2026)
-
-- The sidebar is regrouped into Money, Home, You and Growth, and Progress is now called Goals.
-- Bills and Budget use slim rows, with problems sorted first.
-- Page title headers are gone, so there's more room for what matters.
-- Journal is just the journal now. Today's list lives in Health, and Month in Review moved to Rewind.
+Lately: a one-question welcome screen, recipes saved from a link or from Safari, colors that match [vestige.help](https://vestige.help), and faster bank sync.
 
 Vestige is in pre-release (0.x), and 1.0 is saved for when it's ready for everyone. Every release is in the [Changelog](CHANGELOG.md), and in the app under **your menu → What's new**.
 
@@ -135,4 +132,4 @@ For people working on the code: [Contributing](CONTRIBUTING.md) · [Security](SE
 
 ## Cost and license
 
-Vestige is free and always will be: no ads, no paid tier and no tracking. It's open source under the [AGPL-3.0](LICENSE).
+The app is free and stays free, with no ads and no tracking. Bank sync will be an optional paid add-on, because Plaid charges for each connection. Vestige is open source under the [AGPL-3.0](LICENSE).

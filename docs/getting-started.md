@@ -65,7 +65,7 @@ Both ask how often you're paid (every week, every 2 weeks, twice a month or once
 
 You can switch later in **Settings → Accounts & pay → How you're paid**. Switching only shows or hides things. Your hours, pay rates and logged paychecks are always kept.
 
-> **Already using Vestige?** If you set up pay rates before version 1.3, you're set to *By the hour* automatically. Otherwise you'll see a one-time **How do you get paid?** card on Today. One tap answers it.
+> **Already using Vestige?** If you set up pay rates, you're set to *By the hour* automatically. Otherwise you'll see a one-time **How do you get paid?** card on Home. One tap answers it.
 
 ### Main bills
 Tick the common bills you have (rent, electric, internet, phone, car payment and so on), and fill in the amount and the day of the month it's due. Add the rest later from **Bills**.
@@ -73,7 +73,7 @@ Tick the common bills you have (rent, electric, internet, phone, car payment and
 ### Done
 Vestige suggests two next steps that help a lot:
 
-1. **Set your budget** in **Plan → Budget**.
+1. **Set your budget** in **Money → Budget**.
 2. **Choose a save file** (Chrome or Edge on a computer) so Vestige keeps a copy of your data up to date, or **save your first backup** on browsers that can't do that.
 
 ## What next?

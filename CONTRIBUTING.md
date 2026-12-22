@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for wanting to help. Vestige is small on purpose: one HTML file, no build tools, no frameworks, no servers that hold anyone's data.
+Thanks for wanting to help. Vestige is small on purpose: one HTML file, no build tools, no frameworks, no database of anyone's data.
 
 ## What's where
 
@@ -41,8 +41,8 @@ Both use two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_
 
 ## Ground rules
 
-- **Data stays on the device.** No analytics, no third-party scripts, no fonts or images loaded from other sites, no network calls except the user's own sync relay.
-- **No linked bank accounts.** Bank data comes in only from files the user downloads.
+- **Data stays on the device.** No analytics, no third-party scripts, no fonts or images loaded from other sites, and no network calls except the optional ones listed in [Data and privacy](docs/data-and-privacy.md).
+- **Bank sync stays optional and separate.** It runs on its own server, and the app must work fully without it.
 - **New features start in Labs.** Labs (`LAB_FEATURES` / `LAB_GROUPS` in the script) is where experimental features live until they've had a couple of weeks of real use without problems. Keep only a handful in Labs at a time.
 - **Plain language.** Labels say what they are ("Bills", "Savings"). Write for someone who isn't a finance person.
 - **Save files must keep opening.** Files saved by every earlier version have to keep loading. If you change the data shape, add to `migrate()` and `pkgShape()` rather than breaking old files.

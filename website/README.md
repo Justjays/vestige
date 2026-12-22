@@ -11,4 +11,4 @@ The public website at https://vestige.help: plain HTML and CSS, no build step.
 Pushing changes here on a `claude/**` branch updates the test link (https://site-test.vestige-5rw.pages.dev).
 Merging to `main` updates https://vestige.help. See `.github/workflows/deploy-website.yml`.
 
-Still to fill in: the support email, the Bank Sync price, the App Store link, the "Last updated" dates on Privacy and Terms.
+Before 1.0: swap the GitHub contact links for a support email, add the Bank Sync price, and have the terms reviewed.

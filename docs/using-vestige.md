@@ -1,28 +1,39 @@
 # Using Vestige: a short tour
 
-Vestige has three money areas, **Today**, **Plan** and **Progress**, and under them **Life** (food, meals, habits and to-dos), with **Settings** for both at the bottom.
+Vestige keeps money, home and everyday life in one app. **Home**, **Plans** and **Rewind** come first, followed by four groups: **Money**, **House**, **You** and **Growth**.
 
-- **On a phone**, the bar at the bottom has Today, Plan, the **+** button (add a transaction from anywhere), Progress and More. Each area's pages appear as tabs across the top.
-- **On a computer**, every page is in the sidebar on the left, grouped into Money, House, You and Growth. Settings sits on its own at the very bottom.
+- **On a phone**, the bar at the bottom has Home, Money, the **+** button (add a transaction from anywhere), You and More. Each group's pages appear as tabs across the top.
+- **On a computer**, every page is in the sidebar on the left, with Settings at the bottom.
 
-Tap your initial in the top corner to open **your menu**: profiles, your save file, Life, Hide amounts, Install, Phone notifications, Safety copies, What's new, Settings and the theme.
+Tap your initial to open **your menu**: profiles, your save file, Hide amounts, Install, Safety copies, What's new and Settings.
 
 ---
 
-## Today
+## Home
 
-<p align="center"><img src="images/today-phone.png" width="260" alt="Today"></p>
+<p align="center"><img src="images/home-phone.png" width="260" alt="Home"></p>
 
 Your money at a glance:
 
 - **In checking:** your checking balance and the bills due before your next payday. Tap **Update balance** whenever you check your bank app. With more than one account, **Check all accounts** lets you type every balance in one place.
 - **Quick add:** type something like `kroger 54.20` or `paycheck 1650` and press Enter. The buttons under it are your favorites, the places you buy from most: tap one to fill the box.
-- **Next payday**, **Spent this month** and **Bills left this month**.
-- **Next 60 days:** a chart of where your checking balance is headed, with the lowest point marked. **Can I afford it?** shows what a purchase would do to it.
+- **At a glance:** savings, pending charges, your next bill, what your cards owe and what you've spent this month.
 - **Needs you:** things worth a look, like new bank transactions to review or a bill that's past due.
 - **Recent activity**, with a link to the full list.
 
-## Plan
+## Plans
+
+<p align="center"><img src="images/plans-phone.png" width="260" alt="Plans calendar"></p>
+
+- **Calendar:** paydays, bills, to-dos, birthdays and renewals in one month. Tap a day to see its details.
+- **To-dos**, **Trips** and **Dreams:** what you need to do and what you're looking forward to.
+- **What if:** see how one plan would touch the rest of your life.
+
+## Rewind
+
+The story of your month or year, **On this day**, and sealed **letters** to future you.
+
+## Money
 
 ### Budget
 <p align="center"><img src="images/budget-phone.png" width="260" alt="Budget"></p>
@@ -30,31 +41,23 @@ Your money at a glance:
 Set a monthly limit for each category and see how much is left. The strip at the top moves between months. **Common categories** adds a starter set in one tap.
 
 ### Bills
-Bills has two views. Switch between them at the top, and Bills remembers the one you used last.
+<p align="center"><img src="images/bills-phone.png" width="260" alt="Bills"></p>
 
-- **List:** every bill this month, grouped into past due, due soon, later and paid. Tap the circle to **mark a bill paid**. Marking a bill paid only checks it off; your balances change only when you update them (you can change that in Settings). Bills can also have **payment plans**, **grace periods**, a **pause**, or be **moved to a different paycheck**.
-- **Calendar:** the whole month at a glance, with paydays, bills, plan payments, to-dos, important dates, no-spend days and what you spent each day. Tap a day to see its details.
+Every bill this month, grouped by payday, with what's paid, past due and coming up at the top. **Marking a bill paid** only checks it off; your balances change only when you update them (you can change that in Settings). Bills can also have **payment plans**, **grace periods**, a **pause**, or be **moved to a different paycheck**. Subscriptions and buy now, pay later are further down the page. To see bills on a calendar, open **Plans**.
 
-<p align="center">
-  <img src="images/bills-list-phone.png" width="260" alt="Bills list">
-  <img src="images/bills-calendar-phone.png" width="260" alt="Bills calendar">
-</p>
+### Transactions
+Everything in and out, newest first. Search looks through every month.
 
 ### Paychecks
-<p align="center"><img src="images/paychecks-phone.png" width="260" alt="Paychecks"></p>
-
-Each paycheck in one simple list: what's coming in, the bills it has to cover, and what's left.
+Further down the Budget page, each paycheck in one simple list: what's coming in, the bills it has to cover, and what's left.
 
 - **Log paycheck** when it arrives.
   - **By the hour:** enter the hours on it (regular, overtime, holiday). Vestige works out the take-home. If your bank shows a different amount, type the real one and Vestige learns your true deductions.
   - **Salary:** just enter what reached your bank.
 - **Change hours** (hourly) or **Extra or less pay** (salary) plans a single upcoming paycheck, like a bonus or unpaid time off.
-- **Due date balancer**, at the bottom, shows how your bills land between paychecks and which due date to move to even things out.
-- **Year-to-date pay**, below that: take-home, pay before deductions, deductions, and overtime and holiday hours so far this year, month by month.
+- **Due date balancer**, on Bills, shows how your bills land between paychecks and which due date to move to even things out.
 
-## Progress
-
-### Goals & debts
+### Goals
 <p align="center"><img src="images/goals-phone.png" width="260" alt="Goals and debts"></p>
 
 - **Savings goals:** something you're saving up for, like an emergency fund.
@@ -69,40 +72,44 @@ What you own minus what you owe. Balances from your accounts fill in automatical
 ### Reports
 <p align="center"><img src="images/reports-phone.png" width="260" alt="Reports"></p>
 
-How this month compares with last month, spending by category, **Something looks off** (possible duplicate charges, places you've never used before, and regular charges that went up in price), **Days of cushion** (how many days your checking and savings would last at your usual spending), **Cost to be me** (what a month of your life costs, in dollars and in hours of work or paychecks), and a **Money health checkup**: a monthly report card on your emergency fund, debt, savings, bills on time, paychecks and how fresh your balances are.
+How this month compares with last month, and spending by category. The tabs at the top have the rest:
 
-### Year in review
-Your year in money: what you earned, spent and kept, your top categories and places, and your biggest purchase.
+- **Trends:** income and spending over time, and **Money flow**, which shows where it all goes.
+- **Ahead:** a 60-day look at where your checking balance is headed, with **Can I afford it?**
+- **Checkups:** possible duplicate charges, prices that went up and places you haven't used before.
 
-## Extra tools
+## House
 
-A few tools sit at the bottom of the pages they belong to: **What would it take?** on Progress (how many hours, shifts or paychecks it would take to reach a goal or pay off a debt), **Money coming back** and the **Due date balancer** on Bills, and **Year-to-date pay** on Reports.
+- **Household:** home upkeep, things you own, shared lists and projects.
+- **Garage:** your vehicles, with service reminders, costs and receipts.
+- **Vault:** important documents and details, locked with a passcode only you know.
 
-## Life
+## You
 
-Life is Vestige's food, meals and habits section, with four pages: **Today**, **Food** (your log, your body and meal planning), **Recipes** and **Habits**. It has its own version number (it started at **Life 1.0**; it's now **1.9.1**) and its own patch notes: open **Patch notes** and switch to **Life** at the top. Don't want it? Turn it off in **Settings → Life**; nothing you logged is deleted.
+- **Journal:** a daily prompt, your mood, your streak and patterns over time.
+- **Health:** today at a glance, food and recipes, habits, body, sleep, medications and trends.
+  - **Food:** a log with a quick-add box ("2 eggs breakfast"), about 5,400 everyday foods from the USDA, popular restaurant menus, and a daily calorie and protein target.
+  - **Recipes:** paste a link and it's saved. For sites that block links, **Save from Safari on iPhone** has a one-time setup.
+  - **Barcode scanning** sends only the barcode number to Open Food Facts.
+- **People:** birthdays, keeping in touch and gift ideas.
 
-- **Today:** calories left, water, a quick check-in (mood, hours slept, tags and a note, with **Look back** for past days), your list with any routines at the top, and tonight's dinner.
-- **Recipes:** sorted into categories, with search and filters, **Cook mode** and ½× to 3× amounts.
-- **Food:** a log by meal with a quick-add box ("2 eggs breakfast"), about 5,400 everyday foods from the USDA's FoodData Central with real portions, your own foods, a daily calorie and protein target, weight and water.
-- **Your body** (on Food): body fat from a tape measure (U.S. Navy method: neck and waist, plus hips for women), waist to height, BMI and your healthy weight range, plus your daily burn, your pace and the date you'd reach your goal. After about 3 weeks of logging and weighing in, your burn is measured from your own numbers instead of a formula.
-- **Meal planning** (at the bottom of Food): a week of dinners and a grocery list.
-- **Habits:** habits for the days you pick, with streaks, routines (ordered checklists), to-dos with dates, and your week in review.
-- **Life goals** (on Habits): a target weight or any goal, with milestones and the habits that get you there. Weight milestones check themselves off from your weigh-ins.
-- **Life reminders:** with phone notifications on, get a nudge for habits you haven't checked off, to-dos that are due and (if you choose) your evening check-in, at the hour you pick. They say **Life** in the title, use the Life icon, open Life's Today page, and never replace a bill reminder. Turn them on in **Settings → Life**.
+Health numbers like BMI and calorie targets are estimates, not medical advice.
 
-Also on Food: **faster logging** (copy yesterday, saved meals), **barcode scanning**, and **a target that learns** (after about 3 weeks of logging and weigh-ins). In Meal planning: **From a link** (paste a recipe's web address and it's saved to Recipes, or paste its text; for sites that block links, **Save from Safari on iPhone** has a one-time Shortcut setup), **Count its calories** on any recipe, **Food and money**, and the grocery list **by aisle** with a pantry. On Habits: **Kinder habits** (rest days, "3 times a week"). Barcode scanning (only the barcode number goes to Open Food Facts) and recipes from a link (only the link goes to your relay) are the only parts of Life that go online, and only when you switch them on.
+## Growth
+
+- **Career:** credentials to earn, renewals, and dates you can't miss.
+- **Learn:** courses, reading, flashcards and study time.
+- **Play:** game goals, your sessions, and what to play next.
 
 ## Settings
 
 | Tab | What's there |
 | --- | --- |
-| **Import & export** | Import a CSV of transactions from your bank, import a year of past history, Bank History, and export everything as a CSV |
+| **Import & export** | Import a CSV of transactions from your bank, bring in past history, connect bank sync (if you have it), and export everything |
 | **Rules** | Automatically rename, sort or hide bank lines as they come in (for example, "contains STARBUCKS → Dining Out") |
 | **Save & backup** | Your save file, backups, automatic safety copies, and **Your devices** (sync) |
 | **Accounts & pay** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
-| **App & display** | Theme (**Light**, **Dim** or **Dark**), accent (**Brass** or **Mono**), font, text size and alerts |
+| **Sections** | Hide any part of Vestige you don't use |
+| **App & display** | Sidebar and tab style, color (Ember, Verdigris, Dusk, Rose or Vellum), text size, reminders and a password for your save file |
 | **Life** | Show or hide Life, your daily target, Life reminders, and Life's version and patch notes |
 | **Start over** | Erase all data in your profile and go back to first-time setup (make a backup first) |
-
-<p align="center"><img src="images/themes.png" width="300" alt="Theme and accent settings"></p>
