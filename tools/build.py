@@ -29,6 +29,8 @@ recent = [x["date"] for x in notes if datetime.strptime(re.sub(r"\u2013\d+", "",
 twice = sorted({x for x in recent if recent.count(x) > 1})
 if twice:
     print(f"PATCH_NOTES has more than one entry for {', '.join(twice)}. Add the change to that day's entry instead, and keep the version."); sys.exit(1)
+if os.environ.get("GITHUB_REF_NAME") == "main" and any(x.get("wait") for x in notes):
+    print("The newest patch notes entry is still marked as testing. Remove \"wait\" and follow CONTRIBUTING.md, Releases, before going live."); sys.exit(1)
 stamp = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
 assert s.count('<meta charset="UTF-8">') == 1
 s = s.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">' + f'\n<meta http-equiv="Content-Security-Policy" content="{csp}">\n<meta name="vestige-build" content="{stamp}">', 1)
