@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2nynoH1jm3xJD8mwD/gtrqZXw7MubDQFalnwOJkO/NA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="db6842f18cd9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VPnQEML/XoSL39Kh9CCF/xtvthtDdzzLGrstS9vjK38=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="338d1b8a9d16">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3293,8 +3293,15 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .rp-lvl{display:flex;gap:6px}.rp-lvl i{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}.rp-lvl i.on{background:var(--c)}
 .ryf-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;--c:#9AA6F0}.ryf{display:flex;align-items:center;gap:14px;min-width:0;padding:13px 0;border-top:1px solid var(--line)}.ryf:nth-child(-n+2){border-top:0}.ryf .bcx-nm{flex:1}.ryf .bcx-nm b{font-size:14px;font-weight:500}.ryf .bcx-nm small{color:var(--muted)}.ryf strong{font-size:16px;text-align:right}
 @media (max-width:640px){ .ryf-card{grid-template-columns:minmax(0,1fr)}.ryf:nth-child(2){border-top:1px solid var(--line)}.rp-card .lpx-stats{gap:8px} }
-/* Icon tabs on top of every page */
-.pg-tabs{margin-bottom:14px}#view > .pg-tabs + .gr-title{margin-top:0!important}
+/* Money in four pages: rows under "More" */
+.fdx > summary,.fdx-go{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto 18px!important;gap:14px;align-items:center;padding:13px 18px!important}.fdx{--c:#9AA6F0}.fdx > summary::after{top:50%!important}.fdx .bcx-nm small{color:var(--muted);white-space:normal}.fdx .bcx-amt small{display:block}
+.fdx-go{position:relative;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.fdx-go:first-child{border-top:0}.fdx-go:hover{background:var(--hover)}.fdx-go::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-50%) rotate(-45deg)}
+.fdx > .d-body{padding:16px 18px 18px!important}.fdx > .d-body > .card{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}.fdx > .d-body > .pn-section{margin:6px 0 0}.fdx > .d-body > .pn-section h3{font-size:15px}
+#view > .lpx-hero + .gr-title{margin-top:22px}.fd-list > .fdx-go + .fdx{border-top:1px solid var(--line)}
+.fd-tools{display:flex;flex-wrap:wrap;gap:8px}.fd-wrap{margin-top:8px}
+.pg-back{margin:0 0 12px;padding:6px 2px;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tx-top{padding:18px 22px}.tx-top .tx-lbl{display:flex;align-items:center;gap:8px;margin-bottom:12px}.tx-top .pn-warn{margin-left:auto}
+.tx-tools3{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}@media (max-width:640px){ .tx-tools.tx-tools3{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.tx-tools3 input{grid-column:1/-1}.tx-tools3 select{width:100%} }
 /* 0.9.36: Budget categories as slim rows */
 .bcx-list{border-radius:20px}
 .bcx.c-good{--c:var(--good)}.bcx.c-warn{--c:var(--warn)}.bcx.c-bad{--c:var(--bad)}.bcx.c-idle{--c:var(--faint)}
@@ -4495,18 +4502,17 @@ transactions(){
       <div class="lpx-info"><div class="label tx-lbl"><button class="pn-arrow" data-act="prevMonth" aria-label="Previous month">‹</button>Transactions · ${monthLabel(month, {month: "long", year: "numeric"})}<button class="pn-arrow" data-act="nextMonth" aria-label="Next month">›</button></div>${lpxStats([["Spent", money(F.spent)], ["Limit", F.avail ? money(F.avail) : "—"], [over ? "Over" : "Left", F.avail ? money(Math.abs(F.left)) : "—", over ? "neg" : ""]])}
       ${catSum ? `<div class="nw-bar lpx-split">${parts.map((c, i) => `<i style="width:${c[1] / catSum * 100}%;background:${tones[i]}"></i>`).join("")}</div><div class="jx-legend" style="margin-top:10px">${parts.map((c, i) => `<span><em style="background:${tones[i]}"></em>${esc(c[0])} · ${money(c[1])}</span>`).join("")}</div>` : ""}</div></div>
     <div class="bud-hero-foot"><span>${list.length} transaction${list.length === 1 ? "" : "s"} · <span class="pos">+${money(inn)}</span> in · −${money(out)} out</span>${review ? `<a href="#" class="pn-warn soft" data-act="go" data-id="inbox">${review} to review</a>` : list.length ? `<span class="pn-ok">✓ All reviewed</span>` : `<span class="pn-ok muted-ok">Nothing logged</span>`}</div></div>`;
-  // one account: how much of the month's spending went through it, what moved in and out, and its balance
-  const oneHero = () => { const xs = S.xfers.filter(x => x.date.startsWith(month)), sumX = k => r2(xs.filter(x => x[k] === one).reduce((a, x) => a + x.amount, 0)), oIn = r2(inn + sumX("to")), oOut = r2(out + sumX("from"));
-    const share = F.spent > 0 ? Math.min(1, out / F.spent) : 0, bal = S.acctBal && S.acctBal[one] && Number.isFinite(S.acctBal[one].amount) ? S.acctBal[one].amount : null, moved = sumX("to") + sumX("from");
-    return `<div class="card lpx-hero bud-hero bills-hero"><div class="lpx-top">${lpxRing(share, `${Math.round(share * 100)}%`, "of spending")}
-      <div class="lpx-info"><div class="label tx-lbl"><button class="pn-arrow" data-act="prevMonth" aria-label="Previous month">‹</button>${esc(ACCTS[one])} · ${monthLabel(month, {month: "long", year: "numeric"})}<button class="pn-arrow" data-act="nextMonth" aria-label="Next month">›</button></div>${lpxStats([["In", money(oIn), oIn ? "pos" : ""], ["Out", money(oOut)], [isCard(one) ? "Owed now" : "Balance now", bal === null ? "—" : money(Math.abs(bal))]])}
-      ${catSum ? `<div class="nw-bar lpx-split">${parts.map((c, i) => `<i style="width:${c[1] / catSum * 100}%;background:${tones[i]}"></i>`).join("")}</div><div class="jx-legend" style="margin-top:10px">${parts.map((c, i) => `<span><em style="background:${tones[i]}"></em>${esc(c[0])} · ${money(c[1])}</span>`).join("")}</div>` : ""}</div></div>
-      <div class="bud-hero-foot"><span>${list.length} transaction${list.length === 1 ? "" : "s"}${moved ? ` · ${money(moved)} moved between your accounts` : ""}</span></div></div>`; };
+  // the month at a glance: what came in and went out, for every account or the one picked (transfers count for one account)
+  const xs = one ? S.xfers.filter(x => x.date.startsWith(month)) : [], sumX = k => r2(xs.filter(x => x[k] === one).reduce((a, x) => a + x.amount, 0)), oIn = r2(inn + sumX("to")), oOut = r2(out + sumX("from"));
+  const bal = one && S.acctBal && S.acctBal[one] && Number.isFinite(S.acctBal[one].amount) ? S.acctBal[one].amount : null, kept = r2(oIn - oOut);
+  const top = `<div class="card tx-top"><div class="label tx-lbl"><button class="pn-arrow" data-act="prevMonth" aria-label="Previous month">‹</button>${monthLabel(month, {month: "long", year: "numeric"})}<button class="pn-arrow" data-act="nextMonth" aria-label="Next month">›</button>${review ? `<a href="#" class="pn-warn soft" data-act="go" data-id="inbox">${review} to review</a>` : ""}</div>
+    ${lpxStats([["In", money(oIn), oIn ? "pos" : ""], ["Out", money(oOut)], one ? [isCard(one) ? "Owed now" : "Balance now", bal === null ? "—" : money(Math.abs(bal))] : [kept < 0 ? "Short" : "Left over", money(Math.abs(kept)), kept < 0 ? "neg" : ""]])}</div>`;
   const open = txAcctsOpen === null ? !S.transactions.length : txAcctsOpen;
-  return `${flash ? `<div class="banner"><span>${flash}</span></div>` : ""}<div class="seg act-tabs tx-acctbar">${[["all", "All accounts"], ...Object.entries(ACCTS)].map(([k, v]) => `<button type="button" class="${txAcct === k ? "on" : ""}" data-act="txAcct" data-id="${k}">${esc(v)}</button>`).join("")}</div>${one ? oneHero() : hero}
+  return `${flash ? `<div class="banner"><span>${flash}</span></div>` : ""}${top}
     <details class="lp-more tx-accts" ${open ? "open" : ""}><summary>Accounts, balances and quick add</summary>${bankTop()}${quickAddRow()}</details>
     ${pnSection(txSearch || txCat ? `Search results <span class="muted">· every month</span>` : `This month <span class="muted">· ${list.length} transaction${list.length === 1 ? "" : "s"}</span>`, `<button class="btn small" data-act="addTx">+ Add transaction</button>`)}
-    <div class="tx-tools"><input id="txSearch" placeholder="Search all transactions…" value="${esc(txSearch)}">
+    <div class="tx-tools tx-tools3"><input id="txSearch" placeholder="Search all transactions…" value="${esc(txSearch)}">
+      <select id="txAcctSel" aria-label="Account">${[["all", "All accounts"], ...Object.entries(ACCTS)].map(([k, v]) => `<option value="${esc(k)}" ${txAcct === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
       <select id="txCat"><option value="">All categories</option><option value="__income" ${txCat === "__income" ? "selected" : ""}>Deposits only</option><option value="__xfer" ${txCat === "__xfer" ? "selected" : ""}>Transfers only</option>${S.categories.map(c => `<option value="${esc(c.id)}" ${c.id === txCat ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
     </div><div id="txTable">${txTable()}</div>
     <p class="small" style="text-align:center"><a href="#" data-act="goSettings" data-id="import">Import from your bank → Settings</a></p>`;
@@ -4631,6 +4637,8 @@ goals(){
         <div class="bxt">${done ? "" : `<button class="btn small primary" data-act="contrib" data-id="${esc(g.id)}">Make payment</button>`}<button class="bxp" data-act="editGoal" data-id="${esc(g.id)}">Edit</button>
           <details class="bxo"><summary class="bxp" aria-label="More for ${esc(g.name)}">⋯</summary><div><button class="btn small" data-act="debtItemAdd" data-id="${esc(g.id)}">Break down into debts</button><button class="btn small ghost bc-del" data-act="delGoal" data-id="${esc(g.id)}">Delete</button></div></details></div>
       </div></details>`; };
+  const nw = liveNW(), prevNw = [...S.snapshots].sort((a, b) => a.date.localeCompare(b.date)).filter(x => x.date < todayISO()).at(-1), up = prevNw ? r2(nw.net - prevNw.net) : null;
+  if (viewOn("networth") && (nw.assets || nw.liab)) html += `<div class="card lpx-hero"><div class="lpx-top">${lpxRing(nw.assets / Math.max(1, nw.assets + nw.liab), money(nw.net), "net worth", {over: nw.net < 0})}<div class="lpx-info"><div class="label">Where you stand</div>${lpxStats([["Own", money(nw.assets)], ["Owe", money(nw.liab), nw.liab ? "neg" : ""], [prevNw ? `Since ${shortDate(prevNw.date)}` : "Change", up === null ? "—" : `${up >= 0 ? "+" : "−"}${money(Math.abs(up))}`, up === null ? "" : up < 0 ? "neg" : "pos"]])}</div></div></div>`;
   used.forEach((x, n) => { const single = x.k === "debt" ? x.list.filter(g => !(g.items && g.items.length)) : [], groups = x.k === "debt" ? x.list.filter(g => g.items && g.items.length) : [];
     const seg = "";  // Rows only; the Cards option was removed (1.5.1)
     const _unusedSeg = x.k === "debt" && x.list.length ? `<div class="seg act-tabs bstyle-seg" role="tablist" aria-label="Debts view" style="margin:0 0 12px">${[["rows", "Rows"], ["cards", "Cards"]].map(([k, l]) => `<button type="button" role="tab" aria-selected="${debtsStyle === k}" class="${debtsStyle === k ? "on" : ""}" data-act="debtsStyle" data-id="${k}">${l}</button>`).join("")}</div>` : "";
@@ -4839,7 +4847,7 @@ function bindHistCats(){
   $$("[data-hcat]").forEach(sel => sel.onchange = () => { const r = H[histAcct].rows.find(x => x.id === sel.dataset.hcat); if (r) { r.catId = sel.value; saveH(); offerRule(r.orig || r.desc, sel.value); } });
 }
 function bindViewInputs(){
-  if (view === "transactions") { bindBank(); const d = $(".tx-accts"); if (d) d.ontoggle = () => { txAcctsOpen = d.open; }; }
+  if (view === "transactions") { const as = $("#txAcctSel"); if (as) as.onchange = () => { txAcct = as.value; render(); }; bindBank(); const d = $(".tx-accts"); if (d) d.ontoggle = () => { txAcctsOpen = d.open; }; }
   if (typeof isLife === "function" && isLife(view)) try { lpBind(); } catch(e) {}
   const s = $("#txSearch"); if (s) s.oninput = () => { txSearch = s.value; $("#txTable").innerHTML = txTable(); };
   const c = $("#txCat"); if (c) c.onchange = () => { txCat = optVal(c.value); $("#txTable").innerHTML = txTable(); };
@@ -5073,7 +5081,7 @@ const actions = {
   go(id){ if (id === "rules") { stTab = "rules"; id = "settings"; }
     if (id === "ripple") { pnTab = "whatif"; id = "plans"; }
     if (id === "todos") { pnTab = "todos"; id = "plans"; }   // the one to-do list lives in Plans (0.9.22)   // Ripple lives in Plans as the What if tab (0.9.21)
-    if (id === "debtplan") { view = "goals"; pgNext = "dplan"; render(); window.scrollTo(0, 0); return; }   // Debt plan is part of Goals & debts
+    if (id === "debtplan") { view = "goals"; planOpen.add("f:dplan"); render(); const sec = document.querySelector('[data-plan="f:dplan"]'); if (sec) sec.scrollIntoView({block: "start"}); else window.scrollTo(0, 0); return; }   // Debt plan is part of Goals & debts
     view = id; setupStep = 0; render(); window.scrollTo(0, 0); },   // Rules lives in Settings
     editTx(id){ txModal(S.transactions.find(t => t.id === id)); },
   async viewTx(id){
@@ -6506,6 +6514,7 @@ const groupOf = v => GROUP_OF[v] || v;
 function subnavHTML(){
   const badge = v => v === "inbox" && inboxItems().length ? ` <i class="navbadge">${inboxItems().length}</i>` : "";
   if (view === "settings" && typeof ST_TABS !== "undefined") return `<div class="sn-row" role="tablist">${ST_TABS.map(([k, l]) => `<button role="tab" class="sn-tab ${k === stTab ? "on" : ""} ${k === "reset" ? "sn-danger" : ""}" data-act="stTab" data-id="${k}">${icon(tabIconBy("stTab", k), "ico sn-ico")}<span>${l}</span></button>`).join("")}</div>`;
+  if (view === "reports" || view === "networth") return "";   // a page inside another: its own icons and a way back, never two rows
   const g = GROUPS[GROUP_OF[view]]; if (!g) return "";
   const ic = Object.fromEntries(SIDENAV.flatMap(([, it]) => it.map(([v, , k]) => [v, k])));
   return `<div class="sn-row" role="tablist">${g.tabs.filter(([v]) => viewOn(v)).map(([v, label]) => `<button role="tab" class="sn-tab ${v === view || SIDE_OF[view] === v ? "on" : ""}" data-act="go" data-id="${v}">${ic[v] ? icon(ic[v], "ico sn-ico") : ""}<span>${label}</span>${badge(v)}</button>`).join("")}</div>`;
@@ -6521,7 +6530,7 @@ Object.assign(TITLES, {bills: "Bills"});
 // ================= PLAN PAGES: one visual style (Budget & Bills match By paycheck) =================
 const budOpen = new Set(), planOpen = new Set();
 // TRYING OUT (test link): Bills with Budget's rows. "Current look" on the page goes back; removing this commit removes the new look.
-let billsNew = (() => { try { return localStorage.getItem("vestige-bills-look") !== "old"; } catch(e) { return true; } })();
+let billsNew = true;
 window.budToggle = el => { if (el.open) budOpen.add(el.dataset.cat); else budOpen.delete(el.dataset.cat); };
 // toggle does not bubble, so listen in the capture phase (inline ontoggle handlers are blocked by the site policy)
 document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row, details.bc-drow")) budToggle(e.target); else if (e.target && e.target.dataset && e.target.dataset.plan) planOpen[e.target.open ? "add" : "delete"](e.target.dataset.plan); }, true);
@@ -6648,12 +6657,11 @@ budget(){
   const isOver = c => { const a = catAvail(c, month); return a > 0 && (F.byCat[c.id] || 0) > a; };
   const gOver = S.categories.filter(isOver), gOk = S.categories.filter(c => !isOver(c) && catAvail(c, month) > 0), gNone = S.categories.filter(c => !(catAvail(c, month) > 0));
   const bcRank = c => { const sp = F.byCat[c.id] || 0, a = catAvail(c, month), rr = r2(a - sp), pp = a > 0 ? sp / a : 0; return (lateBy[c.id] || []).length ? 0 : a && rr < 0 ? 0 : (nearBy[c.id] || []).length ? 1 : a && rr === 0 && sp ? 1 : a && pp >= .8 ? 1 : !a || !sp ? 3 : 2; };
-  const grp = (label, list, note) => list.length ? `<div class="bc-sub"><span>${label} <b>${list.length}</b></span>${note ? `<em>${note}</em>` : ""}</div><div class="nw-list bcx-list">${list.map((c, i) => [bcRank(c), i, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => row(x[2])).join("")}</div>` : "";
+  const grp = (label, list, note) => list.length ? `${list.length === S.categories.length && !note && !F.unc ? "" : `<div class="bc-sub"><span>${label} <b>${list.length}</b></span>${note ? `<em>${note}</em>` : ""}</div>`}<div class="nw-list bcx-list">${list.map((c, i) => [bcRank(c), i, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => row(x[2])).join("")}</div>` : "";
   const uncRow = F.unc ? `<div class="bc-sub"><span>Needs a category <b>1</b></span></div><div class="nw-list"><details class="drow bc-drow">
       <summary><div class="d-name"><b>Uncategorized</b><span class="d-meta">Not counted in your limits</span></div><div class="d-amt">${money(F.unc)}<small>spent</small></div></summary>
       <div class="d-body"><p class="d-notes">These purchases don't have a category yet, so they aren't counted against any limit.</p><div class="d-acts"><button class="btn small primary" data-act="catTx" data-id="">Sort these</button></div></div></details></div>` : "";
-  const list = S.categories.length ? `<div class="bc-wrap">${uncRow}${grp("Over the limit", gOver)}${grp("Within limits", gOk)}${grp("No limit set", gNone, "set one to start tracking")}
-      <button class="bc-add" data-act="addCat">+ Add category</button></div>`
+  const list = S.categories.length ? `<div class="bc-wrap">${uncRow}${grp("Over the limit", gOver)}${grp("Within limits", gOk)}${grp("No limit set", gNone, "set one to start tracking")}</div>`
     : `<div class="card"><div class="bud-empty"><b>No budget categories yet.</b> Start with the ones most households use, or add your own. <button class="btn small primary" data-act="commonCats" style="margin-left:8px">Add common categories</button></div></div>`;
   const strip = monthStrip(ym => { const f = budgetFigures(ym); return {text: f.spent ? moneyShort(f.spent) : "—", neg: f.left < 0, bar: f.avail ? f.spent / f.avail : 0, barCls: f.left < 0 ? "bad" : f.avail && f.spent / f.avail >= .85 ? "warn" : ""}; });
   const rolled = F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0);
@@ -6693,14 +6701,13 @@ budget(){
   return `<div class="card lpx-hero bud-hero"><div class="lpx-top">${lpxRing(F.avail ? F.spent / F.avail : 0, `${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}`, F.left < 0 ? "over" : "left", {over: F.left < 0, hero: true})}
       <div class="lpx-info"><div class="label">Budget · ${monthLabel(month)}</div>${lpxStats([["Spent", money(F.spent)], [rolled ? "Limit (rolled)" : "Limit", money(F.avail)], [F.left < 0 ? "Over" : "Left", money(Math.abs(F.left)), F.left < 0 ? "neg" : ""]])}
       ${S.pay || inc.income ? `<div class="nw-bar lpx-split">${[["ps-bills", bills], ["ps-every", sh.everyday], ["ps-goals", sh.goals], ["ps-free", Math.max(0, free)]].filter(x => x[1] > 0).map(([c, v]) => `<i class="${c}" style="width:${v / tot * 100}%"></i>`).join("")}</div>` : ""}</div></div>
-      <div class="bud-hero-foot"><span>${S.pay ? `${money(inc.income)} ${inc.est ? "estimated" : "expected"} from ${inc.how.toLowerCase()}${inc.logged ? ` · ${inc.logged} logged` : ""}` : inc.income ? `${money(inc.income)} income logged` : "Income not set up"} · <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a>${S.pay ? ` · <a href="#" data-act="budPay">Paychecks ↓</a>` : ""}</span>${status}</div>
+      <div class="bud-hero-foot"><span>${S.pay || inc.income ? `${money(inc.income)} coming in` : "Income not set up"} · <a href="#" data-act="paySetup">${S.pay ? "Edit" : "Set up paychecks"}</a></span>${status}</div>
     </div>
     ${strip}
-    ${pnTitle()}
-    ${plan}
-    ${pnSection(`Categories <span class="muted">· ${S.categories.length}</span>`, `${S.categories.length ? `<button class="btn small" data-act="reorderCats">✎ Organize</button>` : ""}<button class="btn small" data-act="commonCats">＋ Common categories</button><button class="btn small primary" data-act="addCat">+ Add category</button>`)}
+    ${month !== thisMonth() ? pnTitle() : ""}
+    ${pnSection(`Categories <span class="muted">· ${S.categories.length}</span>`, `<button class="btn small primary" data-act="addCat">+ Add category</button>`)}
     ${list}
-    <div id="budPay"></div>`;
+    ${plan}`;
 },
 
 bills(){
@@ -6808,13 +6815,13 @@ bills(){
   const hero = `<div class="card lpx-hero bud-hero bills-hero"><div class="lpx-top"><div class="lpx-ring static"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="74" class="lpx-tr"></circle><circle cx="90" cy="90" r="74" class="lpx-fl" stroke-dasharray="${(pct * C0).toFixed(1)} ${C0}" transform="rotate(-90 90 90)"></circle></svg><span class="lpx-c"><b class="sm">${F.obs.length && !F.open.length ? "All paid" : money(F.openAmt)}</b><small>${F.obs.length && !F.open.length ? "this month" : "left to pay"}</small></span></div>
       <div class="lpx-info"><div class="label">Bills · ${monthLabel(month, {month: "long", year: "numeric"})}</div>${lpxStats([["Paid", money(F.paidAmt), F.paidAmt ? "pos" : ""], ["Total", money(F.total)], ["Left", money(F.openAmt), F.late.length ? "neg" : ""]])}
       ${F.total ? `<div class="nw-bar lpx-split"><i style="width:${w(F.paidAmt)}%;background:var(--good)"></i><i style="width:${w(F.lateAmt)}%;background:var(--bad)"></i><i style="width:${w(F.nearAmt)}%;background:var(--warn)"></i><i style="width:${w(F.laterAmt)}%;background:color-mix(in srgb,var(--faint) 60%,transparent)"></i></div>
-      <div class="jx-legend" style="margin-top:10px"><span><em style="background:var(--good)"></em>Paid · ${F.paid.length}</span>${F.late.length ? `<span><em style="background:var(--bad)"></em>Past due · ${money(F.lateAmt)}</span>` : ""}<span><em style="background:var(--warn)"></em>Next 7 days · ${money(F.nearAmt)}</span><span><em style="background:color-mix(in srgb,var(--faint) 60%,transparent)"></em>Later this month · ${money(F.laterAmt)}</span></div>` : ""}</div></div>
-    <div class="bud-hero-foot"><span>${F.obs.length} bill${F.obs.length === 1 ? "" : "s"} · ${F.paid.length} paid${nextUp ? ` · next up: <b>${esc(nextUp.name)}</b> ${money(nextUp.amount)} on ${shortDate(nextUp.date)}` : ""} · ${money(monthlyTotal)} a month in bills${yearlyTotal ? `, plus about ${money(yearlyTotal / 12)} a month for less-often ones` : ""} · <a href="#" data-act="billsCal">See them on the calendar</a></span>${status}</div></div>`;
+      <div class="jx-legend" style="margin-top:10px"><span><em style="background:var(--good)"></em>Paid · ${F.paid.length}</span>${F.late.length ? `<span><em style="background:var(--bad)"></em>Past due · ${money(F.lateAmt)}</span>` : ""}${F.nearAmt ? `<span><em style="background:var(--warn)"></em>Next 7 days · ${money(F.nearAmt)}</span>` : ""}${F.laterAmt ? `<span><em style="background:color-mix(in srgb,var(--faint) 60%,transparent)"></em>Later this month · ${money(F.laterAmt)}</span>` : ""}</div>` : ""}</div></div>
+    <div class="bud-hero-foot"><span>${nextUp ? `Next: <b>${esc(nextUp.name)}</b>, ${money(nextUp.amount)} on ${shortDate(nextUp.date)} · ` : ""}<a href="#" data-act="billsCal">Calendar</a></span>${status}</div></div>`;
   if (false) return `${hero}
     ${strip}
     <div class="bills-cal">${calendarView()}</div>`;
   const look = `<div class="bnx-look"><span><b>Trying a new look</b> for Bills. Nothing about your bills changes.</span><div class="seg act-tabs">${[["new", "New look"], ["old", "Current look"]].map(([k, l]) => `<button type="button" class="${(k === "new") === billsNew ? "on" : ""}" aria-pressed="${(k === "new") === billsNew}" data-act="billsLook" data-id="${k}">${l}</button>`).join("")}</div></div>`;
-  let html = `${look}${hero}
+  let html = `${hero}
     ${strip}
     ${all.length || others.length ? timeline() + `
       ${grp("Taken out of your paycheck", payroll, row)}
@@ -12123,32 +12130,43 @@ function hmGrocCard(){ const G = (LP().grocery || []), open = G.filter(i => !i.d
 Object.assign(actions, { rwMir(){ month = rwMo(); mirOpen(); } });
 // journal sleep hours also go into Health's sleep log (one record per night)
 document.addEventListener("input", ev => { if (!ev.target || ev.target.id !== "jrSleep") return; try { const h = jrHours(ev.target.value), H = HL(), t = todayISO(), old = H.sleep.find(x => x.date === t); if (h) { if (old) old.hrs = h; else H.sleep.push({id: uid(), date: t, hrs: h, q: "", bed: "", wake: ""}); } persistQuiet(); } catch(e) {} });
-// ---- Icon tabs on top of every page (trying out on the test link). A page's blocks are sorted into tabs by their headings;
-// a block without a heading of its own stays with the one before it. "also" keeps a block on more than one tab.
-const PAGE_TABS = {
-  dashboard: {tabs: [["home", "Overview"], ["next", "Coming up"], ["spend", "Spending"]], of: [[/^Coming up/, "next"], [/^Spending and activity/, "spend"]]},
-  budget: {tabs: [["plan", "Overview"], ["cats", "Categories"]], of: [[/^Your month's plan/, "plan"], [/^(Categories|Rollover)/, "cats"]], also: [".paynav", "plan cats"]},
-  bills: {tabs: [["month", "This month"], ["subs", "Subscriptions"], ["later", "Pay over time"], ["owed", "Owed to you"]], also: [".bnx-look", "month subs"],
-    of: [[/^(This month|Taken out|Not due|Paused|Found in|Shared with|Due date balancer)/, "month"], [/^Subscriptions/, "subs"], [/^(Payment plans|Buy now)/, "later"], [/^Money coming back/, "owed"]]},
-  goals: {tabs: [["save", "Savings"], ["debts", "Debts"], ["dplan", "Debt plan"]], of: [[/^Debt plan/, "dplan"], [/^Debts/, "debts"]]},
-  networth: {tabs: [["over", "Overview"], ["own", "Own and owe"], ["hist", "History"]], of: [[/^What you own/, "own"], [/^History/, "hist"]]},
-  lifetoday: {tabs: [["jtoday", "Today"], ["lately", "Lately"], ["entries", "Entries"]], of: [[/^This week/, "lately"], [/^Your journal/, "entries"]]}
+// ---- Money in four pages (trying out on the test link): each page shows what it's for, and everything else is one row under "More".
+// A row holds blocks the page already drew, found by their headings, so nothing is lost and every button works as before.
+const allFlowing = () => money(r2(S.plans.reduce((a, p) => a + p.payments.reduce((x, y) => x + (y.txId ? 0 : y.amount), 0), 0)));
+const FOLDS = {
+  budget: [
+    {k: "plan", re: /^Your month's plan/, ic: "pie", name: "Your month's plan", sub: () => "Bills, everyday, goals and what's free"},
+    {k: "reports", go: "reports", ic: "chart", name: "Reports", sub: () => "Trends, money flow and checkups"},
+    {k: "setup", re: /^Rollover/, ic: "gear", name: "Set up your budget", sub: () => "Order, common categories and rollover", tools: () => `<button class="btn small" data-act="reorderCats">Organize</button><button class="btn small" data-act="commonCats">Common categories</button>`}],
+  bills: [
+    {k: "subs", re: /^Subscriptions/, ic: "repeat", name: "Subscriptions", sub: () => { const n = S.bills.filter(b => isSub(b) && !isPaused(b, month)).length; return n ? `${n} active` : "None yet"; }, amt: () => { const v = r2(S.bills.filter(b => isSub(b) && !isPaused(b, month)).reduce((a, b) => a + b.amount / freqN(b), 0)); return v ? `${money(v)}<small>a month</small>` : ""; }},
+    {k: "later", re: /^(Payment plans|Buy now)/, ic: "card", name: "Paying over time", sub: () => { const n = S.plans.filter(p => p.payments.some(x => !x.txId)).length; return n ? `${n} plan${n === 1 ? "" : "s"} and pay later purchases` : "Payment plans and pay later"; }, amt: () => S.plans.some(p => p.payments.some(x => !x.txId)) ? `${allFlowing()}<small>left</small>` : ""},
+    {k: "owed", re: /^Money coming back/, ic: "cash", name: "Owed to you", sub: () => "Refunds, returns and paybacks", amt: () => { const v = r2(LBA("back").filter(x => !x.got).reduce((a, x) => a + x.amount, 0)); return v ? money(v) : ""; }},
+    {k: "off", re: /^(Not due this month|Paused|Taken out)/, ic: "clock", name: "Not due this month", sub: () => "Also paused bills and paycheck deductions"},
+    {k: "bal", re: /^Due date balancer/, ic: "calendar", name: "Even out due dates", sub: () => "See which bill to move"}],
+  goals: [
+    {k: "dplan", re: /^Debt plan/, ic: "trend", name: "Debt plan", sub: () => "Your debt-free date, and what paying extra does", redraw: true},
+    {k: "nw", go: "networth", ic: "bank", name: "What you own and owe", sub: () => "Every item, your trend and past updates"}]
 };
-const pgSel = {}; let pgLast = "", pgNext = "";
-function pageTabs(){
-  const v = $("#view"), P = PAGE_TABS[view], moved = view !== pgLast; pgLast = view;
-  if (!P || !v) { pgNext = ""; return; }
-  if (moved || pgNext) { pgSel[view] = pgNext || P.tabs[0][0]; pgNext = ""; }   // coming from another page starts at the first tab
-  const kids = [...v.children]; let grp = P.tabs[0][0]; const has = new Set();
-  const G = kids.map(el => { if (el.matches(".banner")) return "*"; if (P.also && el.matches(P.also[0])) return P.also[1];
-    const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"), t = h ? h.textContent.trim() : "", hit = P.of.find(([re]) => re.test(t)); if (hit) grp = hit[1]; if (el.childNodes.length) has.add(grp); return grp; });
-  const T = P.tabs.filter(([k]) => has.has(k)); if (T.length < 2) return;
-  if (!T.some(([k]) => k === pgSel[view])) pgSel[view] = T[0][0];
-  const on = pgSel[view]; kids.forEach((el, i) => { if (G[i] !== "*" && !G[i].split(" ").includes(on)) el.style.display = "none"; });
-  const bar = document.createElement("div"); bar.className = "seg act-tabs pg-tabs"; bar.innerHTML = T.map(([k, l]) => `<button type="button" class="${k === on ? "on" : ""}" aria-pressed="${k === on}" data-act="pgTab" data-id="${k}">${l}</button>`).join("");
-  v.insertBefore(bar, kids.find((el, i) => G[i] !== "*") || null);
+const foldRow = (f, inner) => { const amt = f.amt ? f.amt() : "", face = `<span class="bcx-ic" aria-hidden="true">${icon(f.ic, "i")}</span><div class="bcx-nm"><b>${f.name}</b><small>${f.sub()}</small></div><div class="bcx-amt">${amt ? `<b>${amt}</b>` : ""}</div>`;
+  return f.go ? `<button type="button" class="fdx fdx-go" data-act="go" data-id="${f.go}">${face}</button>` : `<details class="drow bcx fdx" data-plan="f:${f.k}" ${f.redraw ? "data-redraw" : ""} ${planOpen.has("f:" + f.k) ? "open" : ""}><summary>${face}</summary><div class="d-body">${inner || ""}</div></details>`; };
+function foldPage(){
+  const v = $("#view"), F = FOLDS[view]; if (!v) return;
+  if (view === "reports" || view === "networth") { const to = SIDE_OF[view]; v.insertAdjacentHTML("afterbegin", `<button type="button" class="pg-back" data-act="go" data-id="${to}">‹ ${to === "goals" ? "Goals" : "Budget"}</button>`); return; }
+  if (!F) return;
+  const got = {}; let cur = null;
+  [...v.children].forEach(el => { const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"), t = h ? h.textContent.trim() : "", main = el.matches(".pn-section, .section-title, .gr-title") || (h && h.tagName === "SUMMARY"), hit = F.find(f => f.re && f.re.test(t));
+    if (hit) cur = hit; else if (main) cur = null; if (cur && el.childNodes.length) (got[cur.k] = got[cur.k] || []).push(el); });
+  const L = F.filter(f => f.go ? viewOn(f.go) : got[f.k]); if (!L.length) return;
+  const box = document.createElement("div"); box.className = "fd-wrap"; box.innerHTML = pnSection("More") + `<div class="nw-list bcx-list fd-list">${L.map(f => foldRow(f)).join("")}</div>`; v.append(box);
+  L.forEach(f => { if (f.go) return; const body = box.querySelector(`[data-plan="f:${f.k}"] > .d-body`), els = got[f.k];
+    if (f.tools) { const d = document.createElement("div"); d.className = "fd-tools"; d.innerHTML = f.tools(); body.append(d); }
+    const heads = els.filter(e => e.matches(".pn-section, .section-title"));
+    els.forEach(e => { if (heads.length === 1 && e === heads[0]) { const tl = e.querySelector(".pn-tools"); if (tl) { tl.classList.add("fd-tools"); body.append(tl); } e.remove(); return; }
+      if (e.matches("details.lp-more")) { [...e.children].filter(c => c.tagName !== "SUMMARY").forEach(c => body.append(c)); e.remove(); return; } body.append(e); }); });
 }
-Object.assign(actions, { pgTab(k){ pgNext = k; render(); window.scrollTo(0, 0); } });
+// a chart inside a closed row has no width to draw in, so the page is drawn again once it opens
+document.addEventListener("click", e => { if (e.target.closest(".fdx[data-redraw] > summary")) setTimeout(render, 40); });
 // ---- Reports in four tabs, with repeated cards removed
 let repTab = "overview";
 const REP_TABS = [["overview", "Overview"], ["trends", "Trends"], ["ahead", "Ahead"], ["checkups", "Checkups"]];
@@ -12221,7 +12239,7 @@ function journalHTML(){
   const ins = jxInsights(), insCard = `<div class="card"><h2>What your journal shows</h2>${ins.length ? ins.map(x => `<div class="jx-ins"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>`).join("") : `<div class="empty" style="padding:10px 0">After a week or so of entries, patterns show up here, like which days tend to be your best.</div>`}</div>`;
   return hero + `<div style="margin-top:16px">${jrCard()}</div>` + `<div class="card" style="margin-top:16px"><h2>This week</h2><div class="jx-week">${week}</div></div>` + `<div class="pl-grid" style="margin-top:16px">${monthCard}${insCard}</div>` + `<div class="card" id="jxHist" style="margin-top:16px;scroll-margin-top:16px"><h2>Your journal</h2>${jrHistoryHTML()}</div>`;
 }
-Object.assign(actions, { jxDay(d){ if (d === todayISO()) { if (view === "lifetoday" && document.querySelector(".pg-tabs")) { actions.pgTab("jtoday"); return; } const el = document.querySelector(".jr-card"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); return; } jrDayModal(d); } });
+Object.assign(actions, { jxDay(d){ if (d === todayISO()) { const el = document.querySelector(".jr-card"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); return; } jrDayModal(d); } });
 
 
 // 0.9.32: Money flow on Reports: step through months, compare two, and pick a color scheme
@@ -12766,13 +12784,13 @@ Object.assign(actions, {
   avSections(){ closeAvMenu(); actions.goSettings("sections"); }
 });
 const SIDENAV = [[null, [["dashboard", "Home", "home"], ["plans", "Plans", "calendar"], ["rewind", "Rewind", "rewind"]]],
-  ["Money", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["transactions", "Transactions", "list"], ["goals", "Goals", "flag"], ["networth", "Net worth", "trend"], ["reports", "Reports", "chart"]]],
+  ["Money", [["budget", "Budget", "pie"], ["bills", "Bills", "receipt"], ["transactions", "Transactions", "list"], ["goals", "Goals", "flag"]]],
   ["House", [["household", "Household", "shield"], ["garage", "Garage", "car"], ["vault", "Vault", "lock"]]],
   ["You", [["lifetoday", "Journal", "pen"], ["health", "Health", "heart"], ["people", "People", "people"]]],
   ["Growth", [["career", "Career", "briefcase"], ["learn", "Learn", "learn"], ["play", "Play", "game"]]]];   // Meals lives at the bottom of Food (Life 1.1)   // Life, then Life Labs (added below)
 // One Settings for money and Life, pinned to the bottom of the sidebar above your menu
 const SIDE_FOOT = [["settings", "Settings", "cog"]];
-const SIDE_OF = {liferecipes: "health", lifefood: "health", lifemeals: "health", lifehabits: "health", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
+const SIDE_OF = {networth: "goals", reports: "budget", liferecipes: "health", lifefood: "health", lifemeals: "health", lifehabits: "health", inbox: "dashboard", checkin: "dashboard", about: "settings", security: "settings", patchnotes: "settings", import: "settings", history: "settings", rules: "settings"};
 const sideItem = (v, l, ic, cur, n) => `<button type="button" class="side-item ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${l}</span>${v === "dashboard" && n ? `<i class="navbadge">${n}</i>` : ""}</button>`;
 const sideFootHTML = () => SIDE_FOOT.map(([v, l, ic]) => sideItem(v, l, ic, SIDE_OF[view] || view, 0)).join("");
 // Every page in one fixed list. Nothing opens, closes or scrolls; the rows share the height of the window.
@@ -14691,7 +14709,7 @@ Object.assign(actions, {
   jrMood(v){ jrSet(e => e.mood = e.mood === Number(v) ? 0 : Number(v)); save(); },
   jrTag(t){ jrSet(e => e.tags = e.tags.includes(t) ? e.tags.filter(x => x !== t) : [...e.tags, t]); save(); },
   jrEdit(day){ $("#modal").close(); jrDayModal(day || ""); },
-  jrHistory(){ if (view === "lifetoday" && document.querySelector(".pg-tabs")) { actions.pgTab("entries"); return; } const el = view === "lifetoday" && document.getElementById("jxHist"); if (el) { el.scrollIntoView({behavior: "smooth", block: "start"}); return; } modal("Your journal", jrHistoryHTML(), () => {}, "Done"); }
+  jrHistory(){ const el = view === "lifetoday" && document.getElementById("jxHist"); if (el) { el.scrollIntoView({behavior: "smooth", block: "start"}); return; } modal("Your journal", jrHistoryHTML(), () => {}, "Done"); }
 });
 { const _today = views.lifetoday; views.lifetoday = () => lplInsertBefore(_today(), `<div class="card jr-after"`, jrCard()); }
 
@@ -15982,7 +16000,6 @@ $$("nav button[data-view]").forEach(b => { const t = b.querySelector("span"); if
 const TAB_ICON = {"Month": "calendar", "Year": "chart", "List": "list", "Calendar": "calendar", "Maintenance": "gear", "Inventory": "bag", "Lists": "list", "Projects": "target", "Credentials": "shield", "Key dates": "calendar", "Tonight": "clock", "Games": "play", "Goals": "target", "Today": "sun", "Eat": "dining", "Recipes": "book", "Habits": "check", "Body": "scale", "Medications": "heart", "Meds": "heart", "Trends": "trend", "This week": "calendar", "Grocery list": "groceries", "Now": "clock", "Courses": "book", "Reading": "book", "Flashcards": "repeat", "Coming up": "bell", "Everyone": "people", "Trips": "plane", "Dreams": "sparkle", "What if": "ripple", "To-dos": "check", "Story": "sparkle", "Overview": "pie", "Ahead": "calendar", "Checkups": "check", "On this day": "clock", "Letters": "inbox"};
 const TAB_ICON_BY = {hmTab: {care: "wrench", things: "box", projects: "hammer"}, rwTab: {story: "rewind", letters: "mail"}, repTab: {ahead: "ahead", check: "clip", checkups: "clip"}, crTab: {creds: "idcard"},
   plTab: {tonight: "moon", games: "game", goals: "trophy", projects: "puzzle"}, lnTab: {courses: "learn", cards: "cards"}, vtTab: {items: "list", sheet: "health"}, vtLockNow: "lock", garPick: "car",
-  pgTab: {home: "home", next: "bell", spend: "chart", plan: "pie", cats: "grid", month: "calendar", subs: "repeat", later: "card", owed: "cash", save: "piggy", debts: "card", dplan: "trend", over: "trend", own: "bank", hist: "clock", jtoday: "sun", lately: "chart", entries: "book"},
   txAcct: {all: "list", checking: "bank", savings: "piggy", "": "card"}, stTab: {import: "download", rules: "filter", data: "save", accounts: "bank", sections: "grid", app: "sliders", life: "heart", reset: "undo"}};
 const tabIconBy = (act, id) => { const m = TAB_ICON_BY[act]; return !m ? "" : typeof m === "string" ? m : m[id] || m[""] || ""; };
 function dockTabs(){ document.querySelectorAll('#view > .seg.act-tabs > button').forEach(b => { if (b.querySelector('svg.tab-i')) return; const t = b.textContent.trim(), k = tabIconBy(b.dataset.act, b.dataset.id) || TAB_ICON[t] || iconFor(t); b.insertAdjacentHTML('afterbegin', icon(k === 'tag' ? 'list' : k, 'tab-i')); b.classList.add('dk'); }); }
@@ -16045,7 +16062,7 @@ views.lifetoday = () => journalHTML();
 { const _hv = views.health; views.health = () => { try { if (typeof lpmSync === "function" && lpmSync()) persistQuiet(); } catch(e) {} return _hv(); }; }
 
 // 0.9.38: sidebar groups Money / Home / You / Growth; phone tab rows follow them
-{ const M = {title: "Money", tabs: [["budget", "Budget"], ["bills", "Bills"], ["transactions", "Transactions"], ["goals", "Goals"], ["networth", "Net worth"], ["reports", "Reports"]]};
+{ const M = {title: "Money", tabs: [["budget", "Budget"], ["bills", "Bills"], ["transactions", "Transactions"], ["goals", "Goals"]]};
   GROUPS.paychecks = M; GROUPS.goals = M;
   GROUPS.home = {title: "House", tabs: [["household", "Household"], ["garage", "Garage"], ["vault", "Vault"]]};
   GROUPS.life = {title: "You", tabs: [["lifetoday", "Journal"], ["health", "Health"], ["people", "People"]]};
@@ -16060,7 +16077,7 @@ views.lifetoday = () => journalHTML();
 { const _r6 = render; render = function(...a){ try { if (!viewOn(view)) view = "dashboard"; } catch(e) {} const out = _r6.apply(this, a); try { const yv = ["lifetoday", "health", "people"].find(viewOn); $$("[data-you]").forEach(b => { if (yv) b.dataset.view = yv; b.style.display = yv ? "" : "none"; }); const tb = $(".tabbar"); if (tb) tb.classList.toggle("no-you", !yv); } catch(e) {} return out; }; }
 // Phones: where a page has tabs of its own, they join the top bar under the section tabs. The bar sticks with its upper part above the
 // screen, so scrolling slides the logo and section tabs away and leaves the page's tabs. Computers keep the page's own copy.
-const SL_TABS = ["pgTab", "txAcct", "hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab"];
+const SL_TABS = ["hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab"];
 const slideTop = () => parseFloat(document.body.style.getPropertyValue("--slide")) || 0;
 function slideMeasure(){ const row = $("#subnavP"), bar = $(".topbar"); if (row && bar && row.offsetParent) document.body.style.setProperty("--slide", Math.max(0, row.offsetTop) + "px"); }
 function slideSync(){
@@ -16078,7 +16095,7 @@ function slideSync(){
 document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
-{ const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
+{ const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { foldPage(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // Money: details in rows under "More"
 { const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.

@@ -66,15 +66,16 @@ CHECKS = {
   "Sliding top bar: a page's tabs join the bar, and one-row pages don't change": """(() => {
     const names = q => [...document.querySelectorAll(q + ' .sn-tab')].map(b => b.textContent.trim()).join(), on = () => document.body.classList.contains('slide');
     view = 'health'; hlTab = 'today'; render(); const a = [names('#subnavM'), names('#subnavP')], h = on(); document.querySelector('#subnavP [data-id="eat"]').click(); const eat = [view, document.querySelector('#subnavP .on').textContent.trim()];
-    document.querySelector('#subnavM [data-id="people"]').click(); const ppl = [view, names('#subnavP')]; view = 'budget'; render(); const bud = on() && names('#subnavP') === 'Overview,Categories'; S.goals = []; view = 'goals'; render(); const money = bud && !on() && !names('#subnavP') && /Bills/.test(names('#subnavM'));
+    document.querySelector('#subnavM [data-id="people"]').click(); const ppl = [view, names('#subnavP')]; view = 'budget'; render(); const money = !on() && !names('#subnavP') && /Bills/.test(names('#subnavM'));
     return [a.join('/') === 'Journal,Health,People/Today,Eat,Recipes,Habits,Body,Meds,Trends' && h && eat.join() === 'lifefood,Eat' && ppl.join() === 'people,Coming up,Everyone' && money, {a, h, eat, ppl, money}]; })()""",
-  # Icon tabs on top: every tab shows something, no block is left out of every tab, and links land on the right tab.
-  "Page tabs: every block of a page is on a tab, and links open the right one": """(() => {
-    const bad = []; for (const v of Object.keys(PAGE_TABS)) { actions.go(v); const T = [...document.querySelectorAll('#view > .pg-tabs button')].map(b => b.dataset.id), seen = new Set(); if (!T.length) bad.push(v + ': no tabs');
-      for (const k of T) { actions.pgTab(k); const on = [...document.querySelector('#view').children].map((e, i) => e.matches('.pg-tabs') || e.style.display === 'none' ? -1 : i).filter(i => i >= 0); if (!on.length) bad.push(v + '/' + k + ' is empty'); on.forEach(i => seen.add(i)); }
-      if (seen.size !== document.querySelector('#view').children.length - 1) bad.push(v + ': ' + seen.size + ' of ' + (document.querySelector('#view').children.length - 1) + ' blocks'); }
-    actions.go('debtplan'); const dp = pgSel.goals; actions.go('budget'); actions.go('goals'); const first = pgSel.goals; actions.go('budget'); actions.pgTab('cats'); actions.prevMonth(); const kept = pgSel.budget;
-    return [!bad.length && dp === 'dplan' && first === 'save' && kept === 'cats', {bad, dp, first, kept}]; })()""",
+  # Money is four pages with one row of icons. Everything that used to be on them is still there, in a row under More or one page deeper.
+  "Money in four pages: one row of icons, and nothing is lost": """(() => {
+    const bad = [], menu = [...document.querySelectorAll('#sidenav [data-id]')].map(b => b.dataset.id), text = () => document.querySelector('#view').textContent;
+    view = 'budget'; render(); const row = [...document.querySelectorAll('#subnavM .sn-tab')].map(b => b.textContent.trim()).join(); if (row !== 'Budget,Bills,Transactions,Goals') bad.push(row);
+    const want = {budget: ["Your month's plan", 'Rollover', 'Common categories', 'Groceries'], bills: ['Subscriptions', 'Payment plans', 'Buy now, pay later', 'Money coming back', 'Paid from last month'], goals: ['Debts', 'What if I pay extra', 'Emergency fund', 'net worth']};
+    for (const v in want) { actions.go(v); want[v].forEach(t => { if (!text().includes(t)) bad.push(v + ' lost ' + t); }); if (document.querySelector('#view > .seg.act-tabs')) bad.push(v + ' has a second row'); if (![...document.querySelectorAll('.fdx')].length) bad.push(v + ' has no More'); }
+    for (const [v, to] of [['reports', 'budget'], ['networth', 'goals']]) { actions.go(v); document.querySelector('.pg-back').click(); if (view !== to) bad.push(v + ' goes back to ' + view); document.querySelector('.fdx-go[data-id="' + v + '"]').click(); if (view !== v) bad.push('no way to ' + v); }
+    return [!bad.length, bad]; })()""",
   # A link to a list of recipes is caught before anything is sent; one recipe's link isn't.
   "Recipe links: a list page isn't treated as a recipe": """(() => {
     const u = 'https://www.allrecipes.com/recipes/16793/main-dish/quiche/'; lpRecipeFromLink(u); const err = lplLinkState && lplLinkState.err; lplLinkState = null;
