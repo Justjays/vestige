@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2nynoH1jm3xJD8mwD/gtrqZXw7MubDQFalnwOJkO/NA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="db6842f18cd9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Q7NCGR/A2t16tbdQuZGd6DbJWcX+sDw0aiENZzq0fH8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="149cd3d3e6bf">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3367,6 +3367,18 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
   html[data-tabs=hud] .subnav-d .sn-row > .sn-tab{min-width:0;padding:10px 2px 9px;font-size:10.5px;letter-spacing:-.02em}
   html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:68px}
 }
+/* The plus button's menu */
+.plus-scrim{position:fixed;inset:0;z-index:70;background:rgba(4,6,11,.6);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(68px + env(safe-area-inset-bottom))}
+.plus-menu{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 12px 12px;box-shadow:var(--shadow-lg)}
+.plus-menu h2{margin:0 6px 12px;font-size:16px;font-weight:600;color:var(--ink)}
+.plus-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.plus-grid button{all:unset;box-sizing:border-box;cursor:pointer;height:74px;border:1px solid var(--line);border-radius:15px;background:var(--panel-2);color:var(--ink);font-size:11.5px;font-weight:500;letter-spacing:-.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.plus-grid button:hover,.plus-grid button:focus-visible{border-color:var(--accent)} .plus-grid svg{width:21px;height:21px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Computers: page icons keep one size too, however many a page has */
+@media (min-width:861px){
+  html[data-tabs=hud] #view > .seg.act-tabs:has(> button:nth-child(2)){justify-content:center}
+  html[data-tabs=hud] #view > .seg.act-tabs > button{flex:0 0 108px;width:108px;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+}
 /* Phones: a page's own tabs join the top bar as a second row. Scrolling slides the logo and section tabs away and that row stays. */
 #subnavP,.sl-cap{display:none}
 @media (max-width:860px){
@@ -3374,16 +3386,29 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
   body.slide .topbar{top:calc(env(safe-area-inset-top) - var(--slide,0px));background:color-mix(in srgb,var(--bg) 97%,transparent) !important}
   html body.slide .topbar .subnav{border-top:0;margin-top:0}
   html body.slide .topbar #subnavP{display:block}
-  html[data-tabs=hud] body.slide #subnavM .sn-row{padding-top:0;padding-bottom:2px}
-  html[data-tabs=hud] body.slide #subnavP .sn-row > .sn-tab{flex:1 0 auto}
+  /* One row at a time: the area's pages, or (once you're in a page) that page's own icons with a way back. Every box is the same size
+     on every page: the width that fits Health, the fullest page. */
+  body.slide:not(.sec-up) .topbar #subnavM,html body.slide.sec-up .topbar #subnavP{display:none !important}
+  body{--cell:clamp(36px,calc((100vw - 54px) / 7),64px)}
+  html[data-tabs=hud] body.slide .topbar{padding-bottom:0} html[data-tabs=hud] .topbar .subnav{border-top:0;margin-top:0}
+  html[data-tabs=hud] body.has-subnav .topbar .sn-row,html[data-tabs=hud] body.slide .topbar .sn-row{gap:0;padding:5px 8px}
+  html[data-tabs=hud] .topbar .sn-row > .sn-tab{flex:0 0 var(--cell);width:var(--cell);height:54px;margin:0 auto;padding:0;gap:5px;justify-content:center;font-size:10.5px;letter-spacing:-.02em;box-shadow:none}
+  html[data-tabs=hud] .topbar .sn-tab > span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  html[data-tabs=hud] .topbar .sn-tab.sn-two{gap:2px} html[data-tabs=hud] .topbar .sn-tab.sn-two .sn-ico{width:17px;height:17px}
+  html[data-tabs=hud] .topbar .sn-tab.sn-two > span{white-space:normal;font-size:9px;line-height:1.1;letter-spacing:-.025em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word}
+  html[data-tabs=hud] .topbar .sn-row > .sn-tab.sn-back{flex-basis:38px;width:38px}
+  .pg-name{font-weight:500;color:var(--muted);padding-left:10px;margin-left:1px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   /* installed on a phone with a notch: keeps the rows that slid away from showing behind the clock */
   body.slide .sl-cap{display:block;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:31;background:var(--bg)}
 }
+@media (max-width:374px){ html[data-tabs=hud] .topbar .sn-row > .sn-tab{font-size:10px} }
+@media (max-width:350px){ html[data-tabs=hud] .topbar .sn-row > .sn-tab{font-size:8.6px;letter-spacing:-.035em} }
+@media (hover:none){ html[data-tabs=hud] .topbar .sn-tab:hover:not(.on){background:none;color:var(--muted)} }
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-tile"><svg class="sp-logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgSpG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgSpE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgSpE)"/><g fill="none" stroke="url(#vgSpG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg></div><b>Vestige</b></div>
-<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige</span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="subnav" id="subnavP"></div></div><div class="sl-cap" aria-hidden="true"></div>
+<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige<span class="pg-name" id="pgName" hidden></span></span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="subnav" id="subnavP"></div></div><div class="sl-cap" aria-hidden="true"></div>
 <div class="scrim" id="scrim"></div>
 <nav>
   <div class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgNavG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgNavE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgNavE)"/><g fill="none" stroke="url(#vgNavG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige</div>
@@ -3430,7 +3455,7 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
     </div>
   </form>
 </dialog>
-<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><circle cx="16" cy="14" r="1.2"/></svg><span>Money</span></button><button class="tab-add" data-act="addTx" aria-label="Add transaction"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-view="lifetoday" data-you><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg><span>You</span></button><button class="tab-more" data-act="avMenu" aria-label="More: person, save file, settings and theme" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>More</span></button></div>
+<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><circle cx="16" cy="14" r="1.2"/></svg><span>Money</span></button><button class="tab-add" data-act="plusMenu" aria-label="Add something" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-view="lifetoday" data-you><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg><span>You</span></button><button class="tab-more" data-act="avMenu" aria-label="More: person, save file, settings and theme" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>More</span></button></div>
 <dialog id="askDlg" class="askdlg"><form method="dialog"><p id="askMsg"></p><div class="mactions"><button type="button" class="btn" id="askNo">Cancel</button><button class="btn primary" id="askYes">Yes</button></div></form></dialog>
 <input type="file" id="csvFile" hidden>
 
@@ -4803,8 +4828,6 @@ function render(){
   _tc = {}; try { syncAccts(); } catch(e) {}
   try { const HA = {dashboard: ["addTx", "Add transaction"], transactions: ["addTx", "Add transaction"], inbox: ["addTx", "Add transaction"], bills: ["addBill", "Add bill"], budget: ["addCat", "Add category"], todos: ["todoAdd", "Add to-do"], dates: ["dateAdd", "Add date"], habits: ["habitAdd", "Add habit"], notes: ["noteAdd", "New note"], inventory: ["invAdd", "Add item"], gifts: ["occAdd", "New gift list"], lifetoday: ["jrEdit", "Add a past day"], lifefood: ["lpAdd", "Log food"], lifemeals: ["lpRecipeEdit", "Add recipe"], liferecipes: ["lpRecipeEdit", "Add recipe"], lifehabits: ["lpHabitEdit", "Add habit"]}, ha = HA[view], hb = $("#headAct");
     if (hb) { hb.style.display = ha ? "" : "none"; if (ha) { hb.dataset.act = ha[0]; hb.querySelector("span").textContent = ha[1]; } } } catch(e) {}
-  try { const tb = document.querySelector(".tabbar .tab-add"), life = typeof isLife === "function" && (isLife(view) || view === "lifelabs");
-    if (tb) { tb.dataset.act = life ? "lpAdd" : "addTx"; tb.setAttribute("aria-label", life ? "Log food" : "Add transaction"); tb.classList.toggle("life", life); } } catch(e) {}
   $("#title").textContent = sectionLabel() || (GROUPS[GROUP_OF[view]] || {}).title || TITLES[view];
   try { const hb = $("#hbrand"); if (hb) { hb.innerHTML = ""; hb.hidden = true; } } catch(e) {}   // page icon-and-title headers retired (0.9.35); the sidebar and tabs already say where you are
   $("#subtitle").textContent = view === "dashboard" ? new Date().toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"}) : (SUBTITLES[view] || "");
@@ -15985,7 +16008,7 @@ const TAB_ICON_BY = {hmTab: {care: "wrench", things: "box", projects: "hammer"},
   pgTab: {home: "home", next: "bell", spend: "chart", plan: "pie", cats: "grid", month: "calendar", subs: "repeat", later: "card", owed: "cash", save: "piggy", debts: "card", dplan: "trend", over: "trend", own: "bank", hist: "clock", jtoday: "sun", lately: "chart", entries: "book"},
   txAcct: {all: "list", checking: "bank", savings: "piggy", "": "card"}, stTab: {import: "download", rules: "filter", data: "save", accounts: "bank", sections: "grid", app: "sliders", life: "heart", reset: "undo"}};
 const tabIconBy = (act, id) => { const m = TAB_ICON_BY[act]; return !m ? "" : typeof m === "string" ? m : m[id] || m[""] || ""; };
-function dockTabs(){ document.querySelectorAll('#view > .seg.act-tabs > button').forEach(b => { if (b.querySelector('svg.tab-i')) return; const t = b.textContent.trim(), k = tabIconBy(b.dataset.act, b.dataset.id) || TAB_ICON[t] || iconFor(t); b.insertAdjacentHTML('afterbegin', icon(k === 'tag' ? 'list' : k, 'tab-i')); b.classList.add('dk'); }); }
+function dockTabs(){ document.querySelectorAll('#view > .seg.act-tabs > button').forEach(b => { if (b.querySelector('svg.tab-i')) return; const t = b.textContent.trim(), k = (b.dataset.act === 'txAcct' && b.dataset.id !== 'all' && (/sav/i.test(t) ? 'piggy' : /check/i.test(t) ? 'bank' : '')) || tabIconBy(b.dataset.act, b.dataset.id) || TAB_ICON[t] || iconFor(t); b.insertAdjacentHTML('afterbegin', icon(k === 'tag' ? 'list' : k, 'tab-i')); b.classList.add('dk'); }); }
 { const _r = render; render = function(...a){ const out = _r.apply(this, a); try { dockTabs(); } catch(e) {} return out; }; }
 try { if (PU.on && PU.dk) pushDevKey().catch(() => {}); pushSoon(); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pushSoon(); }); } catch(e) {}
 
@@ -16060,20 +16083,58 @@ views.lifetoday = () => journalHTML();
 { const _r6 = render; render = function(...a){ try { if (!viewOn(view)) view = "dashboard"; } catch(e) {} const out = _r6.apply(this, a); try { const yv = ["lifetoday", "health", "people"].find(viewOn); $$("[data-you]").forEach(b => { if (yv) b.dataset.view = yv; b.style.display = yv ? "" : "none"; }); const tb = $(".tabbar"); if (tb) tb.classList.toggle("no-you", !yv); } catch(e) {} return out; }; }
 // Phones: where a page has tabs of its own, they join the top bar under the section tabs. The bar sticks with its upper part above the
 // screen, so scrolling slides the logo and section tabs away and leaves the page's tabs. Computers keep the page's own copy.
-const SL_TABS = ["pgTab", "txAcct", "hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab"];
+const SL_TABS = ["pgTab", "txAcct", "hlGo", "hmTab", "garPick", "vtTab", "ppTab", "crTab", "lnTab", "plTab", "repTab", "pnTab", "rwTab"];
 const slideTop = () => parseFloat(document.body.style.getPropertyValue("--slide")) || 0;
-function slideMeasure(){ const row = $("#subnavP"), bar = $(".topbar"); if (row && bar && row.offsetParent) document.body.style.setProperty("--slide", Math.max(0, row.offsetTop) + "px"); }
+// Short names for the phone row, so every icon box can be the same size. The full name is still what a screen reader says.
+const SN_SHORT = {"Transactions": "Activity", "Net worth": "Worth", "This month": "Month", "Subscriptions": "Subs", "Pay over time": "Pay later", "Owed to you": "Owed", "All accounts": "All", "Overview": "Main", "Spending": "Spent", "Checkups": "Checks", "Everyone": "All", "Inventory": "Items", "Key dates": "Dates", "Categories": "Limits", "Own and owe": "Details", "Calendar": "Dates", "Debt plan": "Plan", "Coming up": "Soon",
+  "Maintenance": "Care", "Household": "House", "Credentials": "Creds", "Flashcards": "Cards", "Emergency sheet": "Sheet", "Lock now": "Lock", "On this day": "This day"};
+let secUp = false, secView = "", secKeep = false;   // secUp: the area's pages are showing instead of the page's own icons
+const secGroup = v => GROUPS[GROUP_OF[v]] || GROUPS[GROUP_OF[SIDE_OF[v]]];
+function slideMeasure(){ const bar = $(".topbar"), row = [$("#subnavP"), $("#subnavM")].find(r => r && r.offsetParent); if (row && bar) document.body.style.setProperty("--slide", Math.max(0, row.offsetTop) + "px"); }
+function snShort(b, two){ const s = b.querySelector("span") || b, l = s.textContent.trim(); b.setAttribute("aria-label", l); if (two) b.classList.add("sn-two"); else s.textContent = SN_SHORT[l] || l.replace(/ \(\d+\)$/, ""); }
 function slideSync(){
   const row = $("#subnavP"), sec = $("#subnavM"); if (!row || !sec) return;
-  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && SL_TABS.includes(s.firstElementChild.dataset.act)), use = !!src && !!sec.querySelector(".sn-tab");
-  document.body.classList.toggle("slide", use); row.innerHTML = ""; if (!use) return;
-  src.classList.add("sl-src");
-  row.innerHTML = `<div class="sn-row" role="tablist"></div>`;
-  [...src.children].forEach(b => { const t = b.cloneNode(true), on = b.classList.contains("on"); t.className = "sn-tab" + (on ? " on" : ""); t.setAttribute("role", "tab"); t.setAttribute("aria-selected", on);
-    const i = t.querySelector("svg.tab-i"); if (i) i.setAttribute("class", "ico sn-ico"); row.firstElementChild.append(t); });
-  const on = row.querySelector(".on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2;
+  if (view !== secView && !secKeep) secUp = false; secView = view; secKeep = false;
+  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && SL_TABS.includes(s.firstElementChild.dataset.act)), many = view !== "settings" && sec.querySelectorAll(".sn-tab").length > 1, use = !!src, G = secGroup(view);
+  document.body.classList.toggle("slide", use); document.body.classList.toggle("sec-up", use && many && secUp); row.innerHTML = "";
+  const nm = $("#pgName"), t = sectionLabel() || TITLES[view] || ""; if (nm) { nm.textContent = t; nm.hidden = view === "dashboard" || !t; }
+  if (view !== "settings") sec.querySelectorAll(".sn-tab").forEach(b => snShort(b));
+  if (use) {
+    src.classList.add("sl-src");
+    row.innerHTML = `<div class="sn-row" role="tablist"></div>`; const R = row.firstElementChild;
+    if (many) R.innerHTML = `<button type="button" class="sn-tab sn-back" data-act="secBack" aria-label="Back to all ${esc(G ? G.title : "")} pages"><svg class="ico sn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${esc(G ? G.title : "Back")}</span></button>`;
+    [...src.children].forEach(b => { const t = document.createElement("button"), on = b.classList.contains("on"), i = b.querySelector("svg.tab-i"); t.type = "button"; t.className = "sn-tab" + (on ? " on" : ""); t.dataset.act = b.dataset.act; if (b.dataset.id != null) t.dataset.id = b.dataset.id; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", on);
+      if (i) { const c = i.cloneNode(true); c.setAttribute("class", "ico sn-ico"); t.append(c); } const s = document.createElement("span"); s.textContent = b.textContent.trim(); t.append(s); R.append(t);
+      snShort(t, ["txAcct", "garPick"].includes(b.dataset.act) && b.dataset.id !== "all"); });
+  }
+  const on = (document.body.classList.contains("sec-up") ? sec : row).querySelector(".on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2;
   slideMeasure();
 }
+Object.assign(actions, { secBack(){ secUp = true; slideSync(); } });
+// The bottom bar's Money and You always bring up that area's pages. Already there: the page you're on stays put.
+document.addEventListener("click", e => {
+  const b = e.target.closest(".tabbar [data-view]"); if (b) { const G = secGroup(b.dataset.view); secUp = !!G; secKeep = true;
+    if (G && G === secGroup(view) && document.body.classList.contains("slide") && !document.body.classList.contains("sec-up")) { e.stopPropagation(); e.preventDefault(); slideSync(); } return; }
+  if (e.target.closest("#subnavM .sn-tab")) secUp = false;
+}, true);
+// The plus button: the same labeled choices on every page
+const PLUS = [["tx", "Transaction", "wallet", "transactions"], ["bill", "Bill", "receipt", "bills"], ["goal", "Goal", "flag", "goals"], ["food", "Food", "dining", "health"], ["water", "Water", "water", "health"], ["weight", "Weight", "scale", "health"], ["sleep", "Sleep", "moon", "health"], ["journal", "Journal", "pen", "lifetoday"]];
+const plusGrid = (h, list, act) => `<div class="plus-menu" role="dialog" aria-modal="true" aria-label="${h}"><h2>${h}</h2><div class="plus-grid">${list.map(([k, l, i]) => `<button type="button" data-act="${act}" data-id="${k}">${icon(i, "i")}<span>${l}</span></button>`).join("")}</div></div>`;
+function plusShow(html){ plusClose(); const m = document.createElement("div"); m.id = "plusMenu"; m.className = "plus-scrim"; m.innerHTML = html;
+  m.addEventListener("click", e => { if (e.target === m) plusClose(); }); document.body.append(m); document.addEventListener("keydown", plusKey); const f = m.querySelector("button"); if (f) f.focus({preventScroll: true}); }
+const plusGoal = () => plusShow(plusGrid("What kind of goal?", [["save", "Savings", "piggy"], ["fund", "Coming bill", "calendar"], ["debt", "Debt", "card"]], "plusGoalPick"));
+const plusKey = e => { if (e.key === "Escape") plusClose(); };
+function plusClose(){ const m = $("#plusMenu"); if (m) { m.remove(); const b = $(".tab-add"); if (b) b.focus({preventScroll: true}); } document.removeEventListener("keydown", plusKey); }
+Object.assign(actions, {
+  plusMenu(){ if ($("#plusMenu")) { plusClose(); return; }
+    plusShow(plusGrid("What do you want to add?", PLUS.filter(x => viewOn(x[3])), "plusPick")); },
+  plusGoalPick(k){ plusClose(); actions.addGoal(k); },
+  plusPick(k){ plusClose();
+    if (k === "tx") txModal(); else if (k === "bill") actions.addBill(); else if (k === "goal") plusGoal(); else if (k === "weight") actions.lpWeigh(); else if (k === "sleep") actions.hlSleep();
+    else if (k === "food") { if (view === "lifefood") actions.lpAdd(); else actions.hxAddFood(); }
+    else if (k === "water") { const day = view === "lifefood" ? lpDay : todayISO(), tg = lpTargets(); actions.lpWater(1); toast(`Water: ${LP().water[day]} of ${tg ? tg.water : 8} cups${day === todayISO() ? " today" : " on " + shortDate(day)}`, () => actions.lpWater(-1)); }
+    else if (k === "journal") { actions.go("lifetoday"); const n = $("#jrNote"); if (n) { n.scrollIntoView({block: "center"}); n.focus({preventScroll: true}); } } }
+});
 // Picking one of the page's tabs while the bar is slid away keeps it that way and starts the new tab at its top
 document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
 window.addEventListener("resize", slideMeasure);

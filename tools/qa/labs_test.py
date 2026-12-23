@@ -62,12 +62,19 @@ CHECKS = {
     const first = t() === monthLabel(ym, {month: 'long', year: 'numeric'}), R = rwRange('year'); document.querySelector('.rw-per [data-id="year"]').click(); const yr = t() === ym.slice(0, 4) && R.a === ym.slice(0, 4) + '-01-01' && R.b === ym.slice(0, 4) + '-12-31';
     document.querySelector('.rw-per [data-id="month"]').click(); let m = 0; while (!a(1).disabled && m < 40) { a(1).click(); m++; }
     return [start && n === 14 && first && yr && m === 14 && t() === monthLabel(thisMonth(), {month: 'long', year: 'numeric'}), {start, n, first, yr, m}]; })()""",
-  # Phones: Health's own tabs sit under the section tabs in the top bar and still work; pages with one row are left alone.
-  "Sliding top bar: a page's tabs join the bar, and one-row pages don't change": """(() => {
-    const names = q => [...document.querySelectorAll(q + ' .sn-tab')].map(b => b.textContent.trim()).join(), on = () => document.body.classList.contains('slide');
-    view = 'health'; hlTab = 'today'; render(); const a = [names('#subnavM'), names('#subnavP')], h = on(); document.querySelector('#subnavP [data-id="eat"]').click(); const eat = [view, document.querySelector('#subnavP .on').textContent.trim()];
-    document.querySelector('#subnavM [data-id="people"]').click(); const ppl = [view, names('#subnavP')]; view = 'budget'; render(); const bud = on() && names('#subnavP') === 'Overview,Categories'; S.goals = []; view = 'goals'; render(); const money = bud && !on() && !names('#subnavP') && /Bills/.test(names('#subnavM'));
-    return [a.join('/') === 'Journal,Health,People/Today,Eat,Recipes,Habits,Body,Meds,Trends' && h && eat.join() === 'lifefood,Eat' && ppl.join() === 'people,Coming up,Everyone' && money, {a, h, eat, ppl, money}]; })()""",
+  # Phones: one icon row at a time, the page's own icons with a way back to the area's pages.
+  "One icon row: a page's icons, the way back, and pages without icons of their own": """(() => {
+    const names = q => [...document.querySelectorAll(q + ' .sn-tab')].map(b => b.textContent.trim()).join(), cl = c => document.body.classList.contains(c), tap = q => document.querySelector(q).click();
+    view = 'health'; hlTab = 'today'; render(); const a = names('#subnavP'), h = cl('slide') && !cl('sec-up'); tap('#subnavP [data-id="eat"]'); const eat = [view, document.querySelector('#subnavP .on').textContent.trim()].join();
+    tap('#subnavP .sn-back'); const back = cl('sec-up') && view === 'lifefood' && names('#subnavM') === 'Journal,Health,People'; tap('#subnavM [data-id="people"]'); const ppl = view === 'people' && !cl('sec-up') && names('#subnavP') === 'You,Soon,All';
+    tap('.tabbar [data-view="budget"]'); const mon = view === 'budget' && cl('sec-up'); tap('#subnavM [data-id="bills"]'); const bl = view === 'bills' && !cl('sec-up') && names('#subnavP') === 'Money,Month,Subs,Pay later,Owed'; tap('.tabbar [data-view="budget"]'); const stay = view === 'bills' && cl('sec-up');
+    S.goals = []; view = 'goals'; render(); const bare = !cl('slide') && !names('#subnavP') && /Bills/.test(names('#subnavM'));
+    return [a === 'You,Today,Eat,Recipes,Habits,Body,Meds,Trends' && h && eat === 'lifefood,Eat' && back && ppl && mon && bl && stay && bare, {a, h, eat, back, ppl, mon, bl, stay, bare}]; })()""",
+  "Plus button: the same labeled choices everywhere, and each opens the right thing": """(() => {
+    const bad = [], M = () => document.querySelector('#modal'), W = {tx: /Add transaction/, bill: /bill/i, goal: /goal/i, food: /Add to/, weight: /weigh/i, sleep: /sleep|bed|night/i};
+    for (const v of ['dashboard', 'bills', 'health']) for (const k in W) { actions.go(v); document.querySelector('.tab-add').click(); const n = document.querySelectorAll('#plusMenu button').length; document.querySelector('#plusMenu [data-id="' + k + '"]').click(); if (k === 'goal') document.querySelector('#plusMenu [data-id="save"]').click(); if (n !== 8 || document.querySelector('#plusMenu') || !M().open || !W[k].test(M().innerText) || /undefined/.test(M().innerText)) bad.push(v + '/' + k + ': ' + n + ' ' + (M().open ? M().innerText.slice(0, 60) : 'nothing opened')); if (M().open) M().close(); }
+    actions.go('bills'); const w = LP().water[todayISO()] || 0; actions.plusMenu(); document.querySelector('#plusMenu [data-id="water"]').click(); const water = LP().water[todayISO()] === w + 1; actions.lpWater(-1); actions.plusMenu(); document.querySelector('#plusMenu [data-id="journal"]').click(); const jr = view === 'lifetoday' && document.activeElement.id;
+    return [!bad.length && water && jr === 'jrNote', {bad, water, jr}]; })()""",
   # Icon tabs on top: every tab shows something, no block is left out of every tab, and links land on the right tab.
   "Page tabs: every block of a page is on a tab, and links open the right one": """(() => {
     const bad = []; for (const v of Object.keys(PAGE_TABS)) { actions.go(v); const T = [...document.querySelectorAll('#view > .pg-tabs button')].map(b => b.dataset.id), seen = new Set(); if (!T.length) bad.push(v + ': no tabs');
