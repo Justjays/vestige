@@ -75,13 +75,11 @@ CHECKS = {
     for (const v of ['dashboard', 'bills', 'health']) for (const k in W) { actions.go(v); document.querySelector('.tab-add').click(); const n = document.querySelectorAll('#plusMenu button').length; document.querySelector('#plusMenu [data-id="' + k + '"]').click(); if (k === 'goal') document.querySelector('#plusMenu [data-id="save"]').click(); if (n !== 8 || document.querySelector('#plusMenu') || !M().open || !W[k].test(M().innerText) || /undefined/.test(M().innerText)) bad.push(v + '/' + k + ': ' + n + ' ' + (M().open ? M().innerText.slice(0, 60) : 'nothing opened')); if (M().open) M().close(); }
     actions.go('bills'); const w = LP().water[todayISO()] || 0; actions.plusMenu(); document.querySelector('#plusMenu [data-id="water"]').click(); const water = LP().water[todayISO()] === w + 1; actions.lpWater(-1); actions.plusMenu(); document.querySelector('#plusMenu [data-id="journal"]').click(); const jr = view === 'lifetoday' && document.activeElement.id;
     return [!bad.length && water && jr === 'jrNote', {bad, water, jr}]; })()""",
-  # Icon tabs on top: every tab shows something, no block is left out of every tab, and links land on the right tab.
-  "Page tabs: every block of a page is on a tab, and links open the right one": """(() => {
-    const bad = []; for (const v of Object.keys(PAGE_TABS)) { actions.go(v); const T = [...document.querySelectorAll('#view > .pg-tabs button')].map(b => b.dataset.id), seen = new Set(); if (!T.length) bad.push(v + ': no tabs');
-      for (const k of T) { actions.pgTab(k); const on = [...document.querySelector('#view').children].map((e, i) => e.matches('.pg-tabs') || e.style.display === 'none' ? -1 : i).filter(i => i >= 0); if (!on.length) bad.push(v + '/' + k + ' is empty'); on.forEach(i => seen.add(i)); }
-      if (seen.size !== document.querySelector('#view').children.length - 1) bad.push(v + ': ' + seen.size + ' of ' + (document.querySelector('#view').children.length - 1) + ' blocks'); }
-    actions.go('debtplan'); const dp = pgSel.goals; actions.go('budget'); actions.go('goals'); const first = pgSel.goals; actions.go('budget'); actions.pgTab('cats'); actions.prevMonth(); const kept = pgSel.budget;
-    return [!bad.length && dp === 'dplan' && first === 'save' && kept === 'cats', {bad, dp, first, kept}]; })()""",
+  # Icons on top: a page never hides a part, every icon has a part to go to, and tapping one swaps nothing out.
+  "Page icons: everything stays on the page, and each icon has its part": """(() => {
+    const bad = []; for (const v of [...Object.keys(PAGE_TABS), 'reports']) { actions.go(v); const V = document.querySelector('#view'), T = [...V.querySelectorAll(':scope > .pg-tabs button')], A = [...V.querySelectorAll('[data-pgs]')].map(e => e.dataset.pgs).sort().join(), gone = () => [...V.querySelectorAll(':scope > *, .pg-col > *')].filter(e => e.style.display === 'none').length;
+      if (T.length < 2 || T.map(b => b.dataset.id).sort().join() !== A) bad.push(v + ': icons ' + T.map(b => b.dataset.id) + ' parts ' + A); const h = V.innerText.length; for (const b of T) { b.click(); if (!b.isConnected || gone() || V.innerText.length !== h || !b.classList.contains('on')) bad.push(v + '/' + b.dataset.id); } }
+    return [!bad.length, {bad}]; })()""",
   # A link to a list of recipes is caught before anything is sent; one recipe's link isn't.
   "Recipe links: a list page isn't treated as a recipe": """(() => {
     const u = 'https://www.allrecipes.com/recipes/16793/main-dish/quiche/'; lpRecipeFromLink(u); const err = lplLinkState && lplLinkState.err; lplLinkState = null;

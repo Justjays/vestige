@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Q7NCGR/A2t16tbdQuZGd6DbJWcX+sDw0aiENZzq0fH8=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="149cd3d3e6bf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wtciGvUdx4CmaLFEmyidTqIQp1KkjDoK6H/dEjyY0mM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="3696f58cdeaf">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3295,6 +3295,19 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 @media (max-width:640px){ .ryf-card{grid-template-columns:minmax(0,1fr)}.ryf:nth-child(2){border-top:1px solid var(--line)}.rp-card .lpx-stats{gap:8px} }
 /* Icon tabs on top of every page */
 .pg-tabs{margin-bottom:14px}#view > .pg-tabs + .gr-title{margin-top:0!important}
+#view > .pn-title:not(:has(a,.pn-tools)):has(+ .pn-section){display:none}
+.pg-row{display:grid;gap:0 18px;grid-template-columns:minmax(0,1fr)} .pg-col{min-width:0}
+@media (min-width:1180px){ .pg-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .pg-row{margin-top:20px} .pg-col > :first-child{margin-top:0 !important}
+  .pg-col .tl .btile.srow{grid-template-columns:minmax(0,1fr) auto auto !important;grid-template-areas:"nm fig act" "st fig act" !important;gap:4px 16px}
+  .pg-col .btile.srow > .bt-top{grid-area:nm;min-width:0} .pg-col .btile.srow > .bt-fig{grid-area:fig} .pg-col .btile.srow > .c-st{grid-area:st;justify-self:start;margin-left:46px} .pg-col .btile.srow > .c-act{grid-area:act}
+  .pg-col .bxl .bxr.sbx{grid-template-columns:minmax(0,1fr) auto auto;min-height:46px} .pg-col .bxr.sbx > u{display:none} .pg-col .sbx .bxr-n{flex-direction:column;gap:1px}
+}
+@media (min-width:861px){
+  html[data-tabs=hud] #view > .seg.pg-tabs{position:sticky;top:0;z-index:20;overflow:visible;padding:8px 0 !important;margin-bottom:8px}
+  html[data-tabs=hud] #view > .seg.pg-tabs.stuck{background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  .paynav .pchip{flex:1 1 0;min-width:0} .lpx-hero .bud-hero-foot{margin-top:0}
+}
 /* 0.9.36: Budget categories as slim rows */
 .bcx-list{border-radius:20px}
 .bcx.c-good{--c:var(--good)}.bcx.c-warn{--c:var(--warn)}.bcx.c-bad{--c:var(--bad)}.bcx.c-idle{--c:var(--faint)}
@@ -12147,33 +12160,64 @@ Object.assign(actions, { rwMir(){ month = rwMo(); mirOpen(); } });
 // journal sleep hours also go into Health's sleep log (one record per night)
 document.addEventListener("input", ev => { if (!ev.target || ev.target.id !== "jrSleep") return; try { const h = jrHours(ev.target.value), H = HL(), t = todayISO(), old = H.sleep.find(x => x.date === t); if (h) { if (old) old.hrs = h; else H.sleep.push({id: uid(), date: t, hrs: h, q: "", bed: "", wake: ""}); } persistQuiet(); } catch(e) {} });
 // ---- Icon tabs on top of every page (trying out on the test link). A page's blocks are sorted into tabs by their headings;
-// a block without a heading of its own stays with the one before it. "also" keeps a block on more than one tab.
+// a block without a heading of its own stays with the one before it. "top" is a block that always belongs to the first part.
 const PAGE_TABS = {
   dashboard: {tabs: [["home", "Overview"], ["next", "Coming up"], ["spend", "Spending"]], of: [[/^Coming up/, "next"], [/^Spending and activity/, "spend"]]},
-  budget: {tabs: [["plan", "Overview"], ["cats", "Categories"]], of: [[/^Your month's plan/, "plan"], [/^(Categories|Rollover)/, "cats"]], also: [".paynav", "plan cats"]},
-  bills: {tabs: [["month", "This month"], ["subs", "Subscriptions"], ["later", "Pay over time"], ["owed", "Owed to you"]], also: [".bnx-look", "month subs"],
+  budget: {tabs: [["plan", "Overview"], ["cats", "Categories"]], of: [[/^Your month's plan/, "plan"], [/^(Categories|Rollover)/, "cats"]], top: ".paynav"},
+  bills: {tabs: [["month", "This month"], ["subs", "Subscriptions"], ["later", "Pay over time"], ["owed", "Owed to you"]], top: ".bnx-look",
     of: [[/^(This month|Taken out|Not due|Paused|Found in|Shared with|Due date balancer)/, "month"], [/^Subscriptions/, "subs"], [/^(Payment plans|Buy now)/, "later"], [/^Money coming back/, "owed"]]},
   goals: {tabs: [["save", "Savings"], ["debts", "Debts"], ["dplan", "Debt plan"]], of: [[/^Debt plan/, "dplan"], [/^Debts/, "debts"]]},
   networth: {tabs: [["over", "Overview"], ["own", "Own and owe"], ["hist", "History"]], of: [[/^What you own/, "own"], [/^History/, "hist"]]},
   lifetoday: {tabs: [["jtoday", "Today"], ["lately", "Lately"], ["entries", "Entries"]], of: [[/^This week/, "lately"], [/^Your journal/, "entries"]]}
 };
-const pgSel = {}; let pgLast = "", pgNext = "";
-function pageTabs(){
-  const v = $("#view"), P = PAGE_TABS[view], moved = view !== pgLast; pgLast = view;
-  if (!P || !v) { pgNext = ""; return; }
-  if (moved || pgNext) { pgSel[view] = pgNext || P.tabs[0][0]; pgNext = ""; }   // coming from another page starts at the first tab
-  const kids = [...v.children]; let grp = P.tabs[0][0]; const has = new Set();
-  const G = kids.map(el => { if (el.matches(".banner")) return "*"; if (P.also && el.matches(P.also[0])) return P.also[1];
-    const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"), t = h ? h.textContent.trim() : "", hit = P.of.find(([re]) => re.test(t)); if (hit) grp = hit[1]; if (el.childNodes.length) has.add(grp); return grp; });
-  const T = P.tabs.filter(([k]) => has.has(k)); if (T.length < 2) return;
-  if (!T.some(([k]) => k === pgSel[view])) pgSel[view] = T[0][0];
-  const on = pgSel[view]; kids.forEach((el, i) => { if (G[i] !== "*" && !G[i].split(" ").includes(on)) el.style.display = "none"; });
-  const bar = document.createElement("div"); bar.className = "seg act-tabs pg-tabs"; bar.innerHTML = T.map(([k, l]) => `<button type="button" class="${k === on ? "on" : ""}" aria-pressed="${k === on}" data-act="pgTab" data-id="${k}">${l}</button>`).join("");
-  v.insertBefore(bar, kids.find((el, i) => G[i] !== "*") || null);
+// Everything on a page stays on the page. An icon takes you down to its part; nothing is swapped out. On a wide screen, short parts sit side by side.
+const PG_WIDE = {   // each column lists the parts (or blocks, by what they start with) it holds
+  dashboard: [["=.nw-list", /^Needs you/], ["next"]], bills: [["subs", "owed"], ["later"]], networth: [["own"], [/^Net worth over time/, "hist"]], lifetoday: [["jtoday"], ["lately"]]
+};
+const pgWide = matchMedia("(min-width:1180px)"); pgWide.addEventListener("change", () => { if (PG_WIDE[view]) render(); });
+let pgNext = "", pgHit = "", pgLock = 0;
+const pgHead = el => { const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"); return h ? h.textContent.trim() : ""; };
+// kids: [element, part] pairs. Puts the parts in the icons' order, marks where each starts, and adds the icon bar.
+function pgFlow(v, tabs, kids, act){
+  const has = new Set(kids.filter(([el]) => el.childNodes.length).map(x => x[1])), T = tabs.filter(([k]) => has.has(k)); if (T.length < 2) return;
+  const af = document.activeElement, sel = af && v.contains(af) && "selectionStart" in af ? [af.selectionStart, af.selectionEnd] : null;
+  const L = tabs.flatMap(([k]) => kids.filter(x => x[1] === k));
+  L.forEach(([el]) => v.append(el));
+  T.forEach(([k]) => { const f = L.find(([el, g]) => g === k && el.childNodes.length); f[0].dataset.pgs = k; });
+  (PG_WIDE[view] && pgWide.matches ? [PG_WIDE[view]] : []).forEach(cols => { const C = cols.map(c => L.filter(([el, g]) => c.some(q => q instanceof RegExp ? q.test(pgHead(el)) : q[0] === "=" ? el.matches(q.slice(1)) : q === g)).map(x => x[0])); if (C.some(c => !c.length)) return;
+    const row = document.createElement("div"); row.className = "pg-row"; C.flat().reduce((a, b) => a.compareDocumentPosition(b) & 2 ? b : a).before(row);
+    C.forEach(c => { const d = document.createElement("div"); d.className = "pg-col"; d.append(...c); row.append(d); }); });
+  const bar = document.createElement("div"); bar.className = "seg act-tabs pg-tabs"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "Parts of this page");
+  bar.innerHTML = T.map(([k, l], i) => `<button type="button" class="${i ? "" : "on"}" data-act="${act}" data-id="${k}">${l}</button>`).join("");
+  const top = v.querySelector(":scope > .banner"); if (top) top.after(bar); else v.prepend(bar);
+  if (af && af !== document.activeElement && v.contains(af)) { af.focus({preventScroll: true}); if (sel) try { af.setSelectionRange(...sel); } catch(e) {} }
 }
-Object.assign(actions, { pgTab(k){ pgNext = k; render(); window.scrollTo(0, 0); } });
+function pageTabs(){
+  const v = $("#view"), P = PAGE_TABS[view]; if (P && v) {
+    let grp = P.tabs[0][0];
+    pgFlow(v, P.tabs, [...v.children].filter(el => !el.matches(".banner")).map(el => { const t = pgHead(el), hit = !(P.top && el.matches(P.top)) && P.of.find(([re]) => re.test(t)); if (hit) grp = hit[1]; return [el, P.top && el.matches(P.top) ? P.tabs[0][0] : grp]; }), "pgTab"); }
+  const k = pgNext; pgNext = ""; if (k) setTimeout(() => pgJump(k), 60);
+}
+const pgBar = () => { const t = $(".topbar"), b = innerWidth <= 860 ? t : $("#view > .pg-tabs"); return b ? b === t ? Math.max(0, t.offsetHeight - slideTop()) : b.getBoundingClientRect().height : 0; };
+function pgMark(k){ $$("#view > .pg-tabs > button, #subnavP .sn-tab:not(.sn-back)").forEach(b => { if (!["pgTab", "repTab"].includes(b.dataset.act)) return; const on = b.dataset.id === k; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); }
+function pgJump(k){
+  const el = document.querySelector(`#view [data-pgs="${k}"]`); if (!el) return; const first = document.querySelector("#view > .pg-tabs > button"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  pgHit = k; pgLock = Date.now() + 900; pgMark(k);
+  if (first && first.dataset.id === k) window.scrollTo({top: 0, behavior: calm ? "auto" : "smooth"});
+  else { el.style.scrollMarginTop = (pgBar() + 14) / (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1) + "px"; el.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"}); }
+}
+// The lit icon follows you as you scroll
+function pgSpy(){
+  const bar = $("#view > .pg-tabs"); if (bar) bar.classList.toggle("stuck", window.scrollY > 8 && bar.getBoundingClientRect().top <= 1);
+  if (Date.now() < pgLock) return; const A = [...document.querySelectorAll("#view [data-pgs]")]; if (!A.length) return;
+  const line = pgBar() + innerHeight * .3, end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4; let on = A[0], y = -1e9;
+  if (window.scrollY > 40) A.forEach(a => { const t = a.getBoundingClientRect().top; if (t <= line && t > y + 8) { on = a; y = t; } });
+  if (end && pgHit) { const h = A.find(a => a.dataset.pgs === pgHit); if (h && h.getBoundingClientRect().top < innerHeight) on = h; }
+  pgMark(on.dataset.pgs);
+}
+let pgTick = 0; window.addEventListener("scroll", () => { if (!pgTick) pgTick = requestAnimationFrame(() => { pgTick = 0; pgSpy(); }); }, {passive: true});
+Object.assign(actions, { pgTab(k){ pgJump(k); } });
 // ---- Reports in four tabs, with repeated cards removed
-let repTab = "overview";
 const REP_TABS = [["overview", "Overview"], ["trends", "Trends"], ["ahead", "Ahead"], ["checkups", "Checkups"]];
 const REP_OF = [[/^(By category|Where it went|Money flow)/, "overview"], [/^(Trends|Age of money|Price changes|No-spend)/, "trends"], [/^(Next \d+ days|Days of cushion|Cost to be me|Checking alone|A month of your life)/, "ahead"], [/^(Year-to-date pay|Take-home|Something looks off|Possible duplicates|Money health|December \d{4} checkup|\w+ \d{4} checkup)/, "checkups"]];
 function repOrganize(){
@@ -12184,12 +12228,10 @@ function repOrganize(){
   kids.forEach((el, i) => { if (i === 0 && el.matches(".seg")) return; if (el.matches(".lpx-hero:not(.rp-check)")) { el.dataset.repg = "overview"; return; }
     const head = ((el.matches(".section-title") ? el.innerText : (el.querySelector("h2, h3, .label") || {}).textContent) || "").trim(), hit = REP_OF.find(([re]) => re.test(head));
     if (hit) grp = hit[1]; el.dataset.repg = grp; if (el.matches("p.note") ) el.dataset.repg = grp; });
-  kids.forEach(el => { if (el.dataset.repg && el.dataset.repg !== repTab) el.style.display = "none"; });
-  const bar = document.createElement("div"); bar.className = "seg act-tabs"; bar.style.marginBottom = "14px"; bar.innerHTML = REP_TABS.map(([k, l]) => `<button class="${repTab === k ? "on" : ""}" data-act="repTab" data-id="${k}">${l}</button>`).join("");
   const per = v.firstElementChild; if (per && per.matches(".seg.act-tabs")) { per.classList.remove("act-tabs"); per.querySelectorAll("svg.tab-i").forEach(x => x.remove()); }
-  v.insertBefore(bar, v.firstChild); try { dockTabs(); } catch(e) {}
+  pgFlow(v, REP_TABS, kids.filter(el => el.isConnected && el.dataset.repg).map(el => [el, el.dataset.repg]), "repTab"); try { dockTabs(); } catch(e) {}
 }
-Object.assign(actions, { repTab(k){ repTab = REP_TABS.some(x => x[0] === k) ? k : "overview"; render(); window.scrollTo(0, 0); } });
+Object.assign(actions, { repTab(k){ pgJump(k); } });
 
 
 // 0.9.25: Labs items that newer sections replaced. Their data moves over once, then they're retired.
@@ -16136,7 +16178,7 @@ Object.assign(actions, {
     else if (k === "journal") { actions.go("lifetoday"); const n = $("#jrNote"); if (n) { n.scrollIntoView({block: "center"}); n.focus({preventScroll: true}); } } }
 });
 // Picking one of the page's tabs while the bar is slid away keeps it that way and starts the new tab at its top
-document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
+document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab:not([data-act=pgTab]):not([data-act=repTab])") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
