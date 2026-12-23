@@ -21,7 +21,7 @@ Your money at a glance:
 - **Needs you:** things worth a look, like new bank transactions to review or a bill that's past due.
 - **Recent activity**, with a link to the full list.
 
-On a computer, the icons at the top also open **Brain dump** (get a thought out, then sort it into a to-do, date, groceries or a gift idea) and **Focus** (one thing to do at a time).
+The icons at the top also open **Brain dump** (get a thought out, then sort it into a to-do, date, groceries or a gift idea) and **Focus** (one thing to do at a time).
 
 ## Plans
 
@@ -69,7 +69,7 @@ Further down the Budget page, each paycheck in one simple list: what's coming in
 In a tight month, you can **skip setting money aside for goals** just for that month.
 
 ### Net worth
-What you own minus what you owe. Balances from your accounts fill in automatically, and you can add other items yourself. On a computer, **Milestones** shows the next round number and about when you'll reach it, and **Future** estimates where you could be in 1, 5 and 10 years.
+What you own minus what you owe. Balances from your accounts fill in automatically, and you can add other items yourself. **Milestones** shows the next round number and about when you'll reach it, and **Future** estimates where you could be in 1, 5 and 10 years.
 
 ### Reports
 <p align="center"><img src="images/reports-phone.png" width="260" alt="Reports"></p>
@@ -88,7 +88,7 @@ How this month compares with last month, and spending by category. The tabs at t
 
 ## You
 
-- **Journal:** a daily prompt, your mood, your streak and patterns over time. On a computer, **Let it go** burns what you write without saving it, and **Good things** is a jar of good moments.
+- **Journal:** a daily prompt, your mood, your streak and patterns over time. **Let it go** burns what you write without saving it, and **Good things** is a jar of good moments.
 - **Health:** today at a glance, food and recipes, habits, body, sleep, medications and trends.
   - **Food:** a log with a quick-add box ("2 eggs breakfast"), about 5,400 everyday foods from the USDA, popular restaurant menus, and a daily calorie and protein target.
   - **Recipes:** paste a link and it's saved. For sites that block links, **Save from Safari on iPhone** has a one-time setup.
@@ -99,7 +99,7 @@ Health numbers like BMI and calorie targets are estimates, not medical advice.
 
 ## Growth
 
-- **Career:** credentials to earn, renewals, and dates you can't miss. On a computer, it also has **Wins**, **Pay history** and **Job hunt**.
+- **Career:** credentials to earn, renewals, and dates you can't miss. It also has **Wins**, **Pay history** and **Job hunt**.
 - **Learn:** courses, reading, flashcards and study time.
 - **Play:** game goals, your sessions, and what to play next.
 
