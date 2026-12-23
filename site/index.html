@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Db1XYafqOkOUBDVTTQ9IWCwIgkvCnN+ccW4hpmFamk0=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="36b06e5ccd42">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KyKfIkuheHpFmXXSHxArlV6xgZaehdfzylE8bSX5wBw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="7f4ca443f9ef">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3300,11 +3300,16 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
   .pg-row{margin-top:20px} .pg-col > :first-child{margin-top:0 !important}
   .pg-col .tl .btile.srow{grid-template-columns:minmax(0,1fr) auto auto !important;grid-template-areas:"nm fig act" "st fig act" !important;gap:4px 16px}
   .pg-col .btile.srow > .bt-top{grid-area:nm;min-width:0} .pg-col .btile.srow > .bt-fig{grid-area:fig} .pg-col .btile.srow > .c-st{grid-area:st;justify-self:start;margin-left:46px} .pg-col .btile.srow > .c-act{grid-area:act}
-  .pg-col .bxl .bxr.sbx{grid-template-columns:minmax(0,1fr) auto auto;min-height:46px} .pg-col .bxr.sbx > u{display:none} .pg-col .sbx .bxr-n{flex-direction:column;gap:1px}
+  .pg-col .bxl .bxr.sbx{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n s p" "u s p";gap:0 18px;min-height:56px;align-content:center} .pg-col .bxr.sbx > .bxr-n{grid-area:n;flex-wrap:wrap;gap:0 8px} .pg-col .bxr.sbx > u{grid-area:u;margin-top:7px} .pg-col .bxr.sbx > strong{grid-area:s} .pg-col .bxr.sbx > .bxp{grid-area:p}
 }
 @media (min-width:861px){
   html[data-tabs=hud] #view > .seg.pg-tabs{position:sticky;top:0;z-index:20;overflow:visible;padding:8px 0 !important;margin-bottom:8px}
-  html[data-tabs=hud] #view > .seg.pg-tabs.stuck{background:color-mix(in srgb,var(--bg) 95%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  #view > .pg-tabs::before{content:"";position:absolute;inset:0 -12px -22px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 72%,transparent);opacity:0;transition:opacity .3s} #view > .pg-tabs.stuck::before{opacity:1}
+  #view > .has-pill:not(.pg-tabs){position:relative}
+  html[data-tabs=hud] #view > .seg.has-pill > button{position:relative;z-index:1;transition:color .3s} html[data-tabs=hud] #view > .seg.has-pill > button.on{background:none;border-color:transparent;box-shadow:none} html[data-tabs=hud] #view > .seg.has-pill > button .tab-i{transition:color .3s}
+  .tab-pill{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid var(--accent);border-radius:14px;background:var(--panel-2);box-shadow:0 0 18px -8px var(--accent);pointer-events:none} .tab-pill.go{transition:transform .52s cubic-bezier(.3,.9,.25,1),width .52s cubic-bezier(.3,.9,.25,1)}
+  .bt-fill .bxl .bxr{grid-template-columns:minmax(0,1.9fr) 1fr minmax(76px,auto);min-height:34px;--c:#9AA6F0} .bt-fill .note{margin:10px 0 0}
+  @media (prefers-reduced-motion:reduce){ .tab-pill.go{transition:none} }
   .paynav .pchip{flex:1 1 0;min-width:0} .lpx-hero .bud-hero-foot{margin-top:0}
 }
 /* 0.9.36: Budget categories as slim rows */
@@ -12199,12 +12204,49 @@ function pageTabs(){
   const k = pgNext; pgNext = ""; if (k) setTimeout(() => pgJump(k), 60);
 }
 const pgBar = () => { const t = $(".topbar"), b = innerWidth <= 860 ? t : $("#view > .pg-tabs"); return b ? b === t ? Math.max(0, t.offsetHeight - slideTop()) : b.getBoundingClientRect().height : 0; };
-function pgMark(k){ $$("#view > .pg-tabs > button, #subnavP .sn-tab:not(.sn-back)").forEach(b => { if (!["pgTab", "repTab"].includes(b.dataset.act)) return; const on = b.dataset.id === k; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); }
+function pgMark(k){ $$("#view > .pg-tabs > button, #subnavP .sn-tab:not(.sn-back)").forEach(b => { if (!["pgTab", "repTab"].includes(b.dataset.act)) return; const on = b.dataset.id === k; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); tabPill(); }
 function pgJump(k){
   const el = document.querySelector(`#view [data-pgs="${k}"]`); if (!el) return; const first = document.querySelector("#view > .pg-tabs > button"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   pgHit = k; pgLock = Date.now() + 900; pgMark(k);
+  if (innerWidth > 860) { pgGlide(el, first && first.dataset.id === k ? 0 : null, calm); return; }   // computers: an eased glide. Phones keep theirs (locked).
   if (first && first.dataset.id === k) window.scrollTo({top: 0, behavior: calm ? "auto" : "smooth"});
   else { el.style.scrollMarginTop = (pgBar() + 14) / (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1) + "px"; el.scrollIntoView({behavior: calm ? "auto" : "smooth", block: "start"}); }
+}
+// Computers: speeds up, slows down, and the part you picked settles in as it arrives. Scrolling, clicking or typing takes over at once.
+let pgRun = 0;
+function pgGlide(el, to, calm){
+  const run = ++pgRun, a = window.scrollY, max = document.documentElement.scrollHeight - innerHeight, b = Math.max(0, Math.min(max, to ?? el.getBoundingClientRect().top + a - pgBar() - 18)), dist = Math.abs(b - a);
+  if (calm || dist < 2) { window.scrollTo({top: b, behavior: "instant"}); pgLock = Date.now() + 80; return; }
+  const ms = 520 + Math.min(680, dist * .38), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, t0 = performance.now(), stop = () => { if (run === pgRun) { pgRun++; pgLock = 0; } off(); }, on = ["wheel", "touchstart", "mousedown", "keydown"], off = () => on.forEach(n => window.removeEventListener(n, stop));
+  on.forEach(n => window.addEventListener(n, stop, {passive: true})); pgLock = Date.now() + ms + 120;
+  if (to === null) { const part = [el]; let n = el.nextElementSibling; while (n && !n.dataset.pgs && !n.matches(".pg-row")) { part.push(n); n = n.nextElementSibling; }
+    part.forEach((x, i) => x.animate([{opacity: .25, transform: "translateY(22px)"}, {opacity: 1, transform: "none"}], {duration: 560, delay: ms * .42 + Math.min(i, 5) * 45, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"})); }
+  const step = now => { if (run !== pgRun) return; const x = Math.min(1, (now - t0) / ms); window.scrollTo({top: a + (b - a) * ease(x), behavior: "instant"}); if (x < 1) requestAnimationFrame(step); else off(); }; requestAnimationFrame(step);
+}
+// Computers: one orange box that slides between the icons, also when the page behind them changes
+let tpLast = null;
+function tabPill(){
+  if (innerWidth <= 860) return; const bar = [...document.querySelectorAll("#view > .seg.act-tabs")].find(b => b.querySelector(":scope > button > svg") && SL_TABS.includes(b.querySelector("button").dataset.act)), on = bar && bar.querySelector(":scope > button.on"); if (!on) return;
+  bar.classList.add("has-pill"); const act = on.dataset.act, own = ["pgTab", "repTab"].includes(act), to = {act, view: own ? view : "", id: on.dataset.id, x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight}, put = (p, v) => { p.style.width = v.w + "px"; p.style.height = v.h + "px"; p.style.transform = `translate(${v.x}px,${v.y}px)`; };
+  let p = bar.querySelector(":scope > .tab-pill"); const same = tpLast && tpLast.act === act && tpLast.view === to.view;
+  if (!p) { p = document.createElement("i"); p.className = "tab-pill"; p.setAttribute("aria-hidden", "true"); bar.append(p); put(p, same ? tpLast : to); void p.offsetWidth;
+    if (same && !own && tpLast.id !== to.id && !matchMedia("(prefers-reduced-motion:reduce)").matches) [...$("#view").children].filter(x => x !== bar && !x.matches(".banner")).slice(0, 8).forEach((x, i) => x.animate([{opacity: 0, transform: "translateY(14px)"}, {opacity: 1, transform: "none"}], {duration: 380, delay: i * 35, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"})); }
+  p.classList.add("go"); put(p, to); tpLast = to;
+}
+window.addEventListener("resize", () => tabPill()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => tabPill());
+// Computers: side by side parts end level. If one side is much shorter, Bills fills it with what the bills add up to.
+function billTypes(room){
+  const by = {}; S.bills.filter(b => !isPaused(b, month)).forEach(b => { const n = catName(b.catId) || "Other"; by[n] = (by[n] || 0) + b.amount / freqN(b); });
+  const L = Object.entries(by).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), sum = r2(L.reduce((a, x) => a + x[1], 0)); if (L.length < 2) return null;
+  const n = Math.min(L.length, Math.max(5, Math.min(8, Math.floor((room - 134) / 34)))), show = L.length > n ? [...L.slice(0, n - 1), [`${L.length - n + 1} more`, L.slice(n - 1).reduce((a, x) => a + x[1], 0)]] : L, d = document.createElement("div"); d.className = "bt-fill";
+  d.innerHTML = pnSection(`Where bill money goes <span class="muted">· ${money(sum)}/mo</span>`) + `<div class="card"><div class="bxl">${show.map(([k, v]) => `<div class="bxr"><div class="bxr-n"><b>${esc(k)}</b><small>${Math.round(v / sum * 100)}%</small></div><u><i style="width:${v / sum * 100}%"></i></u><strong>${money(v)}</strong></div>`).join("")}</div><p class="note">That's ${money(sum * 12)} over a year.</p></div>`;
+  return d;
+}
+function pgEven(){
+  const row = $("#view > .pg-row"); if (!row || !pgWide.matches) return; const C = [...row.children], H = () => C.map(c => c.offsetHeight); let h = H(), i = h[0] < h[1] ? 0 : 1, gap = Math.abs(h[0] - h[1]);
+  if (view === "bills" && gap > 210) { const f = billTypes(gap); if (f) { C[i].append(f); h = H(); i = h[0] < h[1] ? 0 : 1; gap = Math.abs(h[0] - h[1]); } }
+  if (gap < 2 || gap > 240) return; const boxes = [...C[i].querySelectorAll(".card")].filter(x => x.offsetHeight && !x.parentElement.closest(".card")); if (!boxes.length) return;
+  const last = boxes[boxes.length - 1], share = gap > 40 && view === "bills" ? Math.floor(gap / boxes.length) : 0; boxes.forEach(b => { const add = b === last ? gap - share * (boxes.length - 1) : share; if (add) b.style.minHeight = b.offsetHeight + add + "px"; });
 }
 // The lit icon follows you as you scroll
 function pgSpy(){
@@ -16149,7 +16191,7 @@ function slideSync(){
     src.classList.add("sl-src");
     row.innerHTML = `<div class="sn-row" role="tablist"></div>`; const R = row.firstElementChild;
     if (many) R.innerHTML = `<button type="button" class="sn-tab sn-back" data-act="secBack" aria-label="Back to all ${esc(G ? G.title : "")} pages"><svg class="ico sn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${esc(G ? G.title : "Back")}</span></button>`;
-    [...src.children].forEach(b => { const t = document.createElement("button"), on = b.classList.contains("on"), i = b.querySelector("svg.tab-i"); t.type = "button"; t.className = "sn-tab" + (on ? " on" : ""); t.dataset.act = b.dataset.act; if (b.dataset.id != null) t.dataset.id = b.dataset.id; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", on);
+    [...src.children].filter(b => b.matches("button")).forEach(b => { const t = document.createElement("button"), on = b.classList.contains("on"), i = b.querySelector("svg.tab-i"); t.type = "button"; t.className = "sn-tab" + (on ? " on" : ""); t.dataset.act = b.dataset.act; if (b.dataset.id != null) t.dataset.id = b.dataset.id; t.setAttribute("role", "tab"); t.setAttribute("aria-selected", on);
       if (i) { const c = i.cloneNode(true); c.setAttribute("class", "ico sn-ico"); t.append(c); } const s = document.createElement("span"); s.textContent = b.textContent.trim(); t.append(s); R.append(t);
       snShort(t, ["txAcct", "garPick"].includes(b.dataset.act) && b.dataset.id !== "all"); });
   }
@@ -16196,7 +16238,7 @@ document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
-{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); } catch(e) { console.error(e); } return out; }; }
+{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); pgEven(); tabPill(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
 // Unlocking one device unlocks the others: the key rides inside the locked sync copy (never in backup files).
