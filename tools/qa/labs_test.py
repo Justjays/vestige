@@ -81,8 +81,8 @@ CHECKS = {
     return [!bad.length && water && jr === 'jrNote', {bad, water, jr}]; })()""",
   # Icons on top: a page never hides a part, every icon has a part to go to, and tapping one swaps nothing out.
   "Page icons: everything stays on the page, and each icon has its part": """(() => {
-    const bad = []; for (const v of [...Object.keys(PAGE_TABS), 'reports']) { actions.go(v); const V = document.querySelector('#view'), T = [...V.querySelectorAll(':scope > .pg-tabs button')], A = [...V.querySelectorAll('[data-pgs]')].map(e => e.dataset.pgs).sort().join(), gone = () => [...V.querySelectorAll(':scope > *, .pg-col > *')].filter(e => e.style.display === 'none').length;
-      if (T.length < 2 || T.map(b => b.dataset.id).sort().join() !== A) bad.push(v + ': icons ' + T.map(b => b.dataset.id) + ' parts ' + A); const h = V.innerText.length; for (const b of T) { b.click(); if (!b.isConnected || gone() || V.innerText.length !== h || !b.classList.contains('on')) bad.push(v + '/' + b.dataset.id); } }
+    const bad = []; for (const v of [...new Set([...Object.keys(PAGE_TABS), ...(innerWidth > 860 ? Object.keys(PAGE_TABS_PC) : []), 'reports'])]) { actions.go(v); const V = document.querySelector('#view'), T = [...V.querySelectorAll(':scope > .pg-tabs button')], A = [...V.querySelectorAll('[data-pgs]')].map(e => e.dataset.pgs).sort().join(), gone = () => [...V.querySelectorAll(':scope > *, .pg-col > *')].filter(e => e.style.display === 'none').length;
+      if (T.length < 2 || (innerWidth > 860 && PAGE_TABS_PC[v] && T.length !== 4) || T.map(b => b.dataset.id).sort().join() !== A) bad.push(v + ': icons ' + T.map(b => b.dataset.id) + ' parts ' + A); const h = V.innerText.length; for (const b of T) { b.click(); if (!b.isConnected || gone() || V.innerText.length !== h || !b.classList.contains('on')) bad.push(v + '/' + b.dataset.id); } }
     return [!bad.length, {bad}]; })()""",
   # Computers: the icon bar stays at the top on every page that has one, not just Home.
   "Icon bar stays on screen on every page": """(() => {
