@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KyKfIkuheHpFmXXSHxArlV6xgZaehdfzylE8bSX5wBw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="7f4ca443f9ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-smIL3jcaVlxFhh4gaTHWasm0tzp0FgyjKJyGhQMJCrY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="d9be93f795cb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3298,6 +3298,11 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .pg-row{display:grid;gap:0 18px;grid-template-columns:minmax(0,1fr)} .pg-col{min-width:0}
 @media (min-width:1024px){ .pg-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .pg-row{margin-top:20px} .pg-col > :first-child{margin-top:0 !important}
+  .pg-boxes{grid-auto-rows:1fr;align-items:stretch;gap:26px 18px} .pg-boxes.free{grid-auto-rows:auto;align-items:start} .pg-boxes > .pg-col{display:flex;flex-direction:column} .pg-boxes .pn-section,.pg-boxes .section-title{height:32px;margin:0 0 12px;display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap} .pg-boxes .pn-section > :first-child{min-width:0;overflow:hidden;text-overflow:ellipsis} .pg-boxes .pn-section > :last-child:not(:first-child){flex:none}
+  .pg-in .goals{grid-template-columns:minmax(0,1fr) !important;gap:22px} .pg-in .goals .card,.pg-in .bl-card{min-width:0;background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important} .pg-in .scrollbox{overflow-x:auto}
+  .pg-box{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 24px;border-radius:26px;background:var(--panel);box-shadow:var(--shadow)}
+  .pg-in{max-height:250px;overflow:hidden;min-width:0} .pg-in.long{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)} .pg-in.open{max-height:none;-webkit-mask:none;mask:none} .pg-all{align-self:center}
+  .pg-in > .card,.pg-in > .grad > .card{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;border-radius:0 !important;min-height:0} .pg-in > .grad{display:grid;gap:14px;background:none;padding:0;margin:0} .pg-in .note{margin:0} .pg-in .card.empty{font-size:14px}
   .pg-col .tl .btile.srow{grid-template-columns:minmax(0,1fr) auto auto !important;grid-template-areas:"nm fig act" "st fig act" !important;gap:4px 16px}
   .pg-col .btile.srow > .bt-top{grid-area:nm;min-width:0} .pg-col .btile.srow > .bt-fig{grid-area:fig} .pg-col .btile.srow > .c-st{grid-area:st;justify-self:start;margin-left:46px} .pg-col .btile.srow > .c-act{grid-area:act}
   .pg-col .bxl .bxr.sbx{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n s p" "u s p";gap:0 18px;min-height:56px;align-content:center} .pg-col .bxr.sbx > .bxr-n{grid-area:n;flex-wrap:wrap;gap:0 8px} .pg-col .bxr.sbx > u{grid-area:u;margin-top:7px} .pg-col .bxr.sbx > strong{grid-area:s} .pg-col .bxr.sbx > .bxp{grid-area:p}
@@ -3305,11 +3310,9 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 @media (min-width:861px){
   html[data-tabs=hud] #view > .seg.pg-tabs{position:sticky;top:0;z-index:20;overflow:visible;padding:8px 0 !important;margin-bottom:8px}
   #view > .pg-tabs::before{content:"";position:absolute;inset:0 -12px -22px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 72%,transparent);opacity:0;transition:opacity .3s} #view > .pg-tabs.stuck::before{opacity:1}
-  #view > .has-pill:not(.pg-tabs){position:relative}
-  html[data-tabs=hud] #view > .seg.has-pill > button{position:relative;z-index:1;transition:color .3s} html[data-tabs=hud] #view > .seg.has-pill > button.on{background:none;border-color:transparent;box-shadow:none} html[data-tabs=hud] #view > .seg.has-pill > button .tab-i{transition:color .3s}
-  .tab-pill{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid var(--accent);border-radius:14px;background:var(--panel-2);box-shadow:0 0 18px -8px var(--accent);pointer-events:none} .tab-pill.go{transition:transform .52s cubic-bezier(.3,.9,.25,1),width .52s cubic-bezier(.3,.9,.25,1)}
-  .bt-fill .bxl .bxr{grid-template-columns:minmax(0,1.9fr) 1fr minmax(76px,auto);min-height:34px;--c:#9AA6F0} .bt-fill .note{margin:10px 0 0}
-  @media (prefers-reduced-motion:reduce){ .tab-pill.go{transition:none} }
+  #view > .has-pill:not(.pg-tabs){position:relative} html[data-tabs=hud] #view > .seg.has-pill{overflow:visible}
+  html[data-tabs=hud] #view > .seg.has-pill > button{position:relative;overflow:visible !important;z-index:1;transition:color .3s} html[data-tabs=hud] #view > .seg.has-pill > button.on{background:none;border-color:transparent;box-shadow:none;z-index:0} html[data-tabs=hud] #view > .seg.has-pill > button .tab-i{transition:color .3s}
+  html[data-tabs=hud] #view > .seg.has-pill > button > .tab-pill{position:absolute;inset:-1px;z-index:-1;box-sizing:border-box;border:1px solid var(--accent);border-radius:14px;background:var(--panel-2);box-shadow:0 0 18px -8px var(--accent);pointer-events:none}
   .paynav .pchip{flex:1 1 0;min-width:0} .lpx-hero .bud-hero-foot{margin-top:0}
 }
 /* 0.9.36: Budget categories as slim rows */
@@ -3394,8 +3397,14 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
 /* Computers: page icons keep one size too, however many a page has */
 @media (min-width:861px){
   html[data-tabs=hud] #view > .seg.act-tabs:has(> button:nth-child(2)){justify-content:center}
-  html[data-tabs=hud] #view > .seg.act-tabs > button{flex:0 0 108px;width:108px;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+  html[data-tabs=hud] #view > .seg.act-tabs > button{flex:0 1 108px;width:108px;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
 }
+@media (max-width:600px){
+  .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+  .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-row{grid-template-columns:36px minmax(0,1fr);grid-template-rows:36px auto;grid-template-areas:"ico amt" "name name";align-content:center;gap:10px 10px;padding:13px}
+  .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-amt{justify-self:end;white-space:nowrap}
+}
+@media (max-width:350px){ .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-row{grid-template-columns:26px minmax(0,1fr);grid-template-rows:26px auto;gap:9px 6px;padding:11px} .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-ico{width:26px;height:26px;border-radius:8px} .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-amt{font-size:15px} .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-amt small{font-size:10.5px} .lpx-hero .hs-list:has(> .hs-row:nth-child(4):last-child) .hs-name em{font-size:11px} }
 /* Phones: a page's own tabs join the top bar as a second row. Scrolling slides the logo and section tabs away and that row stays. */
 #subnavP,.sl-cap{display:none}
 @media (max-width:860px){
@@ -12176,9 +12185,11 @@ const PAGE_TABS = {
   lifetoday: {tabs: [["jtoday", "Today"], ["lately", "Lately"], ["entries", "Entries"]], of: [[/^This week/, "lately"], [/^Your journal/, "entries"]]}
 };
 // Everything on a page stays on the page. An icon takes you down to its part; nothing is swapped out. On a wide screen, short parts sit side by side.
-const PG_WIDE = {   // each column lists the parts (or blocks, by what they start with) it holds
-  dashboard: [["=.nw-list", /^Needs you/], ["next"]], bills: [["subs", "owed"], ["later"]], networth: [["own"], [/^Net worth over time/, "hist"]], lifetoday: [["jtoday"], ["lately"]]
+const PG_WIDE = {   // rows of columns. Each column lists the parts (or blocks, by what they start with; "~" is a heading and what's under it) it holds
+  dashboard: [[["=.nw-list", /^Needs you/], ["next"]]], networth: [[["own"], [/^Net worth over time/, "hist"]]], lifetoday: [[["=.jx-hero"], [/^This week/]], [[/^How was/], [/^December|so far|^What your/]]],
+  bills: [[["~Subscriptions"], ["~Payment plans"], ["~Money coming back"], ["~Buy now"]]]
 };
+const PG_BOXES = {bills: 1};   // pages whose side by side parts are equal boxes
 const pgWide = matchMedia("(min-width:1024px)"); pgWide.addEventListener("change", () => { if (PG_WIDE[view]) render(); });
 let pgNext = "", pgHit = "", pgLock = 0;
 const pgHead = el => { const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"); return h ? h.textContent.trim() : ""; };
@@ -12189,9 +12200,10 @@ function pgFlow(v, tabs, kids, act){
   const L = tabs.flatMap(([k]) => kids.filter(x => x[1] === k));
   L.forEach(([el]) => v.append(el));
   T.forEach(([k]) => { const f = L.find(([el, g]) => g === k && el.childNodes.length); f[0].dataset.pgs = k; });
-  (PG_WIDE[view] && pgWide.matches ? [PG_WIDE[view]] : []).forEach(cols => { const C = cols.map(c => L.filter(([el, g]) => c.some(q => q instanceof RegExp ? q.test(pgHead(el)) : q[0] === "=" ? el.matches(q.slice(1)) : q === g)).map(x => x[0])); if (C.some(c => !c.length)) return;
+  let head = ""; const under = new Map(); L.forEach(([el]) => { if (el.matches(".pn-section, .section-title")) head = el.textContent.trim(); under.set(el, head); });
+  (PG_WIDE[view] && pgWide.matches ? PG_WIDE[view] : []).forEach(cols => { const C = cols.map(c => L.filter(([el, g]) => c.some(q => q instanceof RegExp ? q.test(pgHead(el)) : q[0] === "=" ? el.matches(q.slice(1)) : q[0] === "~" ? (under.get(el) || "").startsWith(q.slice(1)) : q === g)).map(x => x[0])); if (C.some(c => !c.length)) return;
     const row = document.createElement("div"); row.className = "pg-row"; C.flat().reduce((a, b) => a.compareDocumentPosition(b) & 2 ? b : a).before(row);
-    C.forEach(c => { const d = document.createElement("div"); d.className = "pg-col"; d.append(...c); row.append(d); }); });
+    C.forEach(c => { const d = document.createElement("div"); d.className = "pg-col"; row.append(d); d.append(...c); if (!PG_BOXES[view]) return; row.classList.add("pg-boxes"); const b = document.createElement("div"), i = document.createElement("div"); b.className = "pg-box"; i.className = "pg-in"; i.append(...c.slice(1)); b.append(i); d.append(b); }); });
   const bar = document.createElement("div"); bar.className = "seg act-tabs pg-tabs"; bar.setAttribute("role", "navigation"); bar.setAttribute("aria-label", "Parts of this page");
   bar.innerHTML = T.map(([k, l], i) => `<button type="button" class="${i ? "" : "on"}" data-act="${act}" data-id="${k}">${l}</button>`).join("");
   const top = v.querySelector(":scope > .banner"); if (top) top.after(bar); else v.prepend(bar);
@@ -12227,27 +12239,24 @@ function pgGlide(el, to, calm){
 let tpLast = null;
 function tabPill(){
   if (innerWidth <= 860) return; const bar = [...document.querySelectorAll("#view > .seg.act-tabs")].find(b => b.querySelector(":scope > button > svg") && SL_TABS.includes(b.querySelector("button").dataset.act)), on = bar && bar.querySelector(":scope > button.on"); if (!on) return;
-  bar.classList.add("has-pill"); const act = on.dataset.act, own = ["pgTab", "repTab"].includes(act), to = {act, view: own ? view : "", id: on.dataset.id, x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight}, put = (p, v) => { p.style.width = v.w + "px"; p.style.height = v.h + "px"; p.style.transform = `translate(${v.x}px,${v.y}px)`; };
-  let p = bar.querySelector(":scope > .tab-pill"); const same = tpLast && tpLast.act === act && tpLast.view === to.view;
-  if (!p) { p = document.createElement("i"); p.className = "tab-pill"; p.setAttribute("aria-hidden", "true"); bar.append(p); put(p, same ? tpLast : to); void p.offsetWidth;
-    if (same && !own && tpLast.id !== to.id && !matchMedia("(prefers-reduced-motion:reduce)").matches) [...$("#view").children].filter(x => x !== bar && !x.matches(".banner")).slice(0, 8).forEach((x, i) => x.animate([{opacity: 0, transform: "translateY(14px)"}, {opacity: 1, transform: "none"}], {duration: 380, delay: i * 35, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"})); }
-  p.classList.add("go"); put(p, to); tpLast = to;
+  bar.classList.add("has-pill"); const act = on.dataset.act, own = ["pgTab", "repTab"].includes(act), key = act + (own ? view : ""), was = tpLast && tpLast.key === key && tpLast.id !== on.dataset.id ? [...bar.querySelectorAll(":scope > button")].find(b => b.dataset.id === tpLast.id) : null, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let p = bar.querySelector(".tab-pill"); const fresh = !p; if (!p) { p = document.createElement("i"); p.className = "tab-pill"; p.setAttribute("aria-hidden", "true"); }
+  if (p.parentElement !== on) on.append(p); tpLast = {key, id: on.dataset.id}; if (!was || calm) return;
+  p.getAnimations().forEach(a => a.cancel()); p.animate([{transform: `translateX(${was.offsetLeft - on.offsetLeft}px)`}, {transform: "none"}], {duration: 520, easing: "cubic-bezier(.3,.9,.25,1)"});
+  if (fresh && !own) [...$("#view").children].filter(x => x !== bar && !x.matches(".banner")).slice(0, 8).forEach((x, i) => x.animate([{opacity: 0, transform: "translateY(14px)"}, {opacity: 1, transform: "none"}], {duration: 380, delay: i * 35, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards"}));
 }
-window.addEventListener("resize", () => tabPill()); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => tabPill());
-// Computers: side by side parts end level. If one side is much shorter, Bills fills it with what the bills add up to.
-function billTypes(room){
-  const by = {}; S.bills.filter(b => !isPaused(b, month)).forEach(b => { const n = catName(b.catId) || "Other"; by[n] = (by[n] || 0) + b.amount / freqN(b); });
-  const L = Object.entries(by).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), sum = r2(L.reduce((a, x) => a + x[1], 0)); if (L.length < 2) return null;
-  const n = Math.min(L.length, Math.max(5, Math.min(8, Math.floor((room - 134) / 34)))), show = L.length > n ? [...L.slice(0, n - 1), [`${L.length - n + 1} more`, L.slice(n - 1).reduce((a, x) => a + x[1], 0)]] : L, d = document.createElement("div"); d.className = "bt-fill";
-  d.innerHTML = pnSection(`Where bill money goes <span class="muted">· ${money(sum)}/mo</span>`) + `<div class="card"><div class="bxl">${show.map(([k, v]) => `<div class="bxr"><div class="bxr-n"><b>${esc(k)}</b><small>${Math.round(v / sum * 100)}%</small></div><u><i style="width:${v / sum * 100}%"></i></u><strong>${money(v)}</strong></div>`).join("")}</div><p class="note">That's ${money(sum * 12)} over a year.</p></div>`;
-  return d;
-}
+window.addEventListener("resize", () => tabPill());   // coming back from a phone-sized window
+// Computers: side by side parts end level. Equal boxes share one height; a long list shows its start and opens on tap.
+const pgOpen = new Set();
 function pgEven(){
-  const row = $("#view > .pg-row"); if (!row || !pgWide.matches) return; const C = [...row.children], H = () => C.map(c => c.offsetHeight); let h = H(), i = h[0] < h[1] ? 0 : 1, gap = Math.abs(h[0] - h[1]);
-  if (view === "bills" && gap > 210) { const f = billTypes(gap); if (f) { C[i].append(f); h = H(); i = h[0] < h[1] ? 0 : 1; gap = Math.abs(h[0] - h[1]); } }
-  if (gap < 2 || gap > 240) return; const boxes = [...C[i].querySelectorAll(".card")].filter(x => x.offsetHeight && !x.parentElement.closest(".card")); if (!boxes.length) return;
-  const last = boxes[boxes.length - 1], share = gap > 40 && view === "bills" ? Math.floor(gap / boxes.length) : 0; boxes.forEach(b => { const add = b === last ? gap - share * (boxes.length - 1) : share; if (add) b.style.minHeight = b.offsetHeight + add + "px"; });
+  if (!pgWide.matches) return;
+  document.querySelectorAll("#view > .pg-row").forEach(row => { const C = [...row.children];
+    if (row.classList.contains("pg-boxes")) { C.forEach((c, n) => { const i = c.querySelector(".pg-in"), k = view + n; if (pgOpen.has(k)) { i.classList.add("open"); row.classList.add("free"); } if (i.scrollHeight <= i.clientHeight + 4 && !pgOpen.has(k)) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn small pg-all"; b.textContent = pgOpen.has(k) ? "Show less" : "Show all"; b.dataset.act = "pgAll"; b.dataset.id = k; i.classList.add("long"); i.after(b); }); return; }
+    const h = C.map(c => c.offsetHeight), i = h[0] < h[1] ? 0 : 1, gap = Math.abs(h[0] - h[1]); if (gap < 2 || gap > 240) return;
+    const box = [...C[i].querySelectorAll(".card")].filter(x => x.offsetHeight && !x.parentElement.closest(".card")).pop(); if (box) box.style.minHeight = box.offsetHeight + gap + "px"; });
 }
+Object.assign(actions, { pgAll(k){ pgOpen.has(k) ? pgOpen.delete(k) : pgOpen.add(k); render(); } });
 // The lit icon follows you as you scroll
 function pgSpy(){
   const bar = $("#view > .pg-tabs"); if (bar) bar.classList.toggle("stuck", window.scrollY > 8 && bar.getBoundingClientRect().top <= 1);
@@ -16238,7 +16247,7 @@ document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
-{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); pgEven(); tabPill(); } catch(e) { console.error(e); } return out; }; }
+{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); pgEven(); pgSpy(); tabPill(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
 // Unlocking one device unlocks the others: the key rides inside the locked sync copy (never in backup files).
