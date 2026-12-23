@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qrOwZCQ/3rfoVIGDS4X8b117OkArW4g65tOmh7KmyVk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="3a7c0bd3a34e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x6UuLYwsVMlLiy6fNXVupffmvr/alwoxoFmlBK/Gm/w=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6632b8894946">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2889,6 +2889,17 @@ button.lp-row:hover{background:var(--hover)}
 .lp-hhero .hh-side > .label{margin-bottom:2px}
 .lp-hhero .hs-list{margin-top:10px}
 .lp-qbar{margin-bottom:12px}
+.lp-daycard{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;transition:border-color .15s,box-shadow .15s}
+.lp-daycard:has(#lpQIn:focus){border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.lp-daycard .lp-qbar,.lp-daycard .lp-qbar:focus-within{border:0;background:none;box-shadow:none;margin:0}
+.lp-dayrow{display:flex;align-items:center;padding:3px 6px;border-bottom:1px solid var(--line)}
+.lp-daybtn{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.lp-daybtn:hover{color:var(--ink);background:var(--accent-soft)}
+.lp-dayname{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:2px 9px;white-space:nowrap}
+@media (max-width:480px){.lp-dayname:has(.lp-dayback) span{display:none}}
+.lp-dayname b{font-size:16px;font-weight:600}
+.lp-dayname span{color:var(--muted);font-size:13.5px}
+.lp-dayback{border:0;background:none;color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;padding:10px 4px;cursor:pointer}
 .lp-qbar .qb-prev{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:13.5px;color:var(--muted)}
 .lp-qbar .qb-prev kbd{font-size:11px}
 .lp-qbar{grid-template-columns:auto minmax(0,1fr) auto auto}
@@ -13239,16 +13250,17 @@ function lpFavs(){ const n = {}, last = {}; Object.keys(LP().log).sort().slice(-
 function lifeFoodView(){
   const d = LP(), t = lpTargets(), tot = lpTotals(lpDay), es = lpEntries(lpDay), td = lpDay === todayISO();
   const favs = lpFavs(), dl = lpDayLabel(lpDay), qday = td ? "" : /^(Yesterday|Tomorrow)$/.test(dl) ? dl.toLowerCase() : shortDate(lpDay);
-  const quick = `<form class="qbar lp-qbar" id="lpQbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="lpQIn" placeholder="${qday ? `Add to ${qday}` : "Quick add"}: 2 eggs" aria-label="Quick add food${qday ? ` to ${qday}` : ""}"><kbd class="qb-key">↵</kbd>${lpLab("scan") ? `<button type="button" class="lp-scanbtn" data-act="lpScan" title="Scan a barcode" aria-label="Scan a barcode">${icon("barcode", "i")}<span>Scan</span></button>` : ""}<div class="qb-prev" id="lpQPrev"></div></form>
-    ${favs.length ? `<div class="qfav" aria-label="Foods you log often">${favs.map(f => `<button type="button" class="qfav-chip" data-act="lpFav" data-id="${esc(f.name)}" title="Log ${esc(f.name)}">${esc(f.name.replace(/,.*$/, ""))} <b>${kc(f.cal)}</b></button>`).join("")}</div>` : ""}`;
-  const nav = `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><b>${lpDayLabel(lpDay)}</b><button type="button" class="btn small" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button>${td ? "" : `<button type="button" class="btn small ghost" data-act="lpDayStep" data-id="0">Back to today</button>`}</div>`;
+  const quick = `<form class="qbar lp-qbar" id="lpQbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="lpQIn" placeholder="${qday ? `Add to ${qday}` : "Quick add"}: 2 eggs" aria-label="Quick add food${qday ? ` to ${qday}` : ""}"><kbd class="qb-key">↵</kbd>${lpLab("scan") ? `<button type="button" class="lp-scanbtn" data-act="lpScan" title="Scan a barcode" aria-label="Scan a barcode">${icon("barcode", "i")}<span>Scan</span></button>` : ""}<div class="qb-prev" id="lpQPrev"></div></form>`;
+  const chips = `${favs.length ? `<div class="qfav" aria-label="Foods you log often">${favs.map(f => `<button type="button" class="qfav-chip" data-act="lpFav" data-id="${esc(f.name)}" title="Log ${esc(f.name)}">${esc(f.name.replace(/,.*$/, ""))} <b>${kc(f.cal)}</b></button>`).join("")}</div>` : ""}`;
+  const wd = parseISO(lpDay).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"}), named = /^[A-Z][a-z]+$/.test(dl);
+  const nav = `<div class="lp-dayrow"><button type="button" class="lp-daybtn" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><div class="lp-dayname"><b>${named ? dl : wd}</b>${named ? `<span>${wd}</span>` : ""}${td ? "" : `<button type="button" class="lp-dayback" data-act="lpDayStep" data-id="0">Back to today</button>`}</div><button type="button" class="lp-daybtn" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button></div>`;
   const side = (t ? [["Protein", tot.p, t.p, "target"], ["Carbs", tot.c, t.c, "pie"], ["Fat", tot.f, t.f, "heart"]] : [["Protein", tot.p, 0, "target"], ["Carbs", tot.c, 0, "pie"], ["Fat", tot.f, 0, "heart"]])
     .map(([l, v, of, ic]) => lpHs("lpSetup", null, ic, l, of ? (v >= of ? (l === "Protein" ? "Goal reached ✓" : "At your target") : `${of - g1(v)}g to go`) : "No target yet", `${g1(v)}${of ? ` <small>/ ${of}g</small>` : "<small>g</small>"}`)).join("") + lpWaterHs(lpDay);
   const segs = LP_MEALS.map(([k, l]) => { const list = es.filter(e => (e.meal || "snack") === k), sub = list.reduce((a, e) => a + e.cal * (Number(e.qty) || 1), 0);
     return lpSeg(LP_MEAL_ICO[k], l, list.length ? `${list.length} item${list.length > 1 ? "s" : ""}${list.some(e => e.p) ? ` · ${g1(list.reduce((a, e) => a + (e.p || 0) * (Number(e.qty) || 1), 0))}g protein` : ""}` : `Nothing logged yet`, list.length ? `${kc(sub)} <small>cal</small>` : "",
       list.map(e => { const q = Number(e.qty) || 1; return lpTile({ico: LP_MEAL_ICO[k], name: esc(e.name), sub: [q !== 1 ? `${q} × ${esc(e.serving || "serving")}` : esc(e.serving || "1 serving"), e.p ? `${g1(e.p * q)}g protein` : ""].filter(Boolean).join(" · "), amt: kc(e.cal * q), small: "cal", btn: `<button class="btn small" data-act="lpEntryEdit" data-id="${esc(e.id)}">Change</button>`, act: "lpEntryEdit", id: e.id}); }).join(""),
       `<a href="#" data-act="lpAdd" data-id="${k}">+ Add to ${l.toLowerCase()}</a>`); }).join("");
-  return `${nav}${quick}${lpHero(lpDay, "Today's macros", side)}
+  return `<div class="lp-daycard">${nav}${quick}</div>${chips}${lpHero(lpDay, "Today's macros", side)}
     ${t ? "" : `<div class="banner" style="margin-top:14px"><span><b>No daily target yet.</b> Answer a few questions and Life works out your calories and protein. You can also type your own number.</span><button class="btn small primary" data-act="lpSetup">Set it up</button></div>`}
     ${pnSection("Meals", `<button type="button" class="btn small" data-act="lpAdd">+ Log food</button>`)}<div class="tl">${segs}</div>
     ${pnSection("Your week")}
