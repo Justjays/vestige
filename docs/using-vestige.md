@@ -16,7 +16,7 @@ Tap your initial to open **your menu**: profiles, your save file, Hide amounts, 
 Your money at a glance:
 
 - **In checking:** your checking balance and the bills due before your next payday. Tap **Update balance** whenever you check your bank app. With more than one account, **Check all accounts** lets you type every balance in one place.
-- **Quick add:** type something like `kroger 54.20` or `paycheck 1650` and press Enter. The buttons under it are your favorites, the places you buy from most: tap one to fill the box.
+- **Quick add:** type something like `kroger 54.20` or `paycheck 1650` and press Enter.
 - **At a glance:** savings, pending charges, your next bill, what your cards owe and what you've spent this month.
 - **Needs you:** things worth a look, like new bank transactions to review or a bill that's past due.
 - **Recent activity**, with a link to the full list.

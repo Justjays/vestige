@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QQ9SjPI0lOVmOF3urproOnmuz4iA2aAbEDbt6CW6ZFU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="75f7e43fb05d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-RGxzy0Fvws6JUQ4FR06GtHvu9Y18oKtZ3yGezTFmS6U=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="a4744a146006">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3293,6 +3293,7 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .ryf-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;--c:#9AA6F0}.ryf{display:flex;align-items:center;gap:14px;min-width:0;padding:13px 0;border-top:1px solid var(--line)}.ryf:nth-child(-n+2){border-top:0}.ryf .bcx-nm{flex:1}.ryf .bcx-nm b{font-size:14px;font-weight:500}.ryf .bcx-nm small{color:var(--muted)}.ryf strong{font-size:16px;text-align:right}
 @media (max-width:640px){ .ryf-card{grid-template-columns:minmax(0,1fr)}.ryf:nth-child(2){border-top:1px solid var(--line)}.rp-card .lpx-stats{gap:8px} }
 /* Icon tabs on top of every page */
+.home-hero + .qbar{margin:18px 0 0}
 .pg-tabs{margin-bottom:14px}#view > .pg-tabs + .gr-title{margin-top:0!important}
 #view > .pn-title:not(:has(a,.pn-tools)):has(+ .pn-section){display:none}
 .pg-row{display:grid;gap:0 18px;grid-template-columns:minmax(0,1fr)} .pg-col{min-width:0}
@@ -7266,7 +7267,8 @@ function homeV2(){
     ag("go", "budget", "Spent this month", budNow ? `of $${Math.round(budNow).toLocaleString("en-US")}` : "no budget set", money(spentNow)),
   ].filter(Boolean).join("");
   const sideHTML = `<div class="hh-side"><div class="label">At a glance</div><div class="ag-list">${rows}</div></div>`;
-  return `<div class="card nw-hero home-hero"><div class="hh-main">
+  const wide = homeWide.matches;
+  return `${wide ? "" : quickBarHTML()}<div class="card nw-hero home-hero"><div class="hh-main">
       <div class="label">In checking</div>
       ${sts ? `<button type="button" class="nw-big hero-bal ${sts.bal < 0 ? "neg" : ""}" data-act="setAcct" data-id="checking" title="Update your checking balance">${money(bal)}</button>${afterPend !== null ? `<div class="hero-after">(${money(afterPend)} after ${money(Math.abs(chkPend))} pending)</div>` : sts && inBal ? `<div class="hero-after">(${money(chkPend)} pending, already taken out by your bank)</div>` : sts && chkPend ? `<div class="hero-after">(${chkPend < 0 ? "+" : ""}${money(Math.abs(chkPend))} pending)</div>` : ""}
       <div class="hero-upd"><a href="#" class="${balStale() ? "stale" : ""}" data-act="setAcct" data-id="checking">Update balance</a>${S.acctBal && S.acctBal.checking ? `<span class="${balStale() ? "stale" : ""}">${balStale() ? "last updated " : "updated "}${balAge(S.acctBal.checking.at)}</span>` : ""}${openAccts().length > 1 ? `<a href="#" data-act="checkIn">Check all accounts</a>` : ""}</div>` : `<div class="nw-big">—</div>`}
@@ -7274,7 +7276,7 @@ function homeV2(){
       ${sts ? `<div class="ps-bar nw-bar"><i class="ps-bills" style="width:${share}%"></i><i class="ps-free" style="width:${100 - share}%"></i></div>
       <div class="nw-legend"><span><i class="ps-bills"></i>Bills before payday <b>${money(due)}</b></span><span><i class="ps-free"></i>Free to spend <b>${money(free)}</b></span></div>` : `<div class="nw-sub"><a href="#" data-act="setAcct" data-id="checking">Enter my balance</a></div>`}
     </div>${sideHTML}
-    </div>
+    </div>${wide ? quickBarHTML() : ""}
     ${sts ? `<div class="nw-list" style="margin-top:14px">
       <details class="drow"><summary><div class="d-name"><b>Bills before payday</b><span class="d-meta">${sts.count ? `${sts.count} bill${sts.count === 1 ? "" : "s"}` : "none"}${sts.pastCount ? ` · ${sts.pastCount} past due` : ""}</span></div><div class="d-amt">${money(due)}</div></summary>
         <div class="d-body"><div class="nw-tx">${billRows}</div><div class="d-acts"><button class="btn small primary" data-act="go" data-id="bills">Open Bills</button></div></div></details>
@@ -7317,7 +7319,7 @@ dashboard(){
   const noMoney = ACTIVE === "me" && !PREVIEW && moneyUnset() && !S.homeStartOff;
   const recent = [...monthTx(ym)].filter(x => !x.hidden).sort((a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a.created || 0)).slice(0, 6 - pendNow.length);
   return (PREVIEW ? `<div class="banner demo"><span><b>Previewing sample data.</b> Your own data is safe and hidden. Changes here aren't saved.</span><button class="btn small primary" data-act="previewToggle">Back to my data</button></div>` : S.demo ? `<div class="banner demo"><span><b>You're exploring sample data.</b> Click around and try anything. Nothing here is real, and nothing is saved to a file.</span><button class="btn small primary" data-act="clearDemo">Start with my own money</button></div>` : "") + "" + safetyBanners() + (noMoney ? "" : payTypeCard())
-  + briefStrip() + (noMoney ? "" : quickBarHTML()) + (noMoney ? homeStartHTML() : homeV2()) + homeTimeline() + (noMoney ? "" : `
+  + briefStrip() + (noMoney ? homeStartHTML() : homeV2()) + homeTimeline() + (noMoney ? "" : `
     ${pnSection("Spending and activity")}
   <div class="grid g2">
     <div class="card sa-card"><h2>Where it's going <span class="muted small-h">${monthLabel(ym, {month: "long"})}</span></h2>
@@ -7908,15 +7910,9 @@ function quickCommit(p){
   toast(`${p.kind === "income" ? "Deposit" : "Payment"} added: ${p.desc} ${money(p.amount)}${nb !== null ? ` · ${ACCTS[t.acct]} ${isCard(t.acct) ? "owed " + money(-nb) : money(nb)}` : ""}`, () => { S.transactions = S.transactions.filter(y => y !== t); save(); });
   return true;
 }
-const quickBarHTML = () => `<form class="qbar" id="qbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="qbarIn" placeholder="Quick add: walmart 63.40 yesterday" aria-label="Quick add a transaction"><kbd class="qb-key">/</kbd><div class="qb-prev" id="qbarPrev">${quickPreview(null)}</div></form>${qfavHTML()}`;
-// Labs (agenda 6A): one-tap favorites under Quick add. A tap fills the box; Enter (or Add) saves, so nothing is added by accident.
-function qfavList(){
-  const from = addDays(todayISO(), -90), by = {};
-  S.transactions.filter(t => t.type !== "income" && !t.hidden && !yearOnly(t) && t.date >= from && t.desc).forEach(t => { const k = placeKey(t.desc); if (!k) return; const o = by[k] || (by[k] = {n: 0, last: t}); o.n++; if (t.date >= o.last.date) o.last = t; });
-  return Object.values(by).filter(o => o.n >= 2).sort((a, b) => b.n - a.n || b.last.date.localeCompare(a.last.date)).slice(0, 5).map(o => ({name: prettyName(o.last.desc) || o.last.desc, amount: o.last.amount}));
-}
-const qfavHTML = () => { const L = qfavList(); return L.length ? `<div class="qfav" aria-label="Quick-add favorites">${L.map(f => `<button type="button" class="qfav-chip" data-act="qfavFill" data-id="${esc(f.name.replace(/[\d.]+$/, "").trim())} ${f.amount.toFixed(2)}">${esc(f.name)} <b>${money(f.amount)}</b></button>`).join("")}</div>` : ""; };
-Object.assign(actions, { qfavFill(v){ const el = $("#qbarIn"); if (!el) return; el.value = v; el.dispatchEvent(new Event("input")); el.focus(); el.setSelectionRange(v.length, v.length); } });
+const quickBarHTML = () => `<form class="qbar" id="qbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="qbarIn" placeholder="Quick add: walmart 63.40 yesterday" aria-label="Quick add a transaction"><kbd class="qb-key">/</kbd><div class="qb-prev" id="qbarPrev">${quickPreview(null)}</div></form>`;
+// On computers Quick add sits under the In checking card; on phones it stays above it (the phone design is locked).
+const homeWide = matchMedia("(min-width:861px)"); homeWide.addEventListener("change", () => { const q = $("#qbar"), h = $(".home-hero"); if (q && h) homeWide.matches ? h.after(q) : h.before(q); });
 // Home Screen shortcut (manifest "Quick add"): open straight to Quick add
 try { if (new URLSearchParams(location.search).has("quick")) { history.replaceState(null, "", location.pathname); setTimeout(() => { if (needsSetup && needsSetup()) return; view = "dashboard"; render(); const el = $("#qbarIn"); if (el) { el.focus(); el.scrollIntoView({block: "center"}); } }, 300); } } catch(e) {}
 function bindQuickBar(){
@@ -8945,7 +8941,6 @@ const LAB_FEATURES = [
   ["taxtags", "Tax-time tags", "Tag medical, charity, child care and other tax-related purchases, see totals and export them."],
   ["billsux", "Bills, cleaned up", "The Bills tab you know with a cleaner look: calmer buttons, status at a glance, tidier summary."],
   ["bypay", "By paycheck", "Each paycheck in one simple list: what's coming in, the bills it pays, and what's left."],
-  ["qfav", "Quick-add favorites", "One-tap buttons under Quick add for the things you buy most. A tap fills the box; press Enter to save."],
   ["costme", "Cost to be me", "What a month of your life costs, in dollars and in hours of work or paychecks."],
   ["swipe", "Swipe review", "Sort recent purchases one at a time into Needs, Wants or Savings &amp; debt, and see your split against 50/30/20."],
   ["cushion", "Days of cushion", "How many days your checking (and savings) would last at your usual spending, and whether it reaches payday."],
@@ -8966,13 +8961,13 @@ const LAB_SALARY_DESC = {};
 // Archived Dec 3, 2026 (Labs reset). Their code and anything you entered in them stay put; they're just not in Labs.
 // Graduated Dec 7 (1.5): Quick-add favorites -> Today; Balance check-in -> Today and Accounts (checkIn); Something looks off, Days of cushion, Cost to be me -> Reports; Year-to-date pay -> Plan -> Paychecks.
 // Shelved Dec 7 (Jay, to revisit later): whsteady, split, swipe, billsux. Their code and saved data stay.
-const LAB_ARCHIVED = ["pto", "side", "taxtags", "nws", "ins", "wish", "subs", "gifts", "kidc", "car", "settle", "credit", "cards", "saved", "insure", "loan", "accts", "run", "ret", "inv", "grow", "home", "whsteady", "split", "swipe", "billsux", "qfav", "hikes", "costme", "cushion", "balcheck", "ytd"];
+const LAB_ARCHIVED = ["pto", "side", "taxtags", "nws", "ins", "wish", "subs", "gifts", "kidc", "car", "settle", "credit", "cards", "saved", "insure", "loan", "accts", "run", "ret", "inv", "grow", "home", "whsteady", "split", "swipe", "billsux", "hikes", "costme", "cushion", "balcheck", "ytd"];
 // Graduated Dec 8 (Vestige 1.8): these left Labs and are always on. Hourly-only ones still hide on salary.
 const LAB_GRAD = ["back"];   // Dec 8 (1.8.3): Was I paid right?, Paystub details, Pick up a shift? and Lean-paycheck plan went back to Labs
 // Cut for the public release (Dec 8, Vestige 1.9): never live, whatever an old save file says. Their data stays in the file.
 const LAB_CUT = ["tax", "paid", "stub", "shift", "lean"];
 const labLive = k => LAB_CUT.includes(k) ? false : LAB_GRAD.includes(k) ? !(isSalary() && LAB_HOURLY_ONLY.includes(k)) : !!(LB().on && LB().on[k]) && !LAB_ARCHIVED.includes(k);
-const LAB_VIEWS = {qfav: () => { const L = qfavList(); return `<div class="card"><h2>Your favorites</h2>${L.length ? `<p class="note" style="margin-top:0">These show under Quick add on Today, picked from what you bought most in the last 90 days:</p>${qfavHTML()}` : `<div class="empty">Once you've bought something at the same place a couple of times, it shows up here.</div>`}<p class="note small" style="margin:10px 0 0">Tip: on Android, and on computers with Vestige installed, press and hold (or right-click) the Vestige icon and choose <b>Quick add</b> to open straight to it. iPhone doesn\'t offer this for web apps yet; press <b>/</b> or tap the box on Today instead.</p></div>`; }, costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
+const LAB_VIEWS = {costme: () => labCostMe(), swipe: () => labSwipe(), cushion: () => labCushion(), balcheck: () => labBalCheck(), hikes: () => labHikes(), lean: () => labLean(), whsteady: () => labWhSteady(), sync: () => labSync(), paid: () => labPaid(), shift: () => labShift(), nws: () => labNws(), split: () => labSplit(), ins: () => labIns(), ytd: () => labYtd(), ret: () => labRet(), credit: () => labCredit(), health: () => labHealth(), wish: () => labWish(), tax: () => labTax(), bypay: () => labByPay(), billsux: () => labBillsUx(), stub: () => labStub(), pto: () => labPto(), side: () => labSide(), inv: () => labInv(), grow: () => labGrow(), cards: () => labCards(), run: () => labRun(), insure: () => labInsure(), car: () => labCar(), home: () => labHome(), loan: () => labLoan(), settle: () => labSettle(), back: () => labBack(), gifts: () => labGifts(), kidc: () => labKids(), subs: () => labSubs(), saved: () => labSaved(), due: () => labDue(), taxtags: () => labTaxTags(), accts: () => labAccts()};
 let labTab = "back";
 
 // ---- Needs / Wants / Savings ----
