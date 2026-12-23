@@ -71,7 +71,7 @@ CHECKS = {
     S.goals = []; view = 'goals'; render(); const bare = !cl('slide') && !names('#subnavP') && /Bills/.test(names('#subnavM'));
     return [a === 'You,Today,Eat,Recipes,Habits,Body,Meds,Trends' && h && eat === 'lifefood,Eat' && back && ppl && mon && bl && stay && bare, {a, h, eat, back, ppl, mon, bl, stay, bare}]; })()""",
   "Swiping the icon row goes through every area and back around, and the page stays put": """(() => {
-    const row = () => [...document.querySelectorAll('#subnavM .sn-tab')].map(b => b.dataset.id).join(), seen = []; actions.go('bills'); for (let i = 0; i < 5; i++) { secStep(1); seen.push(row()); } const stay = view === 'bills', around = secSee === 'Money' && document.querySelector('#snDots .on').dataset.id === 'Money';
+    const row = () => [...document.querySelectorAll('#subnavM .sn-tab')].map(b => b.dataset.id).join(), seen = []; actions.go('bills'); for (let i = 0; i < 5; i++) { secStep(1); seen.push(row()); } const stay = view === 'bills', around = secSee === 'Money' && document.querySelector('#pgName').textContent === 'Money';
     secStep(-1); const back = row() === 'dashboard,plans,rewind'; secStep(-1); document.querySelector('#subnavM [data-id="career"]').click(); const pick = view === 'career' && !document.body.classList.contains('sec-up') && !document.querySelector('.tab-more'), all = seen.join() === 'household,garage,vault,lifetoday,health,people,career,learn,play,dashboard,plans,rewind,budget,bills,transactions,goals,networth,reports';
     return [stay && around && back && pick && all, {seen, stay, around, back, pick}]; })()""",
   "Plus button: the same labeled choices everywhere, and each opens the right thing": """(() => {
