@@ -4,6 +4,21 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.64 — Dec 23, 2026 · A bigger People page, clearer charts and icons on every page
+- People is one page with four new parts. Circle shows how long it's been since you talked with each person. Year lays out 12 months of birthdays and dates with what they cost in gifts. Gifts keeps ideas, budgets and what's bought, holidays included. Visits keeps what to bring, cook, buy and get ready, can use saved recipes, and shows on the Plans calendar.
+- Budget: Your month's plan uses rows with bars. An opened category shows where the money went and month-by-month columns.
+- Goals: opened debts show how much of each payment comes off the balance, and what you'll still owe each year.
+- Bills has a new look to try, with a switch at the top to go back to the current one. The data doesn't change.
+- Reports uses rows and bars on every tab, with less text. Usual amounts skip months with nothing logged.
+- Transactions follows the account you pick at the top.
+- Home starts with In checking, then Quick add on computers. The quick transaction buttons under it were removed.
+- Every page has icons at the top that take you down to that part. They stay on screen as you scroll, and the page fades out under them.
+- On computers, short parts sit side by side and end level.
+- On phones there is one row of icons, all the same size, that swipes between Home, Money, House, You and Growth. The plus button opens a labeled menu, and More left the bottom bar.
+- Eat, on phones: the four food tiles sit two by two.
+- Recipes has one add button next to search, for pasting a link or typing one in.
+- Settings is one page of rows that show what each thing is set to and open in place. Rules are under Import, safety copies are inside Backup, and Start over is now Erase all data. On phones, the round button opens Settings.
+
 ## 0.9.63 — Dec 22, 2026 · Goal rings, a new font and a cleaner look
 - Savings goals and sinking funds are cards with two rings: everything saved, and this month's share. Tapping one opens your pace, what you've added over six months, and the buttons.
 - Add a goal is an empty ring after your goals, with three plain-word choices and the ready-made goals. Skip this month is a small link. Delete is inside Edit.

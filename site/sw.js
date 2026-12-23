@@ -1,5 +1,5 @@
 // Vestige offline support: keeps a copy of the app so it opens without internet.
-const CACHE = "vestige-0-9-63-b5092";
+const CACHE = "vestige-0-9-64-b5093";
 const FILES = ["./", "foods-usda.json", "manifest.webmanifest", "icon-192.png", "favicon.ico", "icon-512.png", "icon-maskable-512.png", "icon-life-192.png", "apple-touch-icon.png", "zxing_reader.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "vestige-push-key").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
