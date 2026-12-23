@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bNybqR6QAraMdXZgLEh7HoI+c5EWhLKUZT6KQy3jfyc=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="46d3b1a42a3a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-qrOwZCQ/3rfoVIGDS4X8b117OkArW4g65tOmh7KmyVk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="3a7c0bd3a34e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13238,8 +13238,8 @@ function lpFavs(){ const n = {}, last = {}; Object.keys(LP().log).sort().slice(-
   return Object.keys(n).filter(k => n[k] > 1).sort((a, b) => n[b] - n[a]).slice(0, 8).map(k => last[k]); }
 function lifeFoodView(){
   const d = LP(), t = lpTargets(), tot = lpTotals(lpDay), es = lpEntries(lpDay), td = lpDay === todayISO();
-  const favs = lpFavs();
-  const quick = `<form class="qbar lp-qbar" id="lpQbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="lpQIn" placeholder="Quick add: 2 eggs" aria-label="Quick add food"><kbd class="qb-key">↵</kbd>${lpLab("scan") ? `<button type="button" class="lp-scanbtn" data-act="lpScan" title="Scan a barcode" aria-label="Scan a barcode">${icon("barcode", "i")}<span>Scan</span></button>` : ""}<div class="qb-prev" id="lpQPrev"></div></form>
+  const favs = lpFavs(), dl = lpDayLabel(lpDay), qday = td ? "" : /^(Yesterday|Tomorrow)$/.test(dl) ? dl.toLowerCase() : shortDate(lpDay);
+  const quick = `<form class="qbar lp-qbar" id="lpQbar" autocomplete="off"><span class="qb-ico">⚡</span><input id="lpQIn" placeholder="${qday ? `Add to ${qday}` : "Quick add"}: 2 eggs" aria-label="Quick add food${qday ? ` to ${qday}` : ""}"><kbd class="qb-key">↵</kbd>${lpLab("scan") ? `<button type="button" class="lp-scanbtn" data-act="lpScan" title="Scan a barcode" aria-label="Scan a barcode">${icon("barcode", "i")}<span>Scan</span></button>` : ""}<div class="qb-prev" id="lpQPrev"></div></form>
     ${favs.length ? `<div class="qfav" aria-label="Foods you log often">${favs.map(f => `<button type="button" class="qfav-chip" data-act="lpFav" data-id="${esc(f.name)}" title="Log ${esc(f.name)}">${esc(f.name.replace(/,.*$/, ""))} <b>${kc(f.cal)}</b></button>`).join("")}</div>` : ""}`;
   const nav = `<div class="lp-daynav"><button type="button" class="btn small" data-act="lpDayStep" data-id="-1" aria-label="Previous day">‹</button><b>${lpDayLabel(lpDay)}</b><button type="button" class="btn small" data-act="lpDayStep" data-id="1" aria-label="Next day">›</button>${td ? "" : `<button type="button" class="btn small ghost" data-act="lpDayStep" data-id="0">Back to today</button>`}</div>`;
   const side = (t ? [["Protein", tot.p, t.p, "target"], ["Carbs", tot.c, t.c, "pie"], ["Fat", tot.f, t.f, "heart"]] : [["Protein", tot.p, 0, "target"], ["Carbs", tot.c, 0, "pie"], ["Fat", tot.f, 0, "heart"]])
@@ -13248,7 +13248,7 @@ function lifeFoodView(){
     return lpSeg(LP_MEAL_ICO[k], l, list.length ? `${list.length} item${list.length > 1 ? "s" : ""}${list.some(e => e.p) ? ` · ${g1(list.reduce((a, e) => a + (e.p || 0) * (Number(e.qty) || 1), 0))}g protein` : ""}` : `Nothing logged yet`, list.length ? `${kc(sub)} <small>cal</small>` : "",
       list.map(e => { const q = Number(e.qty) || 1; return lpTile({ico: LP_MEAL_ICO[k], name: esc(e.name), sub: [q !== 1 ? `${q} × ${esc(e.serving || "serving")}` : esc(e.serving || "1 serving"), e.p ? `${g1(e.p * q)}g protein` : ""].filter(Boolean).join(" · "), amt: kc(e.cal * q), small: "cal", btn: `<button class="btn small" data-act="lpEntryEdit" data-id="${esc(e.id)}">Change</button>`, act: "lpEntryEdit", id: e.id}); }).join(""),
       `<a href="#" data-act="lpAdd" data-id="${k}">+ Add to ${l.toLowerCase()}</a>`); }).join("");
-  return `${quick}${nav}${lpHero(lpDay, "Today's macros", side)}
+  return `${nav}${quick}${lpHero(lpDay, "Today's macros", side)}
     ${t ? "" : `<div class="banner" style="margin-top:14px"><span><b>No daily target yet.</b> Answer a few questions and Life works out your calories and protein. You can also type your own number.</span><button class="btn small primary" data-act="lpSetup">Set it up</button></div>`}
     ${pnSection("Meals", `<button type="button" class="btn small" data-act="lpAdd">+ Log food</button>`)}<div class="tl">${segs}</div>
     ${pnSection("Your week")}
