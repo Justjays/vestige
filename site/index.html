@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Y4mJxgPAAhGrUI0aEraobHxwFRkaUWVrb5QAx9dVH30=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="3fc5bae2da3f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bp9Xunvscan7tjuAsgJ+4uw68scknTKlar/PtiOJPeU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="144a9b449d34">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3243,18 +3243,31 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 :root[data-accent=vestige] .bpx-bills{--c:#FF8FA3}:root[data-accent=vestige] .bpx-every{--c:#E8C468}:root[data-accent=vestige] .bpx-goals{--c:#9AA6F0}:root[data-accent=vestige] .bpx-free{--c:#4FB8A4}
 .bcx.bpx-free.over{--c:var(--bad)!important}
 .bpx > summary::after{top:36px}.bpx > summary .bcx-nm small{color:var(--muted)}.bpx .late{color:var(--bad);font-weight:600}
-.bpt-h{display:flex;justify-content:space-between;gap:12px;font-size:14px}.bpt-h span{color:var(--muted)}
-.bpt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bpt{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
-.bpt .bcx-nm{flex:1}.bpt .bcx-nm b{font-size:14.5px;font-weight:600}.bpt .bcx-nm small{color:var(--muted)}.bpt strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.bpt.late{--c:var(--bad)}.bpt.soon{--c:var(--warn)}.bpt.grace{--c:#9AA6F0}.bpt.paid{--c:var(--good)}.bpt:is(.late,.soon,.grace,.paid) .bcx-nm small{color:var(--c)}.bpt.paid strong{color:var(--muted)}
 .bpt-paid > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;position:relative;padding:12px 40px 12px 16px;border:1px solid var(--line);border-radius:16px;font-size:14px}
 .bpt-paid > summary::-webkit-details-marker{display:none}.bpt-paid > summary i{font-style:normal;color:var(--good)}.bpt-paid > summary b{flex:1;font-weight:600}.bpt-paid > summary span{color:var(--muted)}
 .bpt-paid > summary::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg)}.bpt-paid[open] > summary::after{transform:translateY(-30%) rotate(225deg)}
-.bpt-paid[open] > .bpt-grid{margin-top:10px}.bpt-done{color:var(--good)}
-.bps-box{display:flex;flex-direction:column;gap:11px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
-.bps{display:flex;align-items:center;gap:10px;font-size:14.5px}.bps i{width:9px;height:9px;border-radius:50%;background:var(--c)}.bps span{flex:1}.bps b{font-variant-numeric:tabular-nums;font-weight:600}.bps.tot{border-top:1px solid var(--line);padding-top:11px;font-weight:700}.bps .neg{color:var(--bad)}
-@media (max-width:640px){ .bpt-grid{grid-template-columns:minmax(0,1fr)} }
+.bpt-paid[open] > .bxl{margin-top:8px}.bpt-done{color:var(--good)}
+/* What opens under a Budget row: thin bars, small month columns, and one slim line of settings */
+.bcx > .d-body{padding:16px 50px 16px 72px!important;gap:14px!important}
+.bxh{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:12.5px;font-weight:500;color:var(--muted)}.bxn{margin:0;font-size:13.5px;color:var(--muted)}.bxn.bpt-done{color:var(--good)}
+.bx2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}.bx2.one{grid-template-columns:minmax(0,1fr)}.bx2 .bxh{margin-bottom:8px}
+.bxr{display:grid;grid-template-columns:minmax(0,1fr) 27% 78px;gap:14px;align-items:center;min-height:34px;font-size:14px}
+.bxr-n{display:flex;align-items:baseline;gap:8px;min-width:0}.bxr-n b{font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bxr-n small{flex:none;font-size:12.5px;color:var(--faint);white-space:nowrap}
+.bxr u{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden;text-decoration:none}.bxr u i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.bxr strong{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.bxr.rest u i{opacity:.45}.bxr.rest b{color:var(--muted)}
+.bxr.late{--c:var(--bad)}.bxr.soon{--c:var(--warn)}.bxr.grace{--c:#9AA6F0}.bxr.paid{--c:var(--good)}.bxr:is(.late,.soon,.grace) small{color:var(--c);font-weight:500}.bxr.paid :is(b,strong){color:var(--muted)}
+.bxl .bxr{grid-template-columns:minmax(140px,1.1fr) 2fr minmax(110px,auto)}.bpx .bxt{padding-top:0;border-top:0}.bpx .bxs{padding:2px 0}
+.bxm-p{position:relative;display:flex;align-items:flex-end;gap:12px;height:104px}.bxm-p i{flex:1;max-width:52px;margin:0 auto;border-radius:7px 7px 3px 3px;background:color-mix(in srgb,var(--c) 38%,transparent)}.bxm-p i.on{background:var(--c)}
+.bxm-p hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:1.5px dashed var(--faint);opacity:.75}
+.bxm-l{display:flex;gap:12px;margin-top:6px;font-size:12px;color:var(--muted)}.bxm-l span{flex:1;text-align:center}.bxm-l .on{color:var(--ink);font-weight:600}
+.bxt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.bxp{display:inline-flex;align-items:center;gap:8px;height:38px;margin:0;padding:0 13px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer;box-sizing:border-box}
+.bxp em{font-style:normal;color:var(--muted);font-weight:400}.bxp:hover,.bxp:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.bxp input:not([type=checkbox]){width:76px!important;min-height:0!important;height:30px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
+.bxp .sw{width:32px;height:20px}.bxp .sw i::after{width:16px;height:16px}.bxp .sw input:checked + i::after{transform:translateX(12px)}
+.bxo{display:flex;align-items:center;gap:8px}.bxo > summary{list-style:none}.bxo > summary::-webkit-details-marker{display:none}.bxo > div{display:flex;flex-wrap:wrap;gap:8px}
+.bxs{margin-left:auto;padding:9px 0;border:0;background:none;color:var(--accent);font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+@media (max-width:640px){ .bcx > .d-body{padding:14px!important}.bx2{grid-template-columns:minmax(0,1fr);gap:18px}.bxr,.bxl .bxr{grid-template-columns:minmax(0,1fr) 25% 76px;gap:12px}.bxr-n{flex-direction:column;gap:1px;padding:5px 0}.bxr-n b,.bxr-n small{max-width:100%}.bxt{gap:7px}.bxt .bxp{height:42px;padding:0 10px;gap:7px}.bxp input:not([type=checkbox]){width:66px!important;font-size:16px!important}.bxo{flex-wrap:wrap} }
 /* 0.9.36: Budget categories as slim rows */
 .bcx-list{border-radius:20px}
 .bcx.c-good{--c:var(--good)}.bcx.c-warn{--c:var(--warn)}.bcx.c-bad{--c:var(--bad)}.bcx.c-idle{--c:var(--faint)}
@@ -6519,6 +6532,19 @@ budget(){
   BF.late.forEach(o => { const k = o.ref && o.ref.catId; if (k) (lateBy[k] = lateBy[k] || []).push(o); });
   BF.near.forEach(o => { const k = o.ref && o.ref.catId; if (k) (nearBy[k] = nearBy[k] || []).push(o); });
   const dueIn = o => { const n = daysBetween(todayISO(), o.date); return n <= 0 ? "due today" : `due in ${n} day${n === 1 ? "" : "s"}`; };
+  // one line of what opens under a row: name, thin bar, amount
+  const barRow = (name, v, max, sub, tone) => `<div class="bxr ${tone || ""}"><div class="bxr-n"><b title="${esc(name)}">${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}</div><u><i style="width:${max > 0 ? Math.max(1, Math.min(100, v / max * 100)) : 0}%"></i></u><strong>${money(v)}</strong></div>`;
+  // recent months for the small columns, from the first month with anything in it (six at most)
+  const recent = [-5, -4, -3, -2, -1, 0].map(k => addMonths(month, k)).map(ym => ({ym, by: totals(ym).byCat, any: monthTx(ym).length > 0})), first = recent.findIndex(m => m.any), hist = first < 0 ? [] : recent.slice(first);
+  const catInside = (c, sp, a) => {
+    const places = {}; let count = 0;
+    monthTx(month).forEach(t => { if (t.type === "income" || t.catId !== c.id) return; count++; const k = prettyName(t.desc || "—"), g = places[k] = places[k] || {v: 0, n: 0, d: t.date}; g.v = r2(g.v + t.amount); g.n++; if (t.date > g.d) g.d = t.date; });
+    const top = Object.entries(places).sort((x, y) => y[1].v - x[1].v), show = top.length > 5 ? top.slice(0, 4) : top, rest = top.slice(show.length), max = top.length ? top[0][1].v : 0;
+    const went = top.length ? show.map(([k, g]) => barRow(k, g.v, max, g.n > 1 ? `${g.n} times` : shortDate(g.d))).join("") + (rest.length ? barRow(`${rest.length} other places`, r2(rest.reduce((x, y) => x + y[1].v, 0)), max, "", "rest") : "") : `<p class="bxn">Nothing spent in ${mName} yet.</p>`;
+    const vals = hist.map(m => Math.max(0, m.by[c.id] || 0)), lim = c.budget || 0, hi = Math.max(lim, ...vals, 1) * 1.08;
+    const months = hist.length > 1 && vals.some(v => v > 0) ? `<div><p class="bxh">Month by month${lim ? `<span>limit ${moneyShort(lim)}</span>` : ""}</p><div class="bxm" role="img" aria-label="${hist.map((m, i) => `${monthLabel(m.ym, {month: "long"})} ${money(vals[i])}`).join(", ")}"><div class="bxm-p">${lim ? `<hr style="bottom:${lim / hi * 100}%">` : ""}${hist.map((m, i) => `<i class="${m.ym === month ? "on" : ""}" style="height:${vals[i] / hi * 100}%" title="${monthLabel(m.ym, {month: "long"})}: ${money(vals[i])}"></i>`).join("")}</div><div class="bxm-l">${hist.map(m => `<span class="${m.ym === month ? "on" : ""}">${monthLabel(m.ym, {month: "short"})}</span>`).join("")}</div></div></div>` : "";
+    return {count, html: `<div class="bx2 ${months ? "" : "one"}"><div><p class="bxh">Where it went</p>${went}</div>${months}</div>`};
+  };
   // one list of categories, grouped like Bills; click a row to open its settings
   const row = c => {
     const sp = F.byCat[c.id] || 0, cr = catCarry(c, month), a = catAvail(c, month), r = r2(a - sp), p = a > 0 ? sp / a : (sp ? 2 : 0), lines = c.items && c.items.length;
@@ -6536,6 +6562,7 @@ budget(){
       : !sp ? ["quiet", "Nothing spent yet"] : ["ok", "On track"];
     const tone = st[0] === "late" || st[0] === "over" ? "late" : st[0] === "soon" ? "soon" : "";
     const cx = {late: "bad", over: "bad", soon: "warn", full: "warn", ok: "good", quiet: "idle", none: "idle"}[st[0]] || "idle";
+    const inside = catInside(c, sp, a);
     return `<details class="drow bc-drow bcx c-${cx} ${a && r < 0 ? "over" : ""}" data-cat="${esc(c.id)}" data-tone="${tone}" ${budOpen.has(c.id) ? "open" : ""}>
       <summary>
         <span class="bcx-ic" aria-hidden="true">${icon(iconFor(c.name), "i")}</span>
@@ -6544,22 +6571,14 @@ budget(){
         <div class="bcx-amt ${a && r < 0 ? "neg" : ""}"><b>${a ? money(Math.abs(r)) : money(sp)}</b><small>${a ? (r < 0 ? "over" : "left") : "spent"}</small></div>
       </summary>
       <div class="d-body">
-        <div class="d-facts">
-          <div><span>Spent in ${mName}</span>${money(sp)}</div>
-          <div><span>Limit</span>${a ? money(a) : "None"}</div>
-          <div><span>${a && r < 0 ? "Over by" : "Left"}</span><em class="${a && r < 0 ? "neg" : ""}">${a ? money(Math.abs(r)) : "—"}</em></div>
-          ${c.rollover ? `<div><span>Rolled in</span><em class="${cr < 0 ? "neg" : ""}">${cr ? `${cr > 0 ? "+" : "−"}${money(Math.abs(cr))}` : "Nothing yet"}</em></div>` : ""}
-        </div>
+        ${inside.html}
         ${lines ? `<div class="bc-lines">${c.items.map(x => `<span><i>${esc(x.name)}</i><b>${money(x.amount)}</b></span>`).join("")}</div>` : ""}
-        <div class="bc-ctrls">
-          ${lines ? `<span class="bc-limit"><span>Monthly limit</span><b>${money(c.budget || 0)}</b></span><button class="btn small" data-act="catLines" data-id="${esc(c.id)}">Edit lines</button>`
-            : `<label class="bc-limit"><span>Monthly limit</span><input class="inline-input" data-budget="${esc(c.id)}" inputmode="decimal" value="${esc(c.budget ? c.budget.toFixed(2) : "")}" placeholder="0.00"></label><button class="btn small" data-act="catLines" data-id="${esc(c.id)}">Break it down</button>`}
-          <label class="check bc-roll" title="Carry what's left (or what you overspent) into next month"><input type="checkbox" data-roll="${esc(c.id)}" ${c.rollover ? "checked" : ""}> Roll over</label>
-        </div>
-        <div class="d-acts">
-          <button class="btn small primary" data-act="catTx" data-id="${esc(c.id)}">See transactions</button>
-          <button class="btn small" data-act="renameCat" data-id="${esc(c.id)}">Rename</button>
-          <button class="btn small ghost bc-del" data-act="delCat" data-id="${esc(c.id)}">Delete</button>
+        <div class="bxt">
+          ${lines ? `<button class="bxp" data-act="catLines" data-id="${esc(c.id)}"><em>Limit</em>${money(c.budget || 0)}</button>`
+            : `<label class="bxp"><em>Limit $</em><input data-budget="${esc(c.id)}" inputmode="decimal" value="${esc(c.budget ? c.budget.toFixed(2) : "")}" placeholder="0.00" aria-label="Monthly limit for ${esc(c.name)}"></label>`}
+          <label class="bxp" title="Carry what's left (or what you overspent) into next month"><em>Roll over</em><span class="sw"><input type="checkbox" data-roll="${esc(c.id)}" ${c.rollover ? "checked" : ""}><i></i></span></label>
+          <details class="bxo"><summary class="bxp" aria-label="More for ${esc(c.name)}">⋯</summary><div><button class="btn small" data-act="catLines" data-id="${esc(c.id)}">${lines ? "Edit lines" : "Break it down"}</button><button class="btn small" data-act="renameCat" data-id="${esc(c.id)}">Rename</button><button class="btn small ghost bc-del" data-act="delCat" data-id="${esc(c.id)}">Delete</button></div></details>
+          ${inside.count ? `<button class="bxs" data-act="catTx" data-id="${esc(c.id)}">See all ${inside.count} ›</button>` : ""}
         </div>
       </div></details>`;
   };
@@ -6583,25 +6602,23 @@ budget(){
         <div class="bcx-nm"><b>${label}</b><small>${sub}</small></div>
         <div class="bcx-barw">${inc.income > 0 ? `<div class="bcx-bar"><i style="width:${Math.min(100, pc)}%"></i></div><div class="bcx-meta">${neg ? `${pc}% more than what's coming in` : `${pc}% of what's coming in`}</div>` : ""}</div>
         <div class="bcx-amt ${neg ? "neg" : ""}"><b>${neg ? "−" : ""}${money(Math.abs(v))}</b><small>${unit}</small></div></summary><div class="d-body">${body}</div></details>`; };
-  const tile = (name, sub, v, tone, ico) => `<div class="bpt ${tone || ""}"><span class="bcx-ic" aria-hidden="true">${icon(ico || iconFor(name), "i")}</span><div class="bcx-nm"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}</div><strong>${v}</strong></div>`;
-  const tiles = list => `<div class="bpt-grid">${list.join("")}</div>`, head = (l, v) => `<div class="bpt-h"><b>${l}</b><span>${v}</span></div>`;
+  // the first few rows, then the rest folded behind one line
+  const fold = (k, label, v, rows) => `<details class="bpt-paid" data-plan="${k}" ${planOpen.has(k) ? "open" : ""}><summary>${label}<span>${v}</span></summary><div class="bxl">${rows}</div></details>`;
+  const barList = (k, list) => { const L = list.slice().sort((x, y) => y.v - x.v), max = L.length ? L[0].v : 0, one = x => barRow(x.name, x.v, max, x.sub), n = L.length > 7 ? 5 : L.length, more = L.slice(n);
+    return `<div class="bxl">${L.slice(0, n).map(one).join("")}</div>${more.length ? fold(k + "more", `<b>${more.length} more</b>`, money(r2(more.reduce((a, x) => a + x.v, 0))), more.map(one).join("")) : ""}`; };
   const billObs = obsForMonth(month).filter(o => !o.onPlan && !o.auto).sort((a, b) => a.date < b.date ? -1 : 1);
   const billPaid = billObs.filter(o => o.paid), billLate = o => !o.paid && !inGrace(o) && (graceEnd(o) || o.date) < todayISO(), nLate = billObs.filter(billLate).length;
   const billOpen = billObs.filter(o => !o.paid).sort((a, b) => billLate(b) - billLate(a)), owed = l => money(r2(l.reduce((a, o) => a + o.amount, 0)));
-  const billTile = o => { const n = daysBetween(todayISO(), o.date);
-    const [sub, tone] = o.paid ? [`Paid · due ${shortDate(o.date)}`, "paid"] : inGrace(o) ? [`Grace until ${shortDate(graceEnd(o))}`, "grace"] : billLate(o) ? [`Past due · ${shortDate(o.date)}`, "late"] : n <= 7 ? [`${dueIn(o).replace(/^d/, "D")} · ${shortDate(o.date)}`, "soon"] : [`Due ${shortDate(o.date)}`, ""];
-    return tile(o.name, sub, money(o.amount), tone); };
-  const billsBody = !billObs.length ? `<p class="d-notes">No bills due in ${mName}.</p>` : `${billOpen.length ? head("Still to pay", owed(billOpen)) + tiles(billOpen.map(billTile)) : `<p class="d-notes bpt-done">✓ Everything due in ${mName} is paid.</p>`}
-    ${billPaid.length ? `<details class="bpt-paid" data-plan="paid" ${planOpen.has("paid") ? "open" : ""}><summary><i>✓</i><b>Paid · ${billPaid.length}</b><span>${owed(billPaid)}</span></summary>${tiles(billPaid.map(billTile))}</details>` : ""}
-    <div class="d-acts"><button class="btn small" data-act="go" data-id="bills">Open Bills</button></div>`;
-  const everyBody = `<p class="d-notes">Your category limits for groceries, gas, fun and the rest. When a bill already belongs to a category, that part is left out here so it isn't counted twice.</p>
-    ${sh.everyParts.length ? tiles(sh.everyParts.map(x => tile(x.name, x.bills ? `${money(x.limit)} limit − ${money(x.bills)} in bills` : "", money(x.amt)))) : `<p class="d-notes">No limits set yet.</p>`}`;
-  const goalsBody = sh.goals ? `<p class="d-notes">What to put toward your savings goals and extra debt payments this month to stay on track for their dates.</p>
-    ${tiles(sh.goalParts.map(x => tile(x.name, x.type === "debt" ? "Debt" : x.type === "extra" ? "" : "Savings", money(x.amt), "", x.type === "savings" ? "target" : x.type === "debt" || x.type === "extra" ? "card" : "target")))}` : `<p class="d-notes">Nothing planned yet. Add a savings goal or a debt in Goals and its monthly share shows up here.</p>`;
-  const sumRow = (k, l, v) => `<div class="bps"><i class="bpx-${k}"></i><span>${l}</span><b>${v}</b></div>`;
-  const freeBody = `<p class="d-notes">${free < 0 ? "Your plan is a little over what you'll earn. Trim a limit or move a goal date to even it out." : "What's left after bills, your everyday budget and goals. Use it however you like."}</p>
-    <div class="bps-box">${sumRow("in", "Coming in", money(inc.income))}${sumRow("bills", "Bills &amp; plans", "−" + money(bills))}${sumRow("every", "Everyday budget", "−" + money(sh.everyday))}${sumRow("goals", "Goals &amp; extra debt", "−" + money(sh.goals))}
-    <div class="bps tot"><span>${free < 0 ? "Over by" : "Free to spend"}</span><b class="${free < 0 ? "neg" : ""}">${money(Math.abs(free))}</b></div></div>`;
+  const billRows = l => { const max = Math.max(0, ...l.map(o => o.amount)); return l.map(o => { const n = daysBetween(todayISO(), o.date);
+    const [sub, tone] = o.paid ? [shortDate(o.date), "paid"] : inGrace(o) ? [`Grace until ${shortDate(graceEnd(o))}`, "grace"] : billLate(o) ? [`Past due · ${shortDate(o.date)}`, "late"] : n <= 7 ? [n <= 0 ? "Due today" : `In ${n} day${n === 1 ? "" : "s"}`, "soon"] : [`Due ${shortDate(o.date)}`, ""];
+    return barRow(o.name, o.amount, max, sub, tone); }).join(""); };
+  const billsBody = !billObs.length ? `<p class="bxn">No bills due in ${mName}.</p>` : `${billOpen.length ? `<p class="bxh">Still to pay<span>${owed(billOpen)}</span></p><div class="bxl">${billRows(billOpen)}</div>` : `<p class="bxn bpt-done">✓ Everything due in ${mName} is paid.</p>`}
+    ${billPaid.length ? fold("paid", `<i>✓</i><b>Paid · ${billPaid.length}</b>`, owed(billPaid), billRows(billPaid)) : ""}
+    <div class="bxt"><button class="bxs" data-act="go" data-id="bills">Open Bills ›</button></div>`;
+  const everyBody = sh.everyParts.length ? barList("every", sh.everyParts.map(x => ({name: x.name, v: r2(x.amt), sub: x.bills ? "after bills" : ""}))) : `<p class="bxn">No limits set yet.</p>`;
+  const goalsBody = sh.goals ? barList("goals", sh.goalParts.map(x => ({name: x.name, v: r2(x.amt), sub: x.type === "debt" ? "Debt" : ""}))) : `<p class="bxn">Add a savings goal or a debt in Goals and its monthly share shows up here.</p>`;
+  const sumRow = (k, l, v) => `<div class="bxr bpx-${k}"><div class="bxr-n"><b>${l}</b></div><u><i style="width:${Math.min(100, Math.abs(v) / Math.max(inc.income, bills, sh.everyday, sh.goals, 1) * 100)}%"></i></u><strong>${v < 0 ? "−" : ""}${money(Math.abs(v))}</strong></div>`;
+  const freeBody = `<div class="bxl">${sumRow("in", "Coming in", inc.income)}${sumRow("bills", "Bills &amp; plans", -bills)}${sumRow("every", "Everyday budget", -sh.everyday)}${sumRow("goals", "Goals &amp; extra debt", -sh.goals)}</div>`;
   const plan = S.pay || inc.income ? `${pnSection(`Your month's plan <span class="muted">· where ${money(inc.income)} goes</span>`)}
     <div class="nw-list bcx-list">
       ${planRow("bills", "list", "Bills &amp; plans", nLate ? `<span class="late">${nLate} past due</span>` : !billObs.length ? "None due" : billOpen.length ? `${billOpen.length} left to pay` : "All paid", bills, `${billPaid.length} of ${billObs.length} paid`, billsBody)}
