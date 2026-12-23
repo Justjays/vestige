@@ -66,7 +66,7 @@ CHECKS = {
   "One icon row: a page's icons, the way back, and pages without icons of their own": """(() => {
     const names = q => [...document.querySelectorAll(q + ' .sn-tab')].map(b => b.textContent.trim()).join(), cl = c => document.body.classList.contains(c), tap = q => document.querySelector(q).click();
     view = 'health'; hlTab = 'today'; render(); const a = names('#subnavP'), h = cl('slide') && !cl('sec-up'); tap('#subnavP [data-id="eat"]'); const eat = [view, document.querySelector('#subnavP .on').textContent.trim()].join();
-    tap('#subnavP .sn-back'); const back = cl('sec-up') && view === 'lifefood' && names('#subnavM') === 'Journal,Health,People'; tap('#subnavM [data-id="people"]'); const ppl = view === 'people' && !cl('sec-up') && names('#subnavP') === 'You,Soon,All';
+    tap('#subnavP .sn-back'); const back = cl('sec-up') && view === 'lifefood' && names('#subnavM') === 'Journal,Health,People'; tap('#subnavM [data-id="people"]'); const ppl = view === 'people' && !cl('sec-up') && names('#subnavP') === 'You,Soon,Circle,Year,Gifts,Visits,All';
     tap('.tabbar [data-view="budget"]'); const mon = view === 'budget' && cl('sec-up'); tap('#subnavM [data-id="bills"]'); const bl = view === 'bills' && !cl('sec-up') && names('#subnavP') === 'Money,Month,Subs,Pay later,Owed'; tap('.tabbar [data-view="budget"]'); const stay = view === 'bills' && cl('sec-up');
     S.goals = []; view = 'goals'; render(); const bare = !cl('slide') && !names('#subnavP') && /Bills/.test(names('#subnavM'));
     return [a === 'You,Today,Eat,Recipes,Habits,Body,Meds,Trends' && h && eat === 'lifefood,Eat' && back && ppl && mon && bl && stay && bare, {a, h, eat, back, ppl, mon, bl, stay, bare}]; })()""",
