@@ -50,7 +50,7 @@ Both use two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_
 
 ## The phone design is locked
 
-The owner approved the phone design on Dec 22, 2026 (tag `phone-locked-2026-12-22`). Don't change how any page looks or moves at 860 pixels wide or less unless the owner asks for it. After every change to `site/`, run `python3 tools/qa/phone_lock.py`. It compares each phone page with the locked version and fails if one looks different. When a new phone design is approved, make a new tag and update `LOCK` in that file.
+The owner approved the phone design on Dec 22, 2026 (commit `c07612a`). Don't change how any page looks or moves at 860 pixels wide or less unless the owner asks for it. After every change to `site/`, run `python3 tools/qa/phone_lock.py`. It compares each phone page with the locked version and fails if one looks different. When a new phone design is approved, set `LOCK` in that file to its commit.
 
 ## Releases
 

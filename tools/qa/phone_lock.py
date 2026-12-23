@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""The phone design is locked. Compares every phone page with the approved version (a git tag), pixel by pixel.
+"""The phone design is locked. Compares every phone page with the approved version (a saved commit), pixel by pixel.
 
   python3 tools/qa/phone_lock.py     # exit 1 if any phone page looks different
 
-Run it after any change, desktop work included. If the owner approves a new phone design, make a new tag and set LOCK to it.
+Run it after any change, desktop work included. If the owner approves a new phone design, set LOCK to that commit.
 """
 import asyncio, io, subprocess, sys, tempfile, threading, http.server, functools, os, shutil
 from PIL import Image, ImageChops
 from playwright.async_api import async_playwright
-LOCK = "phone-locked-2026-12-22"
+LOCK = "c07612a788cd96cb4ffcd3d06541489417806ed6"   # approved Dec 22, 2026
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 PAGES = ["dashboard", "plans", "rewind", "budget", "bills", "transactions", "goals", "networth", "reports", "household", "garage", "vault", "lifetoday", "health", "lifefood", "liferecipes", "lifehabits", "people", "career", "learn", "play", "settings", "more"]
 SEED = "(() => { let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; })()"
