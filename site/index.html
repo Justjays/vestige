@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wtciGvUdx4CmaLFEmyidTqIQp1KkjDoK6H/dEjyY0mM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="3696f58cdeaf">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8rK+/uBiyLRocnA6nr1D4iHUOeoaUtJrw5GyfYORy60=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="5e87bd21f19e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3297,7 +3297,7 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .pg-tabs{margin-bottom:14px}#view > .pg-tabs + .gr-title{margin-top:0!important}
 #view > .pn-title:not(:has(a,.pn-tools)):has(+ .pn-section){display:none}
 .pg-row{display:grid;gap:0 18px;grid-template-columns:minmax(0,1fr)} .pg-col{min-width:0}
-@media (min-width:1180px){ .pg-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media (min-width:1024px){ .pg-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .pg-row{margin-top:20px} .pg-col > :first-child{margin-top:0 !important}
   .pg-col .tl .btile.srow{grid-template-columns:minmax(0,1fr) auto auto !important;grid-template-areas:"nm fig act" "st fig act" !important;gap:4px 16px}
   .pg-col .btile.srow > .bt-top{grid-area:nm;min-width:0} .pg-col .btile.srow > .bt-fig{grid-area:fig} .pg-col .btile.srow > .c-st{grid-area:st;justify-self:start;margin-left:46px} .pg-col .btile.srow > .c-act{grid-area:act}
@@ -8783,7 +8783,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       showUpdateReady(remote);
     } catch(e) {} finally { checking = false; }
   };
-  setTimeout(check, 4000); setInterval(check, 30 * 60 * 1000);
+  setTimeout(check, 4000); setInterval(check, location.hostname === "test.vestige.help" ? 60 * 1000 : 30 * 60 * 1000);
   document.addEventListener("visibilitychange", check);
 }
 // The one update notice: an icon, a few words and one link in the page's top row. "Update ready" shows while a newer build is
@@ -8809,9 +8809,9 @@ function showUpdateReady(remote){
 }
 function showUpdated(){ updLine("new", FOOT_ICONS.patchnotes, "Updated", "What's new", "What's new", () => actions.whatsNew()); }
 setTimeout(() => { try {
-  if (TEST_LINK) {   // the test link acts out the whole thing on every visit: Update ready, then (after Update now) Updated
+  if (TEST_LINK) {   // the test link only says Update ready when there really is a newer copy; after Update now it says Updated
     const done = sessionStorage.getItem("vestige-test-updated"); sessionStorage.removeItem("vestige-test-updated");
-    if (!done) { if (!updKind) showUpdateReady(""); return; }
+    if (!done) return;
     S.seenVer = (PATCH_NOTES[1] || {}).v; render(); return showUpdated();
   }
   if (updKind || !wnUnread() || localStorage.getItem(WN_SHOWN) === APP_VERSION) return;
@@ -12174,7 +12174,7 @@ const PAGE_TABS = {
 const PG_WIDE = {   // each column lists the parts (or blocks, by what they start with) it holds
   dashboard: [["=.nw-list", /^Needs you/], ["next"]], bills: [["subs", "owed"], ["later"]], networth: [["own"], [/^Net worth over time/, "hist"]], lifetoday: [["jtoday"], ["lately"]]
 };
-const pgWide = matchMedia("(min-width:1180px)"); pgWide.addEventListener("change", () => { if (PG_WIDE[view]) render(); });
+const pgWide = matchMedia("(min-width:1024px)"); pgWide.addEventListener("change", () => { if (PG_WIDE[view]) render(); });
 let pgNext = "", pgHit = "", pgLock = 0;
 const pgHead = el => { const h = el.matches(".section-title, h2, h3") ? el : el.querySelector(":scope > summary") || el.querySelector("h2, h3"); return h ? h.textContent.trim() : ""; };
 // kids: [element, part] pairs. Puts the parts in the icons' order, marks where each starts, and adds the icon bar.
@@ -15639,7 +15639,7 @@ Object.assign(actions, {
   pnLife(){ actions.pnBook("life"); }
 });
 Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Vestige is, who made it, and where your data lives", security: "What protects your data, and how it's tested"});
-function footHTML(){ return `<span>Vestige ${APP_VERSION}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
+function footHTML(){ return `<span>Vestige ${APP_VERSION}${location.hostname === "test.vestige.help" ? ` · test copy ${BUILD_STAMP.slice(0, 5)}` : ""}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
 function footNote(){ return typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Your data lives on this device"; }
 // Settings ends with a fuller footer: the logo and version, then What's new, About and Security as an icon over a word. Every other page keeps the one-line footer.
 const FOOT_ICONS = {
