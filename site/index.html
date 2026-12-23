@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-x6UuLYwsVMlLiy6fNXVupffmvr/alwoxoFmlBK/Gm/w=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="6632b8894946">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pncTYEm0EML740uBy6VXCgOLixadMeQgFXu0qf+sH1w=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6ab0d65d0e57">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3190,6 +3190,11 @@ html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fil
 .hx-ring{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:16px;text-align:center}.hx-ring:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.hx-ring:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hx-ring svg{width:84px;height:84px}.hx-ring .v{font-weight:700;font-size:15px}.hx-ring .l{font-size:12px;color:var(--muted)}
 .hx-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hx-quick .btn{border-radius:99px}
+.hx-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+.hx-cols.set{align-items:stretch}.hx-cols .card{margin:0}.hx-patcard{grid-column:1/-1}.hx-cols:not(.set) .hx-patcard{grid-column:auto}
+.hx-col{display:flex;flex-direction:column;gap:16px;min-width:0}.hx-col>.card{flex:1 1 auto}.hx-col>.hx-foodcard ~ .hx-medcard{flex-grow:0}
+.hx-foodcard{display:flex;flex-direction:column}.hx-foodcard .hx-meal{flex:1 0 auto}
+@media (max-width:1000px){ .hx-cols{grid-template-columns:minmax(0,1fr)} }
 .hx-meal{padding:12px 0;border-top:1px solid var(--line)}.hx-meal:first-of-type{border-top:0}.hx-meal-h{display:flex;align-items:center;gap:10px}.hx-meal-h b{flex:1}.hx-meal-h .k{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .hx-food{display:flex;gap:8px;padding:5px 0 0 2px;font-size:14px;color:var(--muted)}.hx-food span:first-child{flex:1;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hx-food a{color:inherit}
 .hx-check{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.hx-check:first-of-type{border-top:0}.hx-check .br-t{flex:1}.hx-flame{font-size:12px;color:var(--warn);font-weight:600}
@@ -11801,10 +11806,27 @@ function hxTodayHTML(){
     return `<div class="hx-meal"><div class="hx-meal-h"><b>${l}</b><span class="k">${sum ? kcal(sum) + " kcal" : ""}</span><button class="btn small ghost" data-act="hxAddFood" data-id="${k}" aria-label="Add to ${l}">+ Add</button></div>${es.map(e => `<div class="hx-food"><span>${esc(e.name || "Food")}${(Number(e.qty) || 1) !== 1 ? ` × ${e.qty}` : ""}</span><span>${kcal((e.cal || 0) * (Number(e.qty) || 1))}</span><a href="#" data-act="hxEntry" data-id="${esc(e.id)}" aria-label="Edit ${esc(e.name || "entry")}">Edit</a></div>`).join("")}</div>`; }).join("");
   const habits = due.map(h => { const on = lpDid(h, t), st = lpStreak(h); return `<div class="hx-check"><button type="button" class="hm-chk ${on ? "on" : ""}" data-act="lpHabit" data-id="${esc(h.id)}" aria-pressed="${on}" aria-label="${esc(h.name)}">${on ? lnChk(1) : ""}</button><div class="br-t"><b ${on ? 'style="opacity:.6"' : ""}>${esc(h.name)}</b></div>${st >= 2 ? `<span class="hx-flame">${st}-day streak</span>` : ""}</div>`; }).join("");
   const meds = HL().meds.filter(m => hxSlots(m).length).map(m => `<div class="hx-check"><div class="br-t"><b>${esc(m.name)}${m.dose ? ` <span class="muted small">${esc(m.dose)}</span>` : ""}</b><div class="hx-slot">${hxSlots(m).map(s => { const on = hxTook(m, t, s), lab = s === "day" ? "Today" : (HX_SLOTS.find(x => x[0] === s) || [0, s])[1]; return `<button class="hx-dose ${on ? "on" : ""}" data-act="hxDose" data-id="${esc(m.id)}|${s}" aria-pressed="${on}">${on ? "✓ " : ""}${lab}</button>`; }).join("")}</div></div></div>`).join("");
-  return hero + `<div class="pl-grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="card"><h2>Today's food <button class="btn small ghost" data-act="hlGo" data-id="eat">Open Eat</button></h2>${meals}${tg ? `<div class="muted small" style="margin-top:10px">${Math.round(T.p)}g protein · ${Math.round(T.c)}g carbs · ${Math.round(T.f)}g fat</div>` : ""}</div>
-    <div>${lifeTodayView0().replace('class="card jr-after" style="margin-top:14px"', 'class="card"')}${meds ? `<div class="card" style="margin-top:16px"><h2>Medications <button class="btn small ghost" data-act="hlGo" data-id="meds">Manage</button></h2>${meds}</div>` : ""}${false ? `<div class="card"><h2>Habits and medications</h2><div class="empty" style="padding:10px 0">Add habits or medications and they'll show up here to check off each day.</div><div class="d-acts"><button class="btn small" data-act="hlGo" data-id="habits">Habits</button><button class="btn small" data-act="hlGo" data-id="meds">Medications</button></div></div>` : ""}</div></div>`
-    + hxPatternsCard(3) + `<p class="hl-note">Everything here stays on this device. Vestige tracks what you tell it and doesn't give medical advice.</p>`;
+  return hero + `<div class="hx-cols"><div class="card hx-foodcard"><h2>Today's food <button class="btn small ghost" data-act="hlGo" data-id="eat">Open Eat</button></h2>${meals}${tg ? `<div class="muted small" style="margin-top:10px">${Math.round(T.p)}g protein · ${Math.round(T.c)}g carbs · ${Math.round(T.f)}g fat</div>` : ""}</div>
+    ${lifeTodayView0().replace('class="card jr-after" style="margin-top:14px"', 'class="card"')}${meds ? `<div class="card hx-medcard"><h2>Medications <button class="btn small ghost" data-act="hlGo" data-id="meds">Manage</button></h2>${meds}</div>` : ""}${hxPatternsCard(3).replace('class="card" style="margin-top:16px"', 'class="card hx-patcard"')}</div>`
+    + `<p class="hl-note">Everything here stays on this device. Vestige tracks what you tell it and doesn't give medical advice.</p>`;
 }
+// Health > Today: two columns that end level. Food goes left and the list right; medications and Patterns go wherever leaves the
+// smallest gap, from the cards' real heights. The choice is kept while you're on the page, so checking things off doesn't move cards.
+let hxPlace = null;
+function hxLayout(){
+  const g = $("#view .hx-cols"); if (!g) { hxPlace = null; return; }
+  const food = $(".hx-foodcard"), med = $(".hx-medcard"), pat = $(".hx-patcard"), rest = [...g.querySelectorAll(".card")].filter(c => ![food, med, pat].includes(c) && !c.parentElement.closest(".card"));
+  g.classList.remove("set"); g.replaceChildren(...[food, ...rest, med, pat].filter(Boolean));
+  if (matchMedia("(max-width:1000px)").matches) return;
+  const h = e => e ? e.offsetHeight + 16 : 0, F = h(food), R = rest.reduce((a, c) => a + h(c), 0), M = h(med), P = h(pat);
+  const gap = ([m, p]) => Math.abs(F + (m === "l" ? M : 0) + (p === "l" ? P : 0) - R - (m === "r" ? M : 0) - (p === "r" ? P : 0)), score = x => gap(x) + (x[1] === "full" ? 0 : 160);
+  const best = (med ? ["l", "r"] : ["-"]).flatMap(m => ["full", "l", "r"].map(p => [m, p])).sort((a, b) => score(a) - score(b))[0];
+  if (!hxPlace || (hxPlace[0] === "-") !== !med || score(hxPlace) > score(best) + 350) hxPlace = best;
+  const [m, p] = hxPlace, col = (...x) => { const d = document.createElement("div"); d.className = "hx-col"; d.append(...x.filter(Boolean)); return d; };
+  const L = col(food, m === "l" && med, p === "l" && pat), Rt = col(...rest, m === "r" && med, p === "r" && pat);
+  g.replaceChildren(...[L, Rt, p === "full" && pat].filter(Boolean)); g.classList.add("set");
+}
+matchMedia("(max-width:1000px)").addEventListener("change", () => { try { hxLayout(); } catch(e) {} });
 // rule-based patterns from the last few weeks; none show until there's enough data to say something
 function hxPatterns(){
   const t = todayISO(), out = [], days = Array.from({length: 30}, (_, i) => addDays(t, -i - 1)), tg = lpTargets(), avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
@@ -15890,6 +15912,7 @@ function slideSync(){
 // Picking one of the page's tabs while the bar is slid away keeps it that way and starts the new tab at its top
 document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab") && window.scrollY >= slideTop() - 1) setTimeout(() => { if (document.body.classList.contains("slide")) window.scrollTo(0, slideTop()); }, 0); }, true);
 window.addEventListener("resize", slideMeasure);
+{ const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
