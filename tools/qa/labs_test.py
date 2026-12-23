@@ -84,6 +84,11 @@ CHECKS = {
     const bad = []; for (const v of [...Object.keys(PAGE_TABS), 'reports']) { actions.go(v); const V = document.querySelector('#view'), T = [...V.querySelectorAll(':scope > .pg-tabs button')], A = [...V.querySelectorAll('[data-pgs]')].map(e => e.dataset.pgs).sort().join(), gone = () => [...V.querySelectorAll(':scope > *, .pg-col > *')].filter(e => e.style.display === 'none').length;
       if (T.length < 2 || T.map(b => b.dataset.id).sort().join() !== A) bad.push(v + ': icons ' + T.map(b => b.dataset.id) + ' parts ' + A); const h = V.innerText.length; for (const b of T) { b.click(); if (!b.isConnected || gone() || V.innerText.length !== h || !b.classList.contains('on')) bad.push(v + '/' + b.dataset.id); } }
     return [!bad.length, {bad}]; })()""",
+  # Computers: the icon bar stays at the top on every page that has one, not just Home.
+  "Icon bar stays on screen on every page": """(() => {
+    if (innerWidth <= 860) return [true, 'phone']; const bad = [], n = []; for (const v of ['dashboard', 'plans', 'rewind', 'budget', 'bills', 'transactions', 'goals', 'networth', 'reports', 'household', 'garage', 'lifetoday', 'health', 'lifefood', 'liferecipes', 'lifehabits', 'people', 'career', 'learn', 'play', 'settings', 'patchnotes']) {
+      actions.go(v); const b = pcBar(); if (!b) { if (!['garage', 'transactions'].includes(v)) bad.push(v + ': none'); continue; } if (getComputedStyle(b).position !== 'sticky') bad.push(v); n.push(v); }
+    return [!bad.length && n.length > 18, {bad}]; })()""",
   # A link to a list of recipes is caught before anything is sent; one recipe's link isn't.
   "Recipe links: a list page isn't treated as a recipe": """(() => {
     const u = 'https://www.allrecipes.com/recipes/16793/main-dish/quiche/'; lpRecipeFromLink(u); const err = lplLinkState && lplLinkState.err; lplLinkState = null;

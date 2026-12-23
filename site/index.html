@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-smIL3jcaVlxFhh4gaTHWasm0tzp0FgyjKJyGhQMJCrY=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="d9be93f795cb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QQ9SjPI0lOVmOF3urproOnmuz4iA2aAbEDbt6CW6ZFU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="75f7e43fb05d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3308,9 +3308,11 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
   .pg-col .bxl .bxr.sbx{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n s p" "u s p";gap:0 18px;min-height:56px;align-content:center} .pg-col .bxr.sbx > .bxr-n{grid-area:n;flex-wrap:wrap;gap:0 8px} .pg-col .bxr.sbx > u{grid-area:u;margin-top:7px} .pg-col .bxr.sbx > strong{grid-area:s} .pg-col .bxr.sbx > .bxp{grid-area:p}
 }
 @media (min-width:861px){
-  html[data-tabs=hud] #view > .seg.pg-tabs{position:sticky;top:0;z-index:20;overflow:visible;padding:8px 0 !important;margin-bottom:8px}
-  #view > .pg-tabs::before{content:"";position:absolute;inset:0 -12px -22px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 72%,transparent);opacity:0;transition:opacity .3s} #view > .pg-tabs.stuck::before{opacity:1}
-  #view > .has-pill:not(.pg-tabs){position:relative} html[data-tabs=hud] #view > .seg.has-pill{overflow:visible}
+  /* every page's icon bar stays at the top and the page fades out under it */
+  html[data-tabs=hud] #view > .seg:is(.pg-tabs,.has-pill){position:sticky;top:0;z-index:20;overflow:visible !important;padding:8px 0 !important;margin-bottom:18px !important}
+  #subnavD:has(.sn-tab){position:sticky;top:0;z-index:20;padding:8px 0;margin-bottom:8px}
+  :root:has(#view > .has-pill,#subnavD .sn-tab){scroll-padding-top:calc(116px*var(--z,1))}
+  #view > :is(.pg-tabs,.has-pill)::before,#subnavD:has(.sn-tab)::before{content:"";position:absolute;inset:0 -12px -22px;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg) 72%,transparent);opacity:0;transition:opacity .3s} #view > .stuck::before,#subnavD.stuck::before{opacity:1 !important}
   html[data-tabs=hud] #view > .seg.has-pill > button{position:relative;overflow:visible !important;z-index:1;transition:color .3s} html[data-tabs=hud] #view > .seg.has-pill > button.on{background:none;border-color:transparent;box-shadow:none;z-index:0} html[data-tabs=hud] #view > .seg.has-pill > button .tab-i{transition:color .3s}
   html[data-tabs=hud] #view > .seg.has-pill > button > .tab-pill{position:absolute;inset:-1px;z-index:-1;box-sizing:border-box;border:1px solid var(--accent);border-radius:14px;background:var(--panel-2);box-shadow:0 0 18px -8px var(--accent);pointer-events:none}
   .paynav .pchip{flex:1 1 0;min-width:0} .lpx-hero .bud-hero-foot{margin-top:0}
@@ -12238,7 +12240,7 @@ function pgGlide(el, to, calm){
 // Computers: one orange box that slides between the icons, also when the page behind them changes
 let tpLast = null;
 function tabPill(){
-  if (innerWidth <= 860) return; const bar = [...document.querySelectorAll("#view > .seg.act-tabs")].find(b => b.querySelector(":scope > button > svg") && SL_TABS.includes(b.querySelector("button").dataset.act)), on = bar && bar.querySelector(":scope > button.on"); if (!on) return;
+  if (innerWidth <= 860) return; const bar = [...document.querySelectorAll("#view > .seg.act-tabs")].find(b => b.querySelector(":scope > button > svg") && [...SL_TABS, "pnBook"].includes(b.querySelector("button").dataset.act)), on = bar && bar.querySelector(":scope > button.on"); if (!on) return;
   bar.classList.add("has-pill"); const act = on.dataset.act, own = ["pgTab", "repTab"].includes(act), key = act + (own ? view : ""), was = tpLast && tpLast.key === key && tpLast.id !== on.dataset.id ? [...bar.querySelectorAll(":scope > button")].find(b => b.dataset.id === tpLast.id) : null, calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   let p = bar.querySelector(".tab-pill"); const fresh = !p; if (!p) { p = document.createElement("i"); p.className = "tab-pill"; p.setAttribute("aria-hidden", "true"); }
   if (p.parentElement !== on) on.append(p); tpLast = {key, id: on.dataset.id}; if (!was || calm) return;
@@ -12257,9 +12259,17 @@ function pgEven(){
     const box = [...C[i].querySelectorAll(".card")].filter(x => x.offsetHeight && !x.parentElement.closest(".card")).pop(); if (box) box.style.minHeight = box.offsetHeight + gap + "px"; });
 }
 Object.assign(actions, { pgAll(k){ pgOpen.has(k) ? pgOpen.delete(k) : pgOpen.add(k); render(); } });
+// Computers: every page's icon bar stays at the top. Once it's stuck, the page fades out under it.
+const pcBar = () => innerWidth <= 860 ? null : $("#view > .pg-tabs, #view > .has-pill") || ($("#subnavD .sn-tab") && $("#subnavD"));
+function pgStuck(){ const b = pcBar(), d = $("#subnavD"); if (d && b !== d) d.classList.remove("stuck"); if (b) b.classList.toggle("stuck", window.scrollY > 8 && b.getBoundingClientRect().top <= 1); }
+// An icon that swaps the page's content, tapped partway down: start at the top of the new part, with the bar staying where it is.
+document.addEventListener("click", e => {
+  const t = e.target.closest("#view > .has-pill > button, #subnavD .sn-tab"), b = t && pcBar(); if (!b || !b.classList.contains("stuck") || ["pgTab", "repTab", "vtLockNow"].includes(t.dataset.act)) return;
+  requestAnimationFrame(() => { const n = pcBar(); if (!n) return; n.style.setProperty("position", "static", "important"); const y = n.getBoundingClientRect().top + window.scrollY; n.style.removeProperty("position"); window.scrollTo({top: Math.max(0, Math.ceil(y)), behavior: "instant"}); pgStuck(); });
+}, true);
 // The lit icon follows you as you scroll
 function pgSpy(){
-  const bar = $("#view > .pg-tabs"); if (bar) bar.classList.toggle("stuck", window.scrollY > 8 && bar.getBoundingClientRect().top <= 1);
+  pgStuck();
   if (Date.now() < pgLock) return; const A = [...document.querySelectorAll("#view [data-pgs]")]; if (!A.length) return;
   const line = pgBar() + innerHeight * .3, end = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 4; let on = A[0], y = -1e9;
   if (window.scrollY > 40) A.forEach(a => { const t = a.getBoundingClientRect().top; if (t <= line && t > y + 8) { on = a; y = t; } });
@@ -16247,7 +16257,7 @@ document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
-{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); pgEven(); pgSpy(); tabPill(); } catch(e) { console.error(e); } return out; }; }
+{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { slideSync(); pgEven(); pgSpy(); tabPill(); pgStuck(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
 // Unlocking one device unlocks the others: the key rides inside the locked sync copy (never in backup files).
