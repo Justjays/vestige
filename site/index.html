@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kD2jt1s7L+kTvf11mWlrswlnJcIjqBX3ReIx6idSciM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="0ffb32741a89">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Y4mJxgPAAhGrUI0aEraobHxwFRkaUWVrb5QAx9dVH30=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="3fc5bae2da3f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3237,6 +3237,24 @@ nav::-webkit-scrollbar,nav *::-webkit-scrollbar,.act-tabs::-webkit-scrollbar,.se
 .bills-hero .pn-warn,.bills-hero .pn-ok{white-space:nowrap}.bills-hero .pn-warn.soft{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}.bills-hero .pn-warn:not(.soft){background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
 main > header:has(#hbrand[hidden]){margin-bottom:12px}
 
+/* Your month's plan: the same rows as Categories, in the plan's own colors (they match the split bar at the top of the page) */
+.bpx-in{--c:var(--faint)}.bpx-bills{--c:#E8CF9C}.bpx-every{--c:#F5B83D}.bpx-goals{--c:#A78BFA}.bpx-free{--c:#8FD9A6}
+:root[data-accent=pastel] .bpx-bills{--c:#F5B8C4}:root[data-accent=pastel] .bpx-free{--c:#9EE6C0}
+:root[data-accent=vestige] .bpx-bills{--c:#FF8FA3}:root[data-accent=vestige] .bpx-every{--c:#E8C468}:root[data-accent=vestige] .bpx-goals{--c:#9AA6F0}:root[data-accent=vestige] .bpx-free{--c:#4FB8A4}
+.bcx.bpx-free.over{--c:var(--bad)!important}
+.bpx > summary::after{top:36px}.bpx > summary .bcx-nm small{color:var(--muted)}.bpx .late{color:var(--bad);font-weight:600}
+.bpt-h{display:flex;justify-content:space-between;gap:12px;font-size:14px}.bpt-h span{color:var(--muted)}
+.bpt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bpt{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
+.bpt .bcx-nm{flex:1}.bpt .bcx-nm b{font-size:14.5px;font-weight:600}.bpt .bcx-nm small{color:var(--muted)}.bpt strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.bpt.late{--c:var(--bad)}.bpt.soon{--c:var(--warn)}.bpt.grace{--c:#9AA6F0}.bpt.paid{--c:var(--good)}.bpt:is(.late,.soon,.grace,.paid) .bcx-nm small{color:var(--c)}.bpt.paid strong{color:var(--muted)}
+.bpt-paid > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;position:relative;padding:12px 40px 12px 16px;border:1px solid var(--line);border-radius:16px;font-size:14px}
+.bpt-paid > summary::-webkit-details-marker{display:none}.bpt-paid > summary i{font-style:normal;color:var(--good)}.bpt-paid > summary b{flex:1;font-weight:600}.bpt-paid > summary span{color:var(--muted)}
+.bpt-paid > summary::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:translateY(-70%) rotate(45deg)}.bpt-paid[open] > summary::after{transform:translateY(-30%) rotate(225deg)}
+.bpt-paid[open] > .bpt-grid{margin-top:10px}.bpt-done{color:var(--good)}
+.bps-box{display:flex;flex-direction:column;gap:11px;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel-2)}
+.bps{display:flex;align-items:center;gap:10px;font-size:14.5px}.bps i{width:9px;height:9px;border-radius:50%;background:var(--c)}.bps span{flex:1}.bps b{font-variant-numeric:tabular-nums;font-weight:600}.bps.tot{border-top:1px solid var(--line);padding-top:11px;font-weight:700}.bps .neg{color:var(--bad)}
+@media (max-width:640px){ .bpt-grid{grid-template-columns:minmax(0,1fr)} }
 /* 0.9.36: Budget categories as slim rows */
 .bcx-list{border-radius:20px}
 .bcx.c-good{--c:var(--good)}.bcx.c-warn{--c:var(--warn)}.bcx.c-bad{--c:var(--bad)}.bcx.c-idle{--c:var(--faint)}
@@ -6435,10 +6453,10 @@ Object.assign(TITLES, {bills: "Bills"});
 // ================= END BUDGET two-column =================
 
 // ================= PLAN PAGES: one visual style (Budget & Bills match By paycheck) =================
-const budOpen = new Set();
+const budOpen = new Set(), planOpen = new Set();
 window.budToggle = el => { if (el.open) budOpen.add(el.dataset.cat); else budOpen.delete(el.dataset.cat); };
 // toggle does not bubble, so listen in the capture phase (inline ontoggle handlers are blocked by the site policy)
-document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row, details.bc-drow")) budToggle(e.target); }, true);
+document.addEventListener("toggle", e => { if (e.target && e.target.matches && e.target.matches("details.bc-row, details.bc-drow")) budToggle(e.target); else if (e.target && e.target.dataset && e.target.dataset.plan) planOpen[e.target.open ? "add" : "delete"](e.target.dataset.plan); }, true);
 const relMonth = ym => { const n = monthsBetween(thisMonth(), ym); return n === 0 ? "This month" : n === -1 ? "Last month" : n === 1 ? "Next month" : n < 0 ? `${-n} months ago` : `${n} months ahead`; };
 const chipMonth = ym => ym === thisMonth() ? "Now" : monthLabel(ym, {month: "short"}) + (ym.slice(0, 4) !== thisMonth().slice(0, 4) ? " ’" + ym.slice(2, 4) : "");
 // Bills has two views: the list, and a calendar of the month (paydays, bills, to-dos, spending). The last one you used is remembered.
@@ -6558,29 +6576,38 @@ budget(){
   const strip = monthStrip(ym => { const f = budgetFigures(ym); return {text: f.spent ? moneyShort(f.spent) : "—", neg: f.left < 0, bar: f.avail ? f.spent / f.avail : 0, barCls: f.left < 0 ? "bad" : f.avail && f.spent / f.avail >= .85 ? "warn" : ""}; });
   const rolled = F.avail !== S.categories.reduce((a, c) => a + (c.budget || 0), 0);
   const ao = obsForMonth(month).filter(o => o.auto), at = r2(ao.reduce((x, o) => x + o.amount, 0));
-  const planRow = (cls, label, v, meta, body, neg) => `<details class="drow bp-plan"><summary><div class="d-name"><b><i class="bp-dot ${cls}"></i>${label}</b><span class="d-meta">${meta}</span></div><div class="d-amt ${neg ? "neg" : ""}">${neg ? "−" : ""}${money(Math.abs(v))}</div></summary><div class="d-body">${body}</div></details>`;
-  const txr = (name, sub, v, cls, tone) => `<div class="nw-txr ${tone || ""}"><span>${name}${sub ? `<em class="${tone || ""}">${sub}</em>` : ""}</span><b class="${cls || ""}">${v}</b></div>`;
-  const lateKeys = new Set(BF.late.map(o => o.key)), nearKeys = new Set(BF.near.map(o => o.key));
+  // Your month's plan: rows like Categories below, but the color is the part of the plan and the bar is its share of the month's income
+  const planRow = (k, ico, label, sub, v, unit, body, neg) => { const pc = inc.income > 0 ? Math.round(Math.abs(v) / inc.income * 100) : 0;
+    return `<details class="drow bcx bpx bpx-${k}${neg ? " over" : ""}" data-plan="${k}" ${planOpen.has(k) ? "open" : ""}><summary>
+        <span class="bcx-ic" aria-hidden="true">${icon(ico, "i")}</span>
+        <div class="bcx-nm"><b>${label}</b><small>${sub}</small></div>
+        <div class="bcx-barw">${inc.income > 0 ? `<div class="bcx-bar"><i style="width:${Math.min(100, pc)}%"></i></div><div class="bcx-meta">${neg ? `${pc}% more than what's coming in` : `${pc}% of what's coming in`}</div>` : ""}</div>
+        <div class="bcx-amt ${neg ? "neg" : ""}"><b>${neg ? "−" : ""}${money(Math.abs(v))}</b><small>${unit}</small></div></summary><div class="d-body">${body}</div></details>`; };
+  const tile = (name, sub, v, tone, ico) => `<div class="bpt ${tone || ""}"><span class="bcx-ic" aria-hidden="true">${icon(ico || iconFor(name), "i")}</span><div class="bcx-nm"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ""}</div><strong>${v}</strong></div>`;
+  const tiles = list => `<div class="bpt-grid">${list.join("")}</div>`, head = (l, v) => `<div class="bpt-h"><b>${l}</b><span>${v}</span></div>`;
   const billObs = obsForMonth(month).filter(o => !o.onPlan && !o.auto).sort((a, b) => a.date < b.date ? -1 : 1);
-  const billsBody = `<p class="d-notes">Every bill and plan payment due in ${mName}, paid or not. This is set aside first, before your everyday budget.</p>
-    <div class="nw-tx">${billObs.map(o => lateKeys.has(o.key) ? txr(esc(o.name), `Past due · ${shortDate(o.date)}`, money(o.amount), "late", "late")
-      : txr(esc(o.name), `${nearKeys.has(o.key) ? dueIn(o).replace(/^d/, "D") + " · " : ""}${shortDate(o.date)}${o.paid ? " · paid" : ""}`, money(o.amount), o.paid ? "muted" : "", nearKeys.has(o.key) ? "soon" : "")).join("") || txr("No bills due this month", "", money(0))}</div>
-    <div class="bp-tot"><span>Total</span><b>${money(bills)}</b></div>`;
+  const billPaid = billObs.filter(o => o.paid), billLate = o => !o.paid && !inGrace(o) && (graceEnd(o) || o.date) < todayISO(), nLate = billObs.filter(billLate).length;
+  const billOpen = billObs.filter(o => !o.paid).sort((a, b) => billLate(b) - billLate(a)), owed = l => money(r2(l.reduce((a, o) => a + o.amount, 0)));
+  const billTile = o => { const n = daysBetween(todayISO(), o.date);
+    const [sub, tone] = o.paid ? [`Paid · due ${shortDate(o.date)}`, "paid"] : inGrace(o) ? [`Grace until ${shortDate(graceEnd(o))}`, "grace"] : billLate(o) ? [`Past due · ${shortDate(o.date)}`, "late"] : n <= 7 ? [`${dueIn(o).replace(/^d/, "D")} · ${shortDate(o.date)}`, "soon"] : [`Due ${shortDate(o.date)}`, ""];
+    return tile(o.name, sub, money(o.amount), tone); };
+  const billsBody = !billObs.length ? `<p class="d-notes">No bills due in ${mName}.</p>` : `${billOpen.length ? head("Still to pay", owed(billOpen)) + tiles(billOpen.map(billTile)) : `<p class="d-notes bpt-done">✓ Everything due in ${mName} is paid.</p>`}
+    ${billPaid.length ? `<details class="bpt-paid" data-plan="paid" ${planOpen.has("paid") ? "open" : ""}><summary><i>✓</i><b>Paid · ${billPaid.length}</b><span>${owed(billPaid)}</span></summary>${tiles(billPaid.map(billTile))}</details>` : ""}
+    <div class="d-acts"><button class="btn small" data-act="go" data-id="bills">Open Bills</button></div>`;
   const everyBody = `<p class="d-notes">Your category limits for groceries, gas, fun and the rest. When a bill already belongs to a category, that part is left out here so it isn't counted twice.</p>
-    <div class="nw-tx">${sh.everyParts.map(x => txr(esc(x.name), x.bills ? `${money(x.limit)} limit − ${money(x.bills)} in bills` : "", money(x.amt))).join("") || txr("No limits set yet", "", money(0))}</div>
-    <div class="bp-tot"><span>Total</span><b>${money(sh.everyday)}</b></div>`;
+    ${sh.everyParts.length ? tiles(sh.everyParts.map(x => tile(x.name, x.bills ? `${money(x.limit)} limit − ${money(x.bills)} in bills` : "", money(x.amt)))) : `<p class="d-notes">No limits set yet.</p>`}`;
   const goalsBody = sh.goals ? `<p class="d-notes">What to put toward your savings goals and extra debt payments this month to stay on track for their dates.</p>
-    <div class="nw-tx">${sh.goalParts.map(x => txr(esc(x.name), x.type === "debt" ? "debt" : x.type === "extra" ? "" : "savings", money(x.amt))).join("")}</div>
-    <div class="bp-tot"><span>Total</span><b>${money(sh.goals)}</b></div>` : `<p class="d-notes">Nothing planned yet. Add a savings goal or a debt in Goals and its monthly share shows up here.</p>`;
+    ${tiles(sh.goalParts.map(x => tile(x.name, x.type === "debt" ? "Debt" : x.type === "extra" ? "" : "Savings", money(x.amt), "", x.type === "savings" ? "target" : x.type === "debt" || x.type === "extra" ? "card" : "target")))}` : `<p class="d-notes">Nothing planned yet. Add a savings goal or a debt in Goals and its monthly share shows up here.</p>`;
+  const sumRow = (k, l, v) => `<div class="bps"><i class="bpx-${k}"></i><span>${l}</span><b>${v}</b></div>`;
   const freeBody = `<p class="d-notes">${free < 0 ? "Your plan is a little over what you'll earn. Trim a limit or move a goal date to even it out." : "What's left after bills, your everyday budget and goals. Use it however you like."}</p>
-    <div class="nw-tx">${txr("Coming in", inc.how ? inc.how.toLowerCase() : "", money(inc.income))}${txr("Bills &amp; plan payments", "", "−" + money(bills))}${txr("Everyday budget", "", "−" + money(sh.everyday))}${txr("Goals &amp; extra debt", "", "−" + money(sh.goals))}</div>
-    <div class="bp-tot"><span>${free < 0 ? "Over by" : "Free to spend"}</span><b class="${free < 0 ? "neg" : ""}">${money(Math.abs(free))}</b></div>`;
+    <div class="bps-box">${sumRow("in", "Coming in", money(inc.income))}${sumRow("bills", "Bills &amp; plans", "−" + money(bills))}${sumRow("every", "Everyday budget", "−" + money(sh.everyday))}${sumRow("goals", "Goals &amp; extra debt", "−" + money(sh.goals))}
+    <div class="bps tot"><span>${free < 0 ? "Over by" : "Free to spend"}</span><b class="${free < 0 ? "neg" : ""}">${money(Math.abs(free))}</b></div></div>`;
   const plan = S.pay || inc.income ? `${pnSection(`Your month's plan <span class="muted">· where ${money(inc.income)} goes</span>`)}
-    <div class="nw-list">
-      ${planRow("ps-bills", "Bills &amp; plan payments", bills, `${billObs.length} this month · ${billObs.filter(o => o.paid).length} paid${BF.late.length ? ` · <span class="late">${BF.late.length} past due</span>` : ""}`, billsBody)}
-      ${planRow("ps-every", "Everyday budget", sh.everyday, "your category limits", everyBody)}
-      ${planRow("ps-goals", "Goals &amp; extra debt", sh.goals, sh.goals ? "this month's share" : "none planned", goalsBody)}
-      ${planRow("ps-free", free < 0 ? "Over what you'll earn" : "Free to spend", free, free < 0 ? "trim a limit or move a goal date" : "use it however you like", freeBody, free < 0)}
+    <div class="nw-list bcx-list">
+      ${planRow("bills", "list", "Bills &amp; plans", nLate ? `<span class="late">${nLate} past due</span>` : !billObs.length ? "None due" : billOpen.length ? `${billOpen.length} left to pay` : "All paid", bills, `${billPaid.length} of ${billObs.length} paid`, billsBody)}
+      ${planRow("every", iconFor("Groceries"), "Everyday budget", "Your category limits", sh.everyday, "this month", everyBody)}
+      ${planRow("goals", "target", "Goals &amp; extra debt", sh.goals ? "This month's share" : "None planned", sh.goals, "this month", goalsBody)}
+      ${planRow("free", "wallet", free < 0 ? "Over your income" : "Free to spend", free < 0 ? "Trim a limit or goal" : "Use it how you like", free, free < 0 ? "over" : "left", freeBody, free < 0)}
     </div>
     ${at ? `<div class="autonote"><span class="pill auto">✓ Auto</span><span>Also taken out of your paychecks before they land: <b>${money(at)}</b> (${[...new Set(ao.map(o => o.name))].map(esc).join(", ")}). Already covered, so it isn't counted again above.</span></div>` : ""}` : "";
   return `<div class="card lpx-hero bud-hero"><div class="lpx-top">${lpxRing(F.avail ? F.spent / F.avail : 0, `${F.left < 0 ? "−" : ""}${money(Math.abs(F.left))}`, F.left < 0 ? "over" : "left", {over: F.left < 0, hero: true})}
