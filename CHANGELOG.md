@@ -10,6 +10,8 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - What would it take? was removed from Goals.
 - Home: Where it's going has a chart of this month's spending against last month's, with the difference by the same day. Recent shows six rows at most, up to three of them pending, and both cards fill the same height.
 - Sleep is logged in two steps: Good night when you go to bed, I'm awake when you're up. Naps can be added to the same day, and past nights or just the hours still work.
+- Eat: the date and Quick add share one card, and on other days the box names the day you're adding to. Back to today sits next to the date.
+- Health, Today: food, Today's list, medications and Patterns fill two columns that end at the same height, in place of a food card stretched to match the other side.
 - New font, Inter, with Figtree and Nunito as choices.
 - One sidebar on computers, with a color for each group. The other sidebar styles are gone.
 - Font, color, tab style and text size share one Look card in Settings, App & display.
