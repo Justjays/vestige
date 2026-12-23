@@ -31,12 +31,12 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:roun
 ::view-transition-group(tab-box){animation-duration:.48s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 /* Page openings */
-.hero{padding:52px 0 44px;max-width:860px}
-.hero h1{font-size:clamp(33px,4.3vw,50px);line-height:1.13;font-weight:600;letter-spacing:-.032em;text-wrap:balance}
-.hero p{margin-top:18px;font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--soft);max-width:660px;text-wrap:pretty}
-.hero.home{max-width:960px;padding-top:60px}.hero.home h1{font-size:clamp(35px,4.8vw,57px)}
-.up{display:inline-flex;align-items:center;gap:4px;margin:0 0 16px -5px;color:var(--muted);font-size:15px;font-weight:600}.up svg{width:19px;height:19px}.up:hover{color:var(--ink)}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px;color:var(--soft)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:900px;margin:0 auto;padding:60px 0 52px}
+.hero h1{font-size:clamp(37px,5.6vw,66px);line-height:1.06;font-weight:600;letter-spacing:-.042em;text-wrap:balance}.hero h1 i{font-style:normal;color:var(--accent)}
+.hero p{margin-top:20px;font-size:clamp(18px,1.6vw,20px);line-height:1.55;color:var(--soft);max-width:640px;text-wrap:balance}
+.hero.home{max-width:1100px;padding:76px 0 60px}.hero.home h1{font-size:clamp(45px,8.6vw,108px);line-height:1;letter-spacing:-.052em}.hero.home p{margin-top:26px}
+.up{display:inline-flex;align-items:center;gap:4px;margin:0 0 18px -9px;color:var(--muted);font-size:15px;font-weight:600}.up svg{width:19px;height:19px}.up:hover{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:28px;color:var(--soft)}
 .btn,.btnx{display:inline-block;background:var(--panel-2);border:1px solid #38425A;border-radius:14px;padding:12px 22px;font-weight:600}:is(.btn,.btnx):hover{border-color:var(--accent)}
 /* Panels and rows */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:10px 26px}
@@ -52,7 +52,7 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:roun
 .lead{padding:16px 0;font-size:18px;color:var(--ink)}
 .panel>.rows+p{border-top:1px solid var(--line);padding:16px 0;color:var(--soft)}
 .act{padding:16px 0 18px}.panel.text .act{padding:4px 0 0}
-.note{border:1px solid color-mix(in srgb,#E8C468 38%,transparent);border-radius:18px;padding:16px 22px;color:var(--soft);margin-top:14px}.hero+.note{margin:0 0 44px;max-width:max-content}.note b{color:#E8C468;font-weight:600}
+.note{border:1px solid color-mix(in srgb,#E8C468 38%,transparent);border-radius:18px;padding:16px 22px;color:var(--soft);margin-top:14px}.hero+.note{margin:0 auto 52px;max-width:max-content}.note b{color:#E8C468;font-weight:600}
 .fine{margin-top:16px;color:var(--muted);font-size:15px}
 .steps{counter-reset:s}.steps li{counter-increment:s;position:relative;padding:16px 0 16px 51px;color:var(--soft)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:13px;width:36px;height:36px;border-radius:11px;background:var(--panel-2);color:var(--teal);font-weight:600;font-size:15px;display:grid;place-items:center}
@@ -67,13 +67,18 @@ svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:roun
 .stats b{display:block;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats span{display:block;margin-top:4px;color:var(--muted);font-size:15px;line-height:1.45}
 .stats.zero b,.stats.words b{color:var(--teal)}.stats.words b{font-size:22px;letter-spacing:-.02em}
 .hero+.stats{margin-bottom:52px}
-/* Long pages: a list down the side, like the app's sidebar. The outline follows you as you scroll. */
-.doc{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0 52px;align-items:start;padding-bottom:84px}
-.rail{position:sticky;top:116px;display:flex;flex-direction:column;gap:2px}
-.rail a{position:relative;z-index:1;display:grid;grid-template-columns:19px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 13px;border-radius:12px;color:var(--muted);font-size:15px;font-weight:500;line-height:1.35}
-.rail svg{width:19px;height:19px;color:var(--c,var(--accent))}.rail em{font-style:normal;font-size:13px}
-.rail a:hover,.rail a.on{color:var(--ink)}
-.rail i{position:absolute;left:0;right:0;top:0;border:1px solid var(--accent);border-radius:12px;background:var(--panel-2);box-shadow:var(--glow);transition:transform .38s cubic-bezier(.3,.9,.25,1),height .38s cubic-bezier(.3,.9,.25,1)}
+/* Long pages: a trail down the side. Each stop is a tile; the line and the lit tile follow you as you scroll. */
+.doc{display:grid;grid-template-columns:262px minmax(0,1fr);gap:0 48px;align-items:start;padding-bottom:84px}
+.rail{position:sticky;top:122px;display:flex;flex-direction:column;gap:6px}
+.rail::before,.rail i{content:"";position:absolute;left:26px;top:27px;width:2px;border-radius:2px}
+.rail::before{bottom:27px;background:var(--line)}
+.rail i{height:0;background:linear-gradient(rgba(255,122,69,.3),var(--accent));transition:height .42s cubic-bezier(.3,.9,.25,1)}
+.rail a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 14px 7px 7px;border-radius:17px;color:var(--muted);font-size:15px;font-weight:500;line-height:1.3;transition:color .2s,background .2s}
+.rail svg{position:relative;z-index:1;width:40px;height:40px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);transition:color .25s,background .25s,border-color .25s,box-shadow .25s}
+.rail em{font-style:normal;font-size:13px}
+.rail a:hover{color:var(--ink);background:var(--panel)}.rail a:hover svg{color:var(--c,var(--accent));border-color:color-mix(in srgb,var(--c,var(--accent)) 60%,var(--line))}
+.rail a.past svg{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.rail a.on{color:var(--ink);font-weight:600}.rail a.on svg{color:#1A0C05;background:var(--accent);border-color:var(--accent);box-shadow:0 0 22px -4px var(--accent)}
 .col{min-width:0}
 .sec+.sec,.sec+.plain{margin-top:52px}
 .sec>h2,.plain>h2{display:flex;align-items:center;gap:13px;margin-bottom:16px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.022em}
@@ -114,7 +119,7 @@ main>section:last-child{margin-bottom:84px}main>.plain:last-child{margin-bottom:
 .fline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;font-size:14px;color:var(--muted)}.fline nav{display:flex;flex-wrap:wrap;gap:8px 22px}.fline a{font-weight:500}.fline a:hover{color:var(--ink)}
 /* Big screens: scale the whole page up so it fills the window */
 @media (min-width:1600px){body{zoom:1.12}}@media (min-width:1800px){body{zoom:1.24}}@media (min-width:2000px){body{zoom:1.36}}@media (min-width:2250px){body{zoom:1.5}}@media (min-width:2550px){body{zoom:1.68}}@media (min-width:2900px){body{zoom:1.9}}@media (min-width:3400px){body{zoom:2.2}}
-@media (max-width:1080px){.tabs a{width:82px}.doc{grid-template-columns:200px minmax(0,1fr);gap:0 32px}.three>:first-child .rows{grid-template-columns:repeat(2,minmax(0,1fr))}.three>:first-child li:nth-child(3){border-top:1px solid var(--line)}.site .brand{font-size:0;gap:0}}
+@media (max-width:1080px){.tabs a{width:82px}.doc{grid-template-columns:234px minmax(0,1fr);gap:0 24px}.rail a{font-size:14px;gap:11px;padding-right:6px}.three>:first-child .rows{grid-template-columns:repeat(2,minmax(0,1fr))}.three>:first-child li:nth-child(3){border-top:1px solid var(--line)}.site .brand{font-size:0;gap:0}}
 @media (min-width:761px) and (max-width:880px){.tabs a{width:74px;font-size:12px}}
 /* Phones: like the app, the logo row slides away and the icons stay */
 @media (max-width:760px){
@@ -122,7 +127,7 @@ main>section:last-child{margin-bottom:84px}main>.plain:last-child{margin-bottom:
  .site{top:-58px}.site .wrap{grid-template-columns:1fr auto;gap:0;padding:0 8px 6px}
  .site .brand{font-size:20px;gap:10px;padding-left:10px;height:58px}.site .brand svg{width:31px;height:31px}.open{grid-area:1/2;padding:8px 14px;font-size:14px;margin-right:10px}
  .tabs{grid-area:2/1/3/3;gap:0;padding-top:5px}.tabs a{flex:1 1 0;width:auto;min-width:0;font-size:11px;letter-spacing:-.015em}.tabs a span{padding:8px 0 7px;gap:4px}.tabs svg{width:20px;height:20px}.tabs .n{display:inline}.tabs .w{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .hero,.hero.home{padding:34px 0 32px}.doc{display:block;padding-bottom:60px}.rail{display:none}
+ .hero{padding:38px 0 34px}.hero.home{padding:46px 0 38px}.doc{display:block;padding-bottom:60px}.rail{display:none}
  .panel{padding:6px 18px;border-radius:20px}.panel.text{padding:18px}.box{padding:20px 18px 8px}.qa,.qs{padding:2px 18px}.qa p{padding-right:0}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{padding:15px 16px}.stats b{font-size:27px}.stats.words b{font-size:19px}
  .two,.three,.watch,.qs{grid-template-columns:minmax(0,1fr)}.two,.three,.watch{margin-top:48px}.qs>div+div{border-top:1px solid var(--line)}

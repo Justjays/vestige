@@ -7,8 +7,9 @@ const items = rail ? [...rail.querySelectorAll('a')].map((a) => [a, document.get
 let box, held = 0;
 function light(a) {
   if (!box) { box = document.createElement('i'); rail.prepend(box); }
-  items.forEach(([x]) => { x.classList.toggle('on', x === a); if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
-  box.style.height = a.offsetHeight + 'px'; box.style.transform = `translateY(${a.offsetTop}px)`;
+  const at = items.findIndex(([x]) => x === a);
+  items.forEach(([x], n) => { x.classList.toggle('on', n === at); x.classList.toggle('past', n < at); if (n === at) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  box.style.height = a.offsetTop + a.offsetHeight / 2 - items[0][0].offsetHeight / 2 + 'px';
 }
 function follow() {
   bar.classList.toggle('stuck', scrollY > 8);
