@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8rK+/uBiyLRocnA6nr1D4iHUOeoaUtJrw5GyfYORy60=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="5e87bd21f19e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-D9AxUkwI8jux9Qn0pEI/j9aK40kmROkD+ADMAAAwhaE=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="31be41a0b087">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2313,11 +2313,10 @@ dialog.act-sheet[open]{animation:asUp .22s ease-out}
 .sn-row > :first-child{margin-left:auto}
 .sn-row > :last-child{margin-right:auto}
 @media (max-width:860px){
-  .tabbar.no-you{grid-template-columns:1fr 1fr 64px 1fr !important}
-  .tabbar{display:grid !important;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;justify-items:center;height:calc(52px + env(safe-area-inset-bottom)) !important;padding:0 4px env(safe-area-inset-bottom) !important}
+  .tabbar.no-you{grid-template-columns:1fr 1fr 1fr !important}
+  .tabbar{display:grid !important;grid-template-columns:repeat(4,1fr);align-items:center;justify-items:center;height:calc(52px + env(safe-area-inset-bottom)) !important;padding:0 4px env(safe-area-inset-bottom) !important}
   .tabbar button{width:100%;padding:5px 0 4px;gap:3px;font-size:10px;letter-spacing:.01em}
   .tabbar svg.i{width:21px;height:21px}
-  .tabbar .tab-more svg.i{fill:currentColor;stroke:none}
   .tabbar .tab-add{width:40px;height:40px;padding:0;justify-self:center}
   .tabbar .tab-add svg.i{width:22px;height:22px}
   main{padding-bottom:calc(52px + 28px + env(safe-area-inset-bottom)) !important}
@@ -3410,6 +3409,10 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
   html[data-tabs=hud] .topbar .sn-tab.sn-two{gap:2px} html[data-tabs=hud] .topbar .sn-tab.sn-two .sn-ico{width:17px;height:17px}
   html[data-tabs=hud] .topbar .sn-tab.sn-two > span{white-space:normal;font-size:9px;line-height:1.1;letter-spacing:-.025em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:break-word}
   html[data-tabs=hud] .topbar .sn-row > .sn-tab.sn-back{flex-basis:38px;width:38px}
+  .topbar .sn-dots:not([hidden]){display:flex !important;justify-content:center;gap:0;height:14px;margin-top:-13px !important}
+  .sn-dots button{all:unset;cursor:pointer;width:18px;height:14px;display:grid;place-items:center} .sn-dots button::before{content:"";width:5px;height:5px;border-radius:9px;background:var(--faint);opacity:.5;transition:width .2s,background .2s}
+  .sn-dots button.on::before{width:14px;background:var(--accent);opacity:1} .sn-dots button:focus-visible::before{outline:2px solid var(--accent);outline-offset:2px}
+  #subnavM .sn-row:not(.sn-over),#subnavP .sn-row:not(.sn-over){touch-action:pan-y}
   .pg-name{font-weight:500;color:var(--muted);padding-left:10px;margin-left:1px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   /* installed on a phone with a notch: keeps the rows that slid away from showing behind the clock */
   body.slide .sl-cap{display:block;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:31;background:var(--bg)}
@@ -3421,7 +3424,7 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-tile"><svg class="sp-logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgSpG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgSpE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgSpE)"/><g fill="none" stroke="url(#vgSpG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg></div><b>Vestige</b></div>
-<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige<span class="pg-name" id="pgName" hidden></span></span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="subnav" id="subnavP"></div></div><div class="sl-cap" aria-hidden="true"></div>
+<div class="topbar"><span class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgTopG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgTopE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgTopE)"/><g fill="none" stroke="url(#vgTopG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige<span class="pg-name" id="pgName" hidden></span></span><button type="button" class="avbtn" data-act="avMenu" aria-label="Your menu" aria-haspopup="true"><i class="av-i"></i><em class="av-dot"></em></button><div class="subnav" id="subnavM"></div><div class="subnav" id="subnavP"></div><div class="subnav sn-dots" id="snDots" hidden></div></div><div class="sl-cap" aria-hidden="true"></div>
 <div class="scrim" id="scrim"></div>
 <nav>
   <div class="brand"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="vgNavG" gradientUnits="userSpaceOnUse" x1="52" y1="40" x2="148" y2="150"><stop offset="0" stop-color="#9AA6F0"/><stop offset="1" stop-color="#4FB8A4"/></linearGradient><radialGradient id="vgNavE" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9AA6F0" stop-opacity=".42"/><stop offset="1" stop-color="#9AA6F0" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" rx="46" fill="#0B0E14"/><rect x=".5" y=".5" width="199" height="199" rx="45.5" fill="none" stroke="#fff" stroke-opacity=".1"/><g transform="translate(100 101) scale(0.9) translate(-100 -101)"><ellipse cx="100" cy="100" rx="78" ry="66" fill="url(#vgNavE)"/><g fill="none" stroke="url(#vgNavG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" style="fill:none"><path style="fill:none" transform="translate(0 -30)" opacity=".18" d="M52 62L100 142L148 62"/><path style="fill:none" transform="translate(0 -15)" opacity=".42" d="M52 62L100 142L148 62"/><path style="fill:none" d="M52 62L100 142L148 62"/></g><circle cx="100" cy="174" r="15" fill="#FF7A45" opacity=".25"/><circle cx="100" cy="174" r="7" fill="#FF7A45"/></g></svg>Vestige</div>
@@ -3468,7 +3471,7 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
     </div>
   </form>
 </dialog>
-<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><circle cx="16" cy="14" r="1.2"/></svg><span>Money</span></button><button class="tab-add" data-act="plusMenu" aria-label="Add something" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-view="lifetoday" data-you><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg><span>You</span></button><button class="tab-more" data-act="avMenu" aria-label="More: person, save file, settings and theme" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/></svg><span>More</span></button></div>
+<div class="tabbar"><button data-view="dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></button><button data-view="budget"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><circle cx="16" cy="14" r="1.2"/></svg><span>Money</span></button><button data-view="lifetoday" data-you><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg><span>You</span></button><button class="tab-add" data-act="plusMenu" aria-label="Add something" aria-haspopup="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <dialog id="askDlg" class="askdlg"><form method="dialog"><p id="askMsg"></p><div class="mactions"><button type="button" class="btn" id="askNo">Cancel</button><button class="btn primary" id="askYes">Yes</button></div></form></dialog>
 <input type="file" id="csvFile" hidden>
 
@@ -16130,17 +16133,22 @@ const slideTop = () => parseFloat(document.body.style.getPropertyValue("--slide"
 // Short names for the phone row, so every icon box can be the same size. The full name is still what a screen reader says.
 const SN_SHORT = {"Transactions": "Activity", "Net worth": "Worth", "This month": "Month", "Subscriptions": "Subs", "Pay over time": "Pay later", "Owed to you": "Owed", "All accounts": "All", "Overview": "Main", "Spending": "Spent", "Checkups": "Checks", "Everyone": "All", "Inventory": "Items", "Key dates": "Dates", "Categories": "Limits", "Own and owe": "Details", "Calendar": "Dates", "Debt plan": "Plan", "Coming up": "Soon",
   "Maintenance": "Care", "Household": "House", "Credentials": "Creds", "Flashcards": "Cards", "Emergency sheet": "Sheet", "Lock now": "Lock", "On this day": "This day"};
-let secUp = false, secView = "", secKeep = false;   // secUp: the area's pages are showing instead of the page's own icons
-const secGroup = v => GROUPS[GROUP_OF[v]] || GROUPS[GROUP_OF[SIDE_OF[v]]];
+let secUp = false, secView = "", secKeep = false, secSee = null;   // secUp: the area's pages are showing instead of the page's own icons
+// The areas you can swipe through on the icon row, the same ones the sidebar has. secSee: the one being looked at, if it isn't the page's own.
+const AREAS = () => SIDENAV.map(([l, it]) => ({title: l || "Home", tabs: it.filter(x => viewOn(x[0]))})).filter(a => a.tabs.length);
+const secGroup = v => AREAS().find(a => a.tabs.some(([k]) => k === v || k === SIDE_OF[v])) || null;
 function slideMeasure(){ const bar = $(".topbar"), row = [$("#subnavP"), $("#subnavM")].find(r => r && r.offsetParent); if (row && bar) document.body.style.setProperty("--slide", Math.max(0, row.offsetTop) + "px"); }
 function snShort(b, two){ const s = b.querySelector("span") || b, l = s.textContent.trim(); b.setAttribute("aria-label", l); if (two) b.classList.add("sn-two"); else s.textContent = SN_SHORT[l] || l.replace(/ \(\d+\)$/, ""); }
 function slideSync(){
   const row = $("#subnavP"), sec = $("#subnavM"); if (!row || !sec) return;
-  if (view !== secView && !secKeep) secUp = false; secView = view; secKeep = false;
-  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && SL_TABS.includes(s.firstElementChild.dataset.act)), many = view !== "settings" && sec.querySelectorAll(".sn-tab").length > 1, use = !!src, G = secGroup(view);
-  document.body.classList.toggle("slide", use); document.body.classList.toggle("sec-up", use && many && secUp); row.innerHTML = "";
-  const nm = $("#pgName"), t = sectionLabel() || TITLES[view] || ""; if (nm) { nm.textContent = t; nm.hidden = view === "dashboard" || !t; }
-  if (view !== "settings") sec.querySelectorAll(".sn-tab").forEach(b => snShort(b));
+  if (view !== secView && !secKeep) { secUp = false; secSee = null; } secView = view; secKeep = false;
+  const A = AREAS(), own = secGroup(view), G = own && (A.find(a => a.title === secSee) || own); if (!secUp) secSee = null;
+  if (G) sec.innerHTML = `<div class="sn-row" role="tablist" aria-label="${esc(G.title)}">${G.tabs.map(([v, l, i]) => { const on = v === view || SIDE_OF[view] === v; return `<button type="button" role="tab" aria-selected="${on}" class="sn-tab ${on ? "on" : ""}" data-act="go" data-id="${v}">${icon(i, "ico sn-ico")}<span>${esc(l)}</span></button>`; }).join("")}</div>`;
+  const src = [...document.querySelectorAll("#view > .seg.act-tabs")].find(s => s.firstElementChild && SL_TABS.includes(s.firstElementChild.dataset.act)), many = !!G, use = !!src;
+  document.body.classList.toggle("slide", use); document.body.classList.toggle("sec-up", use && many && secUp); if (G) document.body.classList.add("has-subnav"); row.innerHTML = "";
+  const nm = $("#pgName"), up = G && secUp, t = up ? G.title : view === "dashboard" ? "Home" : sectionLabel() || TITLES[view] || ""; if (nm) { nm.textContent = t; nm.hidden = !t; }
+  const dots = $("#snDots"); if (dots) { dots.hidden = !G || A.length < 2; dots.innerHTML = dots.hidden ? "" : A.map(a => `<button type="button" class="${a.title === G.title ? "on" : ""}" data-act="secDot" data-id="${esc(a.title)}" aria-label="${esc(a.title)}"${a.title === G.title ? ' aria-current="true"' : ""}></button>`).join(""); }
+  if (G) sec.querySelectorAll(".sn-tab").forEach(b => snShort(b));
   if (use) {
     src.classList.add("sl-src");
     row.innerHTML = `<div class="sn-row" role="tablist"></div>`; const R = row.firstElementChild;
@@ -16150,14 +16158,24 @@ function slideSync(){
       snShort(t, ["txAcct", "garPick"].includes(b.dataset.act) && b.dataset.id !== "all"); });
   }
   const on = (document.body.classList.contains("sec-up") ? sec : row).querySelector(".on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2;
+  [sec, row].forEach(x => { const R = x.firstElementChild; if (R) R.classList.toggle("sn-over", R.scrollWidth > R.clientWidth + 4); });
   slideMeasure();
 }
-Object.assign(actions, { secBack(){ secUp = true; slideSync(); } });
-// The bottom bar's Money and You always bring up that area's pages. Already there: the page you're on stays put.
+// Swiping the icon row (or tapping a dot) goes through the areas and around again. The page underneath stays until you pick one.
+function secGo(title, dir){ secSee = title; secUp = true; secKeep = true; slideSync(); const R = $("#subnavM .sn-row"); if (R && R.animate && dir && !matchMedia("(prefers-reduced-motion:reduce)").matches) R.animate([{transform: `translateX(${dir * 60}%)`, opacity: 0}, {transform: "none", opacity: 1}], {duration: 220, easing: "cubic-bezier(.2,.8,.2,1)"}); }
+function secStep(d){ const A = AREAS(), own = secGroup(view), cur = A.findIndex(a => a.title === (secSee || (own || {}).title)); if (cur < 0 || A.length < 2) return; secGo(A[(cur + d + A.length) % A.length].title, d); }
+Object.assign(actions, { secBack(){ secSee = null; secUp = true; slideSync(); }, secDot(t){ const A = AREAS(), own = secGroup(view), i = A.findIndex(a => a.title === t), c = A.findIndex(a => a.title === (secSee || (own || {}).title)); secGo(t, Math.sign(i - c)); } });
+{ const bar = $(".topbar"); let sx = 0, sy = 0, R = null, on = false;
+  const end = e => { if (!R) return; const el = R, dx = e.changedTouches && e.type === "touchend" ? e.changedTouches[0].clientX - sx : 0, was = on; R = null; on = false; el.style.transform = el.style.opacity = "";
+    if (was) { if (e.cancelable) e.preventDefault(); if (Math.abs(dx) > 45) secStep(dx < 0 ? 1 : -1); } };
+  bar.addEventListener("touchstart", e => { R = null; on = false; const x = e.target.closest("#subnavM .sn-row, #subnavP .sn-row, #snDots"); if (!x || e.touches.length > 1 || x.classList.contains("sn-over") || !secGroup(view)) return; R = x.id === "snDots" ? [$("#subnavP .sn-row"), $("#subnavM .sn-row")].find(r => r && r.offsetParent) || x : x; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+  bar.addEventListener("touchmove", e => { if (!R) return; const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy; if (!on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { R = null; return; } if (Math.abs(dx) < 10) return; on = true; } if (e.cancelable) e.preventDefault(); R.style.transform = `translateX(${dx * .7}px)`; R.style.opacity = Math.max(.25, 1 - Math.abs(dx) / 260); }, {passive: false});
+  bar.addEventListener("touchend", end); bar.addEventListener("touchcancel", end); }
+// The bottom bar's Home, Money and You always bring up that area's pages. Already there: the page you're on stays put.
 document.addEventListener("click", e => {
-  const b = e.target.closest(".tabbar [data-view]"); if (b) { const G = secGroup(b.dataset.view); secUp = !!G; secKeep = true;
-    if (G && G === secGroup(view) && document.body.classList.contains("slide") && !document.body.classList.contains("sec-up")) { e.stopPropagation(); e.preventDefault(); slideSync(); } return; }
-  if (e.target.closest("#subnavM .sn-tab")) secUp = false;
+  const b = e.target.closest(".tabbar [data-view]"); if (b) { const G = secGroup(b.dataset.view); secUp = !!G; secSee = null; secKeep = true;
+    if (G && G.title === (secGroup(view) || {}).title && document.body.classList.contains("slide") && !document.body.classList.contains("sec-up")) { e.stopPropagation(); e.preventDefault(); slideSync(); } return; }
+  if (e.target.closest("#subnavM .sn-tab")) { secUp = false; secSee = null; }
 }, true);
 // The plus button: the same labeled choices on every page
 const PLUS = [["tx", "Transaction", "wallet", "transactions"], ["bill", "Bill", "receipt", "bills"], ["goal", "Goal", "flag", "goals"], ["food", "Food", "dining", "health"], ["water", "Water", "water", "health"], ["weight", "Weight", "scale", "health"], ["sleep", "Sleep", "moon", "health"], ["journal", "Journal", "pen", "lifetoday"]];
