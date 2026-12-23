@@ -54,7 +54,7 @@ CHECKS = {
     const p = actions.delTx('bk2'); await new Promise(r => setTimeout(r, 50)); document.querySelector('#askYes').click(); await p;
     return [!b.paid[ym] && bal() === 1000, {bal: bal(), paid: b.paid[ym]}]; })()""",
   "Settings switch turns it on and off; hidden in auto mode": """(() => {""" + SETUP + """
-    view = 'settings'; stTab = 'accounts'; render(); const cb = document.querySelector('[data-billbal]'); cb.click(); const on = S.billBal === true;
+    view = 'settings'; stOpen = 'bal'; render(); const cb = document.querySelector('[data-billbal]'); cb.click(); const on = S.billBal === true;
     render(); document.querySelector('[data-billbal]').click(); const off = S.billBal === false; S.balAuto = true; render();
     return [on && off && !document.querySelector('[data-billbal]'), {on, off}]; })()""",
   "A tampered backup can't plant bad balance records": """(async () => {

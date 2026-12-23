@@ -48,7 +48,7 @@ Your pick doesn't hide anything, and you can close this screen with the X. **Loo
 Money setup has three short steps, and you can skip any of them. If you skip it all, start it later from **Budget** or **Home**.
 
 ### Your accounts
-Enter what's in checking. You can also add savings and one credit card. You can add more accounts later in **Settings → Accounts & pay**.
+Enter what's in checking. You can also add savings and one credit card. You can add more accounts later in **Settings → Money**.
 
 ### How do you get paid?
 Pick the one that fits.
@@ -63,7 +63,7 @@ Both ask how often you're paid (every week, every 2 weeks, twice a month or once
   <img src="images/setup-pay-salary.png" width="260" alt="Setup: salary">
 </p>
 
-You can switch later in **Settings → Accounts & pay → How you're paid**. Switching only shows or hides things. Your hours, pay rates and logged paychecks are always kept.
+You can switch later in **Settings → How you're paid**. Switching only shows or hides things. Your hours, pay rates and logged paychecks are always kept.
 
 > **Already using Vestige?** If you set up pay rates, you're set to *By the hour* automatically. Otherwise you'll see a one-time **How do you get paid?** card on Home. One tap answers it.
 

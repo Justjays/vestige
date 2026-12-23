@@ -103,13 +103,13 @@ Health numbers like BMI and calorie targets are estimates, not medical advice.
 
 ## Settings
 
-| Tab | What's there |
+Settings is one page of rows. Each row shows what it's set to; tap it to change it there. The icons at the top take you to a part.
+
+| Part | What's there |
 | --- | --- |
-| **Import & export** | Import a CSV of transactions from your bank, bring in past history, connect bank sync (if you have it), and export everything |
-| **Rules** | Automatically rename, sort or hide bank lines as they come in (for example, "contains STARBUCKS → Dining Out") |
-| **Save & backup** | Your save file, backups, automatic safety copies, and **Your devices** (sync) |
-| **Accounts & pay** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
-| **Sections** | Hide any part of Vestige you don't use |
-| **App & display** | Font, tab style, color (Ember, Verdigris, Dusk, Rose or Vellum), text size, reminders and a password for your save file |
-| **Life** | Show or hide Life, your daily target, Life reminders, and Life's version and patch notes |
-| **Start over** | Erase all data in your profile and go back to first-time setup (make a backup first) |
+| **Data** | Your save file, backups, automatic safety copies, sync between devices, and sample data |
+| **Money** | Your accounts, how balances change, **How you're paid**, your paycheck schedule and pay rates, and people (add a partner with separate money) |
+| **Import** | Import a CSV of transactions from your bank, bring in past history, connect bank sync (if you have it), rules that rename, sort or hide bank lines, and export everything |
+| **Look** | Color (Ember, Verdigris, Dusk, Rose or Vellum), font, tab style, text size, which sections show, Life, and hide amounts |
+| **Alerts** | Bill reminders, phone notifications and Life reminders |
+| **App** | Your daily target, a password for your save file, installing Vestige, Life Labs, tips, and erasing all data (make a backup first) |

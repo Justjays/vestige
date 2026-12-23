@@ -9,13 +9,13 @@ Yes. Every section is free, with no ads and no tracking. Bank sync will be an op
 No. There's nothing to sign up for.
 
 **Does Vestige connect to my bank?**
-Only if you want it to. You can enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import & export**. Vestige skips anything you already have. Bank sync, through Plaid, is an optional add-on in private testing. See [Data and privacy](data-and-privacy.md).
+Only if you want it to. You can enter transactions yourself, or download a CSV file from your bank's website and import it in **Settings → Import and export**. Vestige skips anything you already have. Bank sync, through Plaid, is an optional add-on in private testing. See [Data and privacy](data-and-privacy.md).
 
 **Does Marking a bill paid change my balance?**
-Not by default. It only checks the bill off. Your balances change when you update them from your bank. To have balances move with new transactions instead, see **Settings → Accounts & pay → How balances change**.
+Not by default. It only checks the bill off. Your balances change when you update them from your bank. To have balances move with new transactions instead, see **Settings → Money → How balances change**.
 
 **I'm paid by the hour / on salary. Can I switch?**
-Yes: **Settings → Accounts & pay → How you're paid**. Switching only shows or hides things. Hours, pay rates and logged paychecks are kept.
+Yes: **Settings → How you're paid**. Switching only shows or hides things. Hours, pay rates and logged paychecks are kept.
 
 **Where did the Calendar go?**
 It's in **Plans** now, with paydays, bills, to-dos and important dates together.
@@ -26,7 +26,7 @@ Work through these in order:
 
 1. **Are you in the same browser and at the same web address as before?** Each browser, and each web address, keeps its own data. On iPhone, make sure you opened the **Home Screen app**, not a Safari tab (or the other way around).
 2. **Using a save file?** On the welcome screen, choose **Open my save file** and pick it.
-3. **Have a backup?** **Settings → Save & backup → Restore from backup…**
+3. **Have a backup?** **Settings → Backup → Restore from backup…**
 4. **Something just went wrong after an import or update?** **Your menu → Safety copies** can roll back to a copy from before.
 5. **Using sync?** Pair this device again with your phrase (see [Sync](sync.md)), and your data comes back from your other device.
 
@@ -52,7 +52,7 @@ Check that both devices use the **same relay address** and that the phrase is ty
 Your relay holds 8 mailboxes by default, one per set of paired devices. **Make a new phrase** erases the old mailbox before starting a new one, so this usually only happens if several groups of devices share one relay. Turn sync off on devices you no longer use, or raise `MAX_BOXES` in `relay/wrangler.toml` and deploy the relay again.
 
 **Something I entered disappeared after syncing.**
-If both devices changed things before syncing, the newer change wins. On the device that lost the change, Vestige shows **Replaced by a newer change** in **Settings → Save & backup → Your devices**. Tap **Bring back this device's copy**.
+If both devices changed things before syncing, the newer change wins. On the device that lost the change, Vestige shows **Replaced by a newer change** in **Settings → Sync between devices**. Tap **Bring back this device's copy**.
 
 **Can I use someone else's relay?**
 You can, if you trust them to keep it running. They can't read your data without your phrase. But the guide assumes you run your own, so nobody else is involved.
@@ -60,7 +60,7 @@ You can, if you trust them to keep it running. They can't read your data without
 ## Moving to a new phone or computer
 
 - **Save file:** on Vestige's welcome screen, choose **Open my save file**.
-- **Backup:** **Settings → Save & backup → Restore from backup…**
+- **Backup:** **Settings → Backup → Restore from backup…**
 - **Sync:** pair the new device with your phrase (see [Sync](sync.md)).
 
 Vestige opens files saved by any earlier version.

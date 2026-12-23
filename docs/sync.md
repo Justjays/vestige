@@ -37,7 +37,7 @@ The relay runs on Cloudflare's free plan. A couple of people syncing a few devic
 
 ## Step 2: turn on sync on your first device
 
-1. Open Vestige and go to **Settings → Save & backup → Your devices**.
+1. Open Vestige and go to **Settings → Sync between devices**.
 2. Paste your relay address into **Your relay address**.
 3. Tap **Turn on sync**. Vestige shows your pairing phrase.
 
@@ -46,7 +46,7 @@ The relay runs on Cloudflare's free plan. A couple of people syncing a few devic
 ## Step 3: pair your other device
 
 1. On your other device, open Vestige. On iPhone, use the Home Screen app.
-2. Go to **Settings → Save & backup → Your devices**.
+2. Go to **Settings → Sync between devices**.
 3. Paste the **same relay address**.
 4. Under **Already have a phrase?**, type the phrase from your first device and tap **Pair this device**.
 
@@ -56,7 +56,7 @@ That's it. Each device syncs when you open Vestige, after you make changes, and 
 
 ## Seeing your phrase again
 
-**Settings → Save & backup → Your devices → Show pairing phrase.** Don't share it or post a screenshot of it: anyone with your phrase *and* your relay address could unlock your synced data.
+**Settings → Sync between devices → Show pairing phrase.** Don't share it or post a screenshot of it: anyone with your phrase *and* your relay address could unlock your synced data.
 
 ## Lost a phone, or want a fresh start?
 

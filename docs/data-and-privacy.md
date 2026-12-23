@@ -17,7 +17,7 @@ That has two consequences worth knowing:
 
 In **Chrome or Edge on a computer**, Vestige can keep a file on your computer up to date for you: pick it once, and every change is written to it a moment later.
 
-- Set it up in **Settings → Save & backup → Your save file**, or from **Choose a save file** on Home.
+- Set it up in **Settings → Save file**, or from **Choose a save file** on Home.
 - Put the file somewhere that's backed up, like iCloud Drive, OneDrive, Google Drive or Dropbox.
 - You can **password-protect** the save file. Vestige locks it before writing, and you'll need the password to open it. If you forget the password, the file can't be unlocked, by anyone.
 - On a new computer or browser, choose **Open my save file** on the welcome screen to pick up where you left off.
@@ -28,7 +28,7 @@ Safari and phones don't allow apps to keep a file updated like this. On those, u
 
 A backup is a dated snapshot file, such as `vestige-backup-2026-12-04.json`, that you keep somewhere safe.
 
-- Make one in **Settings → Save & backup → Save backup file**. Backups include receipt photos.
+- Make one in **Settings → Backup → Save backup file**. Backups include receipt photos.
 - Bring one back with **Restore from backup…**.
 - Vestige reminds you on Home when you haven't made a backup in a while.
 
