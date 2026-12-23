@@ -16,6 +16,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - On computers, short parts sit side by side and end level.
 - On phones there is one row of icons, all the same size, that swipes between Home, Money, House, You and Growth. The plus button opens a labeled menu, and More left the bottom bar.
 - Eat, on phones: the four food tiles sit two by two.
+- On phones and tablets, forms open without the keyboard. It waits until you tap a box.
 - Recipes has one add button next to search, for pasting a link or typing one in.
 - Settings is one page of rows that show what each thing is set to and open in place. Rules are under Import, safety copies are inside Backup, and Start over is now Erase all data. On phones, the round button opens Settings.
 
