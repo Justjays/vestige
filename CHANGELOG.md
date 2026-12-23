@@ -5,7 +5,7 @@ What changed in each Vestige release, from the first build to now. The app shows
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
 ## 0.9.64 — Dec 23, 2026 · New pages behind the icons, a bigger People page and clearer charts
-- On computers, the icons on Home, Net worth, Journal and Career open pages of their own. The first icon is the whole page as it was.
+- The icons on Home, Net worth, Journal and Career open pages of their own. The first icon is the whole page as it was.
 - Home: Brain dump holds a thought until you send it to your to-dos, calendar, groceries or someone's gift ideas. Focus shows one thing to do at a time from bills, to-dos, upkeep and habits.
 - Net worth: Milestones shows the round numbers passed, the next one and about when. Future estimates 1, 5 and 10 years, with sliders. Own and Owe are a card each.
 - Journal: Let it go burns what you write and never saves it. Good things is a jar you can shake to pull a good moment back out.
