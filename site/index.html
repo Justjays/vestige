@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wgv5AIvVnumST/QVICK8hA1WeE6276+ZHOma/4oPhGM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="876f54191dea">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Q6PJnGHn1NyxiWZQ2AdZO8Sx9jymOX4e/VldSWYjZeQ=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="7767eb1de629">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3284,6 +3284,15 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .sbl{--c:#9AA6F0}.sbl .sbx{grid-template-columns:minmax(140px,1.1fr) 1.8fr 118px 92px;min-height:46px}.sbx strong small{font-weight:400;color:var(--muted);font-size:12.5px}.sbx .bxp{justify-content:center;height:34px}.sbx.off{opacity:.65}
 @media (max-width:640px){ .bnx .bx2.one .bxr{grid-template-columns:minmax(0,1fr) 25% 76px}.bnx .bcx-nm small{white-space:normal}.bnx > summary{grid-template-columns:40px 1fr auto 38px 14px!important}.bnx > summary .bcx-barw{grid-column:2/5}.bnx-go .btn{width:36px;height:36px;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;justify-content:center}.bnx-go .btn span{display:none}.bnx-go .btn::after{content:"✓";font-size:16px;font-weight:700}.bnx.paidrow .bnx-go .btn::after{content:"↺"}.bnx.pausedrow .bnx-go .btn::after{content:"▶";font-size:12px}
   .sbl .sbx{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;padding:6px 0}.sbl .sbx u{grid-column:1/-1;grid-row:2} }
+/* Reports: rows and bars like Budget */
+.rpx > summary::after{top:36px}.rpx > summary .bcx-nm small{color:var(--muted)}.rpx.c-bad > summary .bcx-nm small,.rpx.c-warn > summary .bcx-nm small{color:var(--c)}.rpx .bxt{padding-top:0;border-top:0}.rp-tip{color:var(--ink)}.rpx .bcx-nm b{white-space:normal;line-height:1.3}
+.nw-list > .rp-fold > summary{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 40px 14px 28px}.nw-list > .rp-fold > div > .drow{border-top:1px solid var(--line)}
+.rp-card{--c:#9AA6F0}.rp-card .lpx-stats{margin:0 0 14px}.rp-card > .note{margin:12px 0 0}.rp-in{--c:var(--accent);margin-top:12px}.rp-in .bxr{grid-template-columns:minmax(0,1fr) 42% 62px!important}.rp-in .bxr.rest{--c:var(--faint)}
+.rp-cmp{--c:var(--chart-2);margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.rp-cmp .rest{min-height:24px;margin-bottom:8px;font-size:13px}
+.rp-card .bxr.paid :is(b,strong),.rp-in .bxr.paid :is(b,strong),.rp-cmp .bxr.paid:not(.rest) :is(b,strong){color:var(--ink)}.rp-card .bxr.paid small{color:var(--good)}.rp-card .bxr.late small{color:var(--bad)}
+.rp-lvl{display:flex;gap:6px}.rp-lvl i{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}.rp-lvl i.on{background:var(--c)}
+.ryf-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;--c:#9AA6F0}.ryf{display:flex;align-items:center;gap:14px;min-width:0;padding:13px 0;border-top:1px solid var(--line)}.ryf:nth-child(-n+2){border-top:0}.ryf .bcx-nm{flex:1}.ryf .bcx-nm b{font-size:14px;font-weight:500}.ryf .bcx-nm small{color:var(--muted)}.ryf strong{font-size:16px;text-align:right}
+@media (max-width:640px){ .ryf-card{grid-template-columns:minmax(0,1fr)}.ryf:nth-child(2){border-top:1px solid var(--line)}.rp-card .lpx-stats{gap:8px} }
 /* 0.9.36: Budget categories as slim rows */
 .bcx-list{border-radius:20px}
 .bcx.c-good{--c:var(--good)}.bcx.c-warn{--c:var(--warn)}.bcx.c-bad{--c:var(--bad)}.bcx.c-idle{--c:var(--faint)}
@@ -4663,24 +4672,31 @@ networth(){
 reports(){
   if (repMode === "year") return repYearHTML();
   const prevM = addMonths(month, -1), cur = totals(month), pre = totals(prevM), past3 = [1, 2, 3].map(i => totals(addMonths(month, -i)));
-  const avg3 = id => past3.reduce((a, t) => a + (t.byCat[id] || 0), 0) / 3;
+  // "usually": the average of the last three months that had any of it, so months before you started tracking don't drag it down
+  const avg3 = id => { const v = past3.map(t => t.byCat[id] || 0).filter(x => x > 0); return v.length ? r2(v.reduce((a, x) => a + x, 0) / v.length) : 0; };
   const ids = [...S.categories.map(c => c.id), ""].filter(id => cur.byCat[id] || pre.byCat[id] || avg3(id));
   const rows = ids.map(id => ({id, name: catName(id), c: cur.byCat[id] || 0, p: pre.byCat[id] || 0, a: avg3(id)})).sort((a, b) => b.c - a.c);
   const diff = cur.spent - pre.spent, ups = rows.filter(r => r.c - r.p > 0).sort((a, b) => (b.c - b.p) - (a.c - a.p));
   const chg = (c, p) => { const d = c - p; if (!d) return '<span class="muted">—</span>'; return `<span class="${d > 0 ? "neg" : "pos"}">${d > 0 ? "▲ +" : "▼ −"}${money(Math.abs(d))}${p ? ` (${Math.round(Math.abs(d) / p * 100)}%)` : ""}</span>`; };
   let summary = cur.spent || pre.spent ? `You spent <b>${money(cur.spent)}</b> in ${monthLabel(month, {month:"long"})}${pre.spent ? `, <b class="${diff > 0 ? "neg" : "pos"}">${money(Math.abs(diff))} ${diff > 0 ? "more" : "less"}</b> than ${monthLabel(prevM, {month:"long"})}` : ""}.` : "No spending recorded yet for this month.";
   if (ups[0] && pre.spent) summary += ` Biggest jump: <b>${esc(ups[0].name)}</b> (up ${money(ups[0].c - ups[0].p)}).`;
-  const catRow = r => { const d = r.c - r.p, pct = r.p ? ` (${Math.round(Math.abs(d) / r.p * 100)}%)` : "", max = Math.max(r.c, r.a, 1);
-    return `<details class="drow"><summary><div class="d-name"><b>${esc(r.name)}</b><span class="d-meta">${!d ? "Same as last month" : `${d > 0 ? "Up" : "Down"} ${money(Math.abs(d))}${pct} from last month`}</span></div><div class="d-amt">${money(r.c)}</div>
-      <div class="d-bar"><i class="${r.c > r.a ? "" : "acc"}" style="width:${r.c / max * 100}%"></i></div></summary>
-      <div class="d-body"><div class="d-facts"><div><span>This month</span>${money(r.c)}</div><div><span>${monthLabel(prevM, {month: "long"})}</span>${money(r.p)}</div><div><span>3-month average</span>${money(r.a)}</div><div><span>Change</span>${d ? `${d > 0 ? "+" : "−"}${money(Math.abs(d))}` : "None"}</div></div>
-        <div class="d-acts"><button class="btn small primary" data-act="catTx" data-id="${esc(r.id)}">See transactions</button></div></div></details>`; };
+  // the same rows as Budget: the bar compares categories with each other, the color says how this month compares with usual
+  const hist = recentMonths(), most = rows.length ? Math.max(rows[0].c, 1) : 1, prevN = monthLabel(prevM, {month: "long"});
+  const catRow = r => { const d = r2(r.c - r.p), tone = !r.c ? "idle" : r.a && r.c > r.a * 1.1 ? "warn" : "good", k = "r:" + r.id, inside = catInsideHTML(r.id, hist, r.a, r.a ? `usually ${moneyShort(r.a)}` : "");
+    return `<details class="drow bcx rpx c-${tone}" data-plan="${esc(k)}" ${planOpen.has(k) ? "open" : ""}><summary>
+        <span class="bcx-ic" aria-hidden="true">${icon(iconFor(r.name), "i")}</span>
+        <div class="bcx-nm"><b>${esc(r.name)}</b><small>${!d ? `Same as ${prevN}` : `${d > 0 ? "Up" : "Down"} ${moneyShort(Math.abs(d))} from ${prevN}`}</small></div>
+        <div class="bcx-barw"><div class="bcx-bar"><i style="width:${r.c > 0 ? Math.max(1, r.c / most * 100) : 0}%"></i></div><div class="bcx-meta">${cur.spent ? `${Math.round(r.c / cur.spent * 100)}% of spending` : ""}${r.a ? ` · usually ${moneyShort(r.a)}` : ""}</div></div>
+        <div class="bcx-amt"><b>${money(r.c)}</b></div></summary>
+      <div class="d-body">${inside.html}${inside.count ? `<div class="bxt"><button class="bxs" data-act="catTx" data-id="${esc(r.id)}">See all ${inside.count} ›</button></div>` : ""}</div></details>`; };
+  const used = rows.filter(r => r.c > 0), unused = rows.filter(r => !(r.c > 0));
+  const catList = `<div class="rp-cats">${pnSection(`By category <span class="muted">· ${used.length}</span>`)}<div class="nw-list bcx-list">${used.map(catRow).join("")}${unused.length ? `<details class="bpt-paid rp-fold" data-plan="r-none" ${planOpen.has("r-none") ? "open" : ""}><summary><b>Nothing spent · ${unused.length}</b></summary><div>${unused.map(catRow).join("")}</div></details>` : ""}</div></div>`;
   return repSeg() + `<div class="card lpx-hero"><div class="lpx-top">${lpxRing(cur.income ? cur.spent / cur.income : cur.spent ? 1 : 0, money(cur.spent), "spent", {over: !!(cur.income && cur.spent > cur.income)})}
       <div class="lpx-info"><div class="label">${monthLabel(month, {month: "long"})}</div>${lpxStats([["Came in", money(cur.income || 0)], ["Spent", money(cur.spent)], [(cur.income || 0) >= cur.spent ? "Kept" : "Overspent", money(Math.abs((cur.income || 0) - cur.spent)), (cur.income || 0) < cur.spent ? "neg" : ""]])}
         </div></div>
       <div class="lpx-foot">${summary}</div>
     </div>
-  ${!rows.length ? "" : `<div class="card" style="margin-top:16px"><h2>By category</h2><div class="nw-list">${rows.map(catRow).join("")}</div></div>`}
+  ${!rows.length ? "" : catList}
   ${trendCard()}
   <div class="grid g2" style="margin-top:16px">${ageCard()}${tagCard()}</div>
   <div style="margin-top:16px">${forecastCard(true)}</div>
@@ -5555,7 +5571,7 @@ function noSpendCard(){
       ${month === thisMonth() ? `<div class="ns-streak"><b>${ns.streak}</b><span>day${ns.streak === 1 ? "" : "s"} in a row</span></div>` : ""}</div>
     <div class="bar" style="margin:12px 0 14px"><i style="width:${p * 100}%"></i></div>
     <div class="ns-dots">${ns.list.map(x => `<i class="${x.state}" title="${shortDate(x.iso)}${x.state === "spent" ? ": " + money(x.amt) : x.state === "free" ? ": no spending" : ""}"></i>`).join("")}</div>
-    <p class="note" style="margin:10px 0 0">Bills, plan payments and money moved to goals don't count — only everyday spending.</p></div>`;
+    <p class="note" style="margin:10px 0 0">Only everyday spending counts. Bills and goals don't.</p></div>`;
 }
 
 // ---------- recurring charges & price changes ----------
@@ -5695,11 +5711,13 @@ function yearInReview(year){
   const subs = outs.filter(r => SUBS_RE.test(r.desc) || catName(r.catId) === "Subscriptions").reduce((a, r) => a - r.amount, 0);
   const yEnd = String(year) === todayISO().slice(0, 4) ? todayISO() : `${year}-12-31`;
   const span = Math.max(1, daysBetween(rows.reduce((a, r) => r.date < a ? r.date : a, "9999"), yEnd) + 1);
-  const tile = (label, val, sub) => `<div class="card stat"><div class="label">${label}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+  const YI = {"Best month": "check", "Biggest spending month": "calendar", "Top category": "pie", "Most visited": "home", "Biggest purchase": "receipt", "Subscriptions": "repeat", "Average day": "cash", "Transactions": "list"};
+  const tile = (label, val, sub) => `<div class="ryf"><span class="bcx-ic" aria-hidden="true">${icon(YI[label], "i") || icon("list", "i")}</span><div class="bcx-nm"><b>${label}</b><small>${sub}</small></div><strong>${val}</strong></div>`;
+  const outs12 = ms.slice().sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({l: monthLabel(k, {month: "short"}), t: monthLabel(k, {month: "long"}), v: r2(v.out), on: k === big[0]}));
   return `<div class="card hero yir"><div class="label">Your ${year} in money</div>
       <div class="yir-big"><div><span>Earned</span><b>${money(tIn)}</b></div><div><span>Spent</span><b>${money(tOut)}</b></div><div><span>${tIn >= tOut ? "Kept" : "Difference"}</span><b>${tIn >= tOut ? "" : "−"}${money(Math.abs(tIn - tOut))}</b></div></div>
       <div class="sub">From ${rows.length} transactions across all your accounts${(() => { const n = S.transactions.filter(t => t.date.startsWith(year) && !t.hidden && yearOnly(t)).length; return n ? ` (${n} from imported history that only counts here; <a href="#" data-act="goSettings" data-id="import">change</a>)` : ""; })()}${tIn ? "" : ". No income is logged for this year yet: log your paychecks, or import your bank file, to see what you earned"}</div></div>
-    <div class="grid g4 yir-grid" style="margin-top:18px">
+    <div class="card ryf-card" style="margin-top:16px">
       ${ms.length > 1 || best[1].in - best[1].out > 0 ? tile("Best month", monthLabel(best[0], {month: "long"}), best[1].in - best[1].out >= 0 ? `kept ${money(best[1].in - best[1].out)}` : `${money(best[1].out - best[1].in)} more out than in`) : ""}
       ${big[1].out > 0 ? tile("Biggest spending month", monthLabel(big[0], {month: "long"}), `${money(big[1].out)} out`) : ""}
       ${topCat ? tile("Top category", esc(histCatName(topCat[0])), `${money(topCat[1])} · ${Math.round(topCat[1] / tOut * 100)}% of spending`) : ""}
@@ -5709,7 +5727,7 @@ function yearInReview(year){
       ${tile("Average day", money(tOut / span), "spent per day")}
       ${tile("Transactions", rows.length, `${ins.length} in · ${outs.length} out`)}
     </div>
-    <div class="card" style="margin-top:18px"><h2>Top 5 places</h2>${top.map((p, i) => `<div class="catrow"><div class="nw" style="overflow:hidden;text-overflow:ellipsis"><span class="muted">${i + 1}.</span> ${esc(p.name)}</div><div class="bar"><i class="acc" style="width:${p.t / top[0].t * 100}%"></i></div><div class="amt">${money(p.t)} <span class="muted">· ${p.n}×</span></div></div>`).join("")}</div>`;
+    ${top.length ? `<div class="card rp-card" style="margin-top:16px"><div class="bx2 ${outs12.length > 1 ? "" : "one"}"><div><p class="bxh">Top 5 places</p>${top.map(p => bxRow(p.name, p.t, top[0].t, `${p.n}×`)).join("")}</div>${outs12.length > 1 ? bxMonths("Spent each month", outs12, tOut / outs12.length, `average ${moneyShort(tOut / outs12.length)}`) : ""}</div></div>` : ""}`;
 }
 
 Object.assign(views, {calendar: calendarView});
@@ -6537,6 +6555,18 @@ function bxMonths(title, list, line, note){
   const hi = Math.max(line || 0, ...list.map(x => x.v), 1) * 1.08;
   return `<div><p class="bxh">${title}${note ? `<span>${note}</span>` : ""}</p><div class="bxm" role="img" aria-label="${esc(list.map(x => `${x.t} ${money(x.v)}`).join(", "))}"><div class="bxm-p">${line ? `<hr style="bottom:${line / hi * 100}%">` : ""}${list.map(x => `<i class="${x.on ? "on" : ""}" style="height:${x.v / hi * 100}%" title="${esc(x.t)}: ${money(x.v)}"></i>`).join("")}</div><div class="bxm-l">${list.map(x => `<span class="${x.on ? "on" : ""}">${x.l}</span>`).join("")}</div></div></div>`;
 }
+// Up to six months ending with the one on screen, from the first month with anything in it
+function recentMonths(){ const L = [-5, -4, -3, -2, -1, 0].map(k => addMonths(month, k)).map(ym => ({ym, by: totals(ym).byCat, any: monthTx(ym).length > 0})), first = L.findIndex(m => m.any); return first < 0 ? [] : L.slice(first); }
+// What opens under a category: the places it went, and recent months next to a line (the limit in Budget, the usual amount in Reports)
+function catInsideHTML(id, hist, line, note){
+  const places = {}; let count = 0;
+  monthTx(month).forEach(t => { if (t.type === "income" || (t.catId || "") !== id) return; count++; const k = prettyName(t.desc || "—"), g = places[k] = places[k] || {v: 0, n: 0, d: t.date}; g.v = r2(g.v + t.amount); g.n++; if (t.date > g.d) g.d = t.date; });
+  const top = Object.entries(places).sort((x, y) => y[1].v - x[1].v), show = top.length > 5 ? top.slice(0, 4) : top, rest = top.slice(show.length), max = top.length ? top[0][1].v : 0;
+  const went = top.length ? show.map(([k, g]) => bxRow(k, g.v, max, g.n > 1 ? `${g.n} times` : shortDate(g.d))).join("") + (rest.length ? bxRow(`${rest.length} other places`, r2(rest.reduce((x, y) => x + y[1].v, 0)), max, "", "rest") : "") : `<p class="bxn">Nothing spent in ${monthLabel(month, {month: "long"})} yet.</p>`;
+  const vals = hist.map(m => Math.max(0, m.by[id] || 0));
+  const months = hist.length > 1 && vals.some(v => v > 0) ? bxMonths("Month by month", hist.map((m, i) => ({l: monthLabel(m.ym, {month: "short"}), t: monthLabel(m.ym, {month: "long"}), v: vals[i], on: m.ym === month})), line, note) : "";
+  return {count, html: `<div class="bx2 ${months ? "" : "one"}"><div><p class="bxh">Where it went</p>${went}</div>${months}</div>`};
+}
 function budgetFigures(ym){
   const {byCat} = totals(ym), avail = r2(S.categories.reduce((a, c) => a + catAvail(c, ym), 0));
   const spent = r2(S.categories.reduce((a, c) => a + (byCat[c.id] || 0), 0) + (byCat[""] || 0));
@@ -6568,17 +6598,7 @@ budget(){
   BF.near.forEach(o => { const k = o.ref && o.ref.catId; if (k) (nearBy[k] = nearBy[k] || []).push(o); });
   const dueIn = o => { const n = daysBetween(todayISO(), o.date); return n <= 0 ? "due today" : `due in ${n} day${n === 1 ? "" : "s"}`; };
   const barRow = bxRow;
-  // recent months for the small columns, from the first month with anything in it (six at most)
-  const recent = [-5, -4, -3, -2, -1, 0].map(k => addMonths(month, k)).map(ym => ({ym, by: totals(ym).byCat, any: monthTx(ym).length > 0})), first = recent.findIndex(m => m.any), hist = first < 0 ? [] : recent.slice(first);
-  const catInside = (c, sp, a) => {
-    const places = {}; let count = 0;
-    monthTx(month).forEach(t => { if (t.type === "income" || t.catId !== c.id) return; count++; const k = prettyName(t.desc || "—"), g = places[k] = places[k] || {v: 0, n: 0, d: t.date}; g.v = r2(g.v + t.amount); g.n++; if (t.date > g.d) g.d = t.date; });
-    const top = Object.entries(places).sort((x, y) => y[1].v - x[1].v), show = top.length > 5 ? top.slice(0, 4) : top, rest = top.slice(show.length), max = top.length ? top[0][1].v : 0;
-    const went = top.length ? show.map(([k, g]) => barRow(k, g.v, max, g.n > 1 ? `${g.n} times` : shortDate(g.d))).join("") + (rest.length ? barRow(`${rest.length} other places`, r2(rest.reduce((x, y) => x + y[1].v, 0)), max, "", "rest") : "") : `<p class="bxn">Nothing spent in ${mName} yet.</p>`;
-    const vals = hist.map(m => Math.max(0, m.by[c.id] || 0)), lim = c.budget || 0;
-    const months = hist.length > 1 && vals.some(v => v > 0) ? bxMonths("Month by month", hist.map((m, i) => ({l: monthLabel(m.ym, {month: "short"}), t: monthLabel(m.ym, {month: "long"}), v: vals[i], on: m.ym === month})), lim, lim ? `limit ${moneyShort(lim)}` : "") : "";
-    return {count, html: `<div class="bx2 ${months ? "" : "one"}"><div><p class="bxh">Where it went</p>${went}</div>${months}</div>`};
-  };
+  const hist = recentMonths(), catInside = c => catInsideHTML(c.id, hist, c.budget || 0, c.budget ? `limit ${moneyShort(c.budget)}` : "");
   // one list of categories, grouped like Bills; click a row to open its settings
   const row = c => {
     const sp = F.byCat[c.id] || 0, cr = catCarry(c, month), a = catAvail(c, month), r = r2(a - sp), p = a > 0 ? sp / a : (sp ? 2 : 0), lines = c.items && c.items.length;
@@ -6596,7 +6616,7 @@ budget(){
       : !sp ? ["quiet", "Nothing spent yet"] : ["ok", "On track"];
     const tone = st[0] === "late" || st[0] === "over" ? "late" : st[0] === "soon" ? "soon" : "";
     const cx = {late: "bad", over: "bad", soon: "warn", full: "warn", ok: "good", quiet: "idle", none: "idle"}[st[0]] || "idle";
-    const inside = catInside(c, sp, a);
+    const inside = catInside(c);
     return `<details class="drow bc-drow bcx c-${cx} ${a && r < 0 ? "over" : ""}" data-cat="${esc(c.id)}" data-tone="${tone}" ${budOpen.has(c.id) ? "open" : ""}>
       <summary>
         <span class="bcx-ic" aria-hidden="true">${icon(iconFor(c.name), "i")}</span>
@@ -9102,15 +9122,13 @@ function labYtd(){
   const y = labYtdYear || todayISO().slice(0, 4), f = ytdFigures(y), ded = r2(f.gross - f.netH), dp = f.gross > 0 ? Math.round(ded / f.gross * 1000) / 10 : null;
   const years = [...new Set(S.transactions.filter(t => t.type === "income" && t.payday).map(t => t.payday.slice(0, 4)).concat([todayISO().slice(0, 4)]))].sort().reverse();
   const stat = (l, v, sub) => `<div class="card stat"><div class="label">${l}</div><div class="val">${v}</div><div class="sub">${sub || "&nbsp;"}</div></div>`;
-  return `<div class="lf-chips">${years.map(x => `<button class="btn small ${x === y ? "primary" : ""}" data-act="labYtdYear" data-id="${x}">${x}</button>`).join("")}</div>
-    <div class="grid g4" style="margin-top:10px">${stat("Take-home", money(f.net), `${f.n} paycheck${f.n === 1 ? "" : "s"} logged`)}${stat("Before deductions", f.nH ? money(f.gross) : "—", f.nH ? `from ${f.nH} logged with hours` : "log paychecks with hours")}
-      ${stat("Deductions", f.nH ? money(ded) : "—", dp !== null ? `${dp}% of gross pay` : "&nbsp;")}${stat("Hours", f.nH ? `${Math.round(f.reg + f.ot + f.hol)}` : "—", f.nH ? `${Math.round(f.ot * 10) / 10} overtime · ${Math.round(f.hol * 10) / 10} holiday` : "&nbsp;")}</div>
-    ${f.missing.length ? `<div class="banner" style="margin-top:14px"><span><b>${f.missing.length} payday${f.missing.length === 1 ? "" : "s"} in ${y} not logged</b> (${f.missing.slice(-4).map(shortDate).join(", ")}${f.missing.length > 4 ? "…" : ""}). Totals only count paychecks you've logged.</span></div>` : ""}
-    <div class="card" style="margin-top:14px"><h2>Month by month</h2>${Object.keys(f.months).length ? `<div class="tbl-x"><table><tr><th>Month</th><th class="num">Paychecks</th><th class="num">Take-home</th><th class="num">Before deductions</th><th class="num">Overtime hrs</th><th class="num">Holiday hrs</th></tr>
-      ${Object.entries(f.months).map(([m, o]) => `<tr><td>${monthLabel(m, {month: "long"})}</td><td class="num">${o.n}</td><td class="num">${money(o.net)}</td><td class="num">${o.hrsKnown ? money(o.gross) : "—"}</td><td class="num">${o.hrsKnown ? Math.round(o.ot * 10) / 10 : "—"}</td><td class="num">${o.hrsKnown ? Math.round(o.hol * 10) / 10 : "—"}</td></tr>`).join("")}
-      <tr class="ytd-total"><td><b>${y} so far</b></td><td class="num"><b>${f.n}</b></td><td class="num"><b>${money(f.net)}</b></td><td class="num"><b>${f.nH ? money(f.gross) : "—"}</b></td><td class="num"><b>${f.nH ? Math.round(f.ot * 10) / 10 : "—"}</b></td><td class="num"><b>${f.nH ? Math.round(f.hol * 10) / 10 : "—"}</b></td></tr></table></div>`
+  const n1 = v => Math.round(v * 10) / 10, mo = Object.entries(f.months), mx = Math.max(1, ...mo.map(([, o]) => o.net));
+  const boxes = [["Take-home", money(f.net)]].concat(f.nH ? [["Before deductions", money(f.gross)], [dp !== null ? `Deductions · ${dp}%` : "Deductions", money(ded)], ["Hours", `${Math.round(f.reg + f.ot + f.hol)}`]] : [["Paychecks", String(f.n)], ["Average paycheck", f.n ? money(f.net / f.n) : "—"]]);
+  return `${years.length > 1 ? `<div class="lf-chips" style="margin-bottom:10px">${years.map(x => `<button class="btn small ${x === y ? "primary" : ""}" data-act="labYtdYear" data-id="${x}">${x}</button>`).join("")}</div>` : ""}
+    ${f.missing.length ? `<div class="banner" style="margin-bottom:14px"><span><b>${f.missing.length} payday${f.missing.length === 1 ? "" : "s"} in ${y} not logged</b> (${f.missing.slice(-4).map(shortDate).join(", ")}${f.missing.length > 4 ? "…" : ""}). Totals only count paychecks you've logged.</span></div>` : ""}
+    <div class="card rp-card"><h2>${y} so far</h2>${lpxStats(boxes)}${mo.length ? `<div class="bxl">${mo.map(([m, o]) => bxRow(monthLabel(m, {month: "long"}), o.net, mx, [`${o.n} paycheck${o.n === 1 ? "" : "s"}`, o.hrsKnown && o.ot ? `${n1(o.ot)} overtime hrs` : "", o.hrsKnown && o.hol ? `${n1(o.hol)} holiday hrs` : ""].filter(Boolean).join(" · "))).join("")}</div>`
       : `<div class="empty">No paychecks logged in ${y} yet. Log them on By paycheck, with their hours, and they'll add up here.</div>`}
-      <p class="note small" style="margin:10px 0 0">Compare these with your pay stub's year-to-date numbers. In January, your W-2 should be close to "Before deductions" (less anything taken out before taxes, like a 401(k)).</p></div>`;
+      <p class="note small">${f.nH ? `In January, your W-2 should be close to "Before deductions", less anything taken out before taxes, like a 401(k).` : "Log paychecks with their hours to see pay before deductions and overtime too."}</p></div>`;
 }
 
 // ---- Retirement ----
@@ -9226,10 +9244,17 @@ function labHealth(){
   if (score !== null && L.health.hist[ym] !== score) { L.health.hist[ym] = score; persistQuiet(); }
   const hist = Object.entries(L.health.hist).sort().slice(-6);
   const g = {good: ["Healthy", "paid"], ok: ["OK", "soon"], work: ["Needs work", "over"], na: ["Not enough info", ""]};
-  return `<div class="card hrs-hero"><div><span class="muted small">${monthLabel(ym, {month: "long", year: "numeric"})} checkup</span><div class="val">${graded.length ? `${good} of ${graded.length}` : "—"}</div><span class="muted small">areas healthy</span></div>
-      ${hist.length > 1 ? `<div class="hl-hist">${hist.map(([m, v]) => `<div><i style="height:${Math.max(6, v)}%"></i><span>${monthLabel(m, {month: "short"})}</span></div>`).join("")}</div>` : `<p class="note small" style="max-width:260px">Come back next month to see how it changes.</p>`}</div>
-    <div class="hl-list">${H.map(h => `<div class="card hl-item"><div class="hl-top"><b>${h.name}</b><span class="pill ${g[h.grade][1]}">${g[h.grade][0]}</span></div><div class="hl-val">${h.val}</div><p>${h.why}</p>${h.tip ? `<p class="hl-tip">${h.tip}</p>` : ""}</div>`).join("")}</div>
-    <p class="note small" style="margin:12px 0 0">A quick read on the basics, not financial advice. It uses the numbers you keep in Vestige, so the more up to date they are, the more useful this is.</p>`;
+  const HI = [[/emergency/i, "shield"], [/debt/i, "card"], [/saving/i, "piggy"], [/bills/i, "receipt"], [/paycheck/i, "cash"], [/balance/i, "wallet"]], lvl = {good: 3, ok: 2, work: 1, na: 0}, cx = {good: "good", ok: "warn", work: "bad", na: "idle"};
+  const item = h => { const k = "h:" + h.name, ic = (HI.find(([re]) => re.test(h.name)) || [0, "check"])[1];
+    return `<details class="drow bcx rpx c-${cx[h.grade]}" data-plan="${esc(k)}" ${planOpen.has(k) ? "open" : ""}><summary><span class="bcx-ic" aria-hidden="true">${icon(ic, "i") || icon("check", "i")}</span><div class="bcx-nm"><b>${h.name}</b><small>${g[h.grade][0]}</small></div>
+      <div class="bcx-barw"><div class="rp-lvl" aria-hidden="true">${[1, 2, 3].map(n => `<i class="${n <= lvl[h.grade] ? "on" : ""}"></i>`).join("")}</div></div><div class="bcx-amt"><b>${h.val}</b></div></summary>
+      <div class="d-body"><p class="bxn">${h.why}</p>${h.tip ? `<p class="bxn rp-tip">${h.tip}</p>` : ""}</div></details>`; };
+  const order = {work: 0, ok: 1, good: 2, na: 3};
+  return `<div class="card lpx-hero rp-check"><div class="lpx-top">${lpxRing(graded.length ? good / graded.length : 0, graded.length ? `${good} of ${graded.length}` : "—", "healthy")}
+      <div class="lpx-info"><div class="label">${monthLabel(ym, {month: "long", year: "numeric"})} checkup</div>${lpxStats([["Healthy", String(good)], ["OK", String(graded.filter(h => h.grade === "ok").length)], ["Needs work", String(graded.filter(h => h.grade === "work").length), graded.some(h => h.grade === "work") ? "neg" : ""]])}
+      ${hist.length > 1 ? `<div class="hl-hist">${hist.map(([m, v]) => `<div><i style="height:${Math.max(6, v)}%"></i><span>${monthLabel(m, {month: "short"})}</span></div>`).join("")}</div>` : ""}</div></div></div>
+    <div class="nw-list bcx-list" style="margin-top:14px">${H.slice().sort((a, b) => order[a.grade] - order[b.grade]).map(item).join("")}</div>
+    <p class="note small" style="margin:12px 0 0">A quick read on the basics from the numbers you keep in Vestige. Not financial advice.</p>`;
 }
 
 // ---- Wish list with a cooling-off timer ----
@@ -9604,15 +9629,10 @@ function labCostMe(){
   const F = costMeFigures(), hr = takeHomeHour(), pay = basePay(), ppm = paysPerMonth();
   if (!F.total) return `<div class="card empty">Add your bills and budget limits, and Vestige shows what a month of your life costs.</div>`;
   const hrs = hr ? F.total / hr : null, checks = pay ? F.total / pay : null;
-  return `<div class="grid g3">${labStat("A month of your life", money(F.total), `about ${money(F.day)} a day`)}
-      ${hr ? labStat("In hours of work", `${Math.round(hrs)} hrs`, `at ${money(hr)} an hour take-home · about ${Math.round(hrs / 4.33)} hrs a week`) : labStat("In paychecks", checks ? r1x(checks) : "—", checks ? `at ${money(pay)} each${ppm ? ` · you get about ${r1x(ppm)} a month` : ""}` : "set up your paychecks to see this")}
-      ${labStat("One day costs", hr ? `${r1x(F.day / hr)} hrs` : money(F.day), hr ? `of work, every day, weekends too` : "every day, weekends too")}</div>
-    <div class="card" style="margin-top:14px"><h2>Where it goes</h2><table class="hrs-tbl">
-      <tr><td>Bills and plan payments</td><td class="num">${money(F.bills)}</td>${hr ? `<td class="num muted nowrap">${Math.round(F.bills / hr)} hrs</td>` : ""}</tr>
-      <tr><td>Everyday budget <span class="muted small">(category limits, bills not counted twice)</span></td><td class="num">${money(F.everyday)}</td>${hr ? `<td class="num muted nowrap">${Math.round(F.everyday / hr)} hrs</td>` : ""}</tr>
-      <tr><td>Goals and extra debt payments${goalsSkippedAll(thisMonth()) ? ` <span class="muted small">(skipped this month)</span>` : ""}</td><td class="num">${money(F.goals)}</td>${hr ? `<td class="num muted nowrap">${Math.round(F.goals / hr)} hrs</td>` : ""}</tr>
-      <tr class="ytd-total"><td><b>Total</b></td><td class="num"><b>${money(F.total)}</b></td>${hr ? `<td class="num nowrap"><b>${Math.round(hrs)} hrs</b></td>` : ""}</tr></table>
-      <p class="note small" style="margin:10px 0 0">Uses this month's bills, your budget limits and your goal set-asides. ${hr ? `Hours use your take-home per hour after ${whPct()}% deductions.` : ""}</p></div>`;
+  const mx = Math.max(F.bills, F.everyday, F.goals, 1), one = (n, v, note) => bxRow(n, v, mx, hr ? `${Math.round(v / hr)} hrs of work` : note || "");
+  return `<div class="card rp-card">${lpxStats([["A month of your life", money(F.total)], hr ? ["In hours of work", `${Math.round(hrs)} hrs`] : ["In paychecks", checks ? r1x(checks) : "—"], ["One day costs", hr ? `${r1x(F.day / hr)} hrs` : money(F.day)]])}
+      <div class="bxl">${one("Bills and plans", F.bills)}${one("Everyday budget", F.everyday)}${one("Goals & extra debt", F.goals, goalsSkippedAll(thisMonth()) ? "skipped this month" : "")}</div>
+      <p class="note small">${hr ? `At ${money(hr)} an hour take-home, after ${whPct()}% deductions.` : checks ? `At ${money(pay)} a paycheck${ppm ? `. You get about ${r1x(ppm)} a month` : ""}.` : "Set up your paychecks to see this in paychecks."}</p></div>`;
 }
 
 // ---- Swipe review: Needs / Wants / Savings & debt, one purchase at a time ----
@@ -9662,10 +9682,11 @@ function labCushion(){
   if (!F.perDay) return `<div class="card empty">Vestige needs some spending (bills and purchases you log or import) to work out a typical day.</div>`;
   const d = v => v === null ? "—" : v >= 365 ? "A year or more" : `${Math.floor(v)} day${Math.floor(v) === 1 ? "" : "s"}`;
   const toPay = np ? daysBetween(todayISO(), np) : null;
-  return `<div class="grid g3">${labStat("Checking alone", d(F.dChk), `if no money came in, at your usual ${money(F.perDay)} a day`)}${labStat("With savings", d(F.dAll), `${money(F.sav)} in savings accounts`)}
-      ${labStat("Next payday", toPay === null ? "—" : toPay <= 0 ? "Today" : `${toPay} day${toPay === 1 ? "" : "s"}`, F.dChk !== null && toPay !== null ? (F.dChk >= toPay ? `<span class="pos">Your cushion reaches it</span>` : `<span class="neg">Your cushion runs out ${toPay - Math.floor(F.dChk)} days before it</span>`) : "")}</div>
-    ${fc ? `<div class="card" style="margin-top:14px"><h2>Lowest point in the next 60 days</h2><p style="margin:0"><b class="${fc.min.v < 0 ? "neg" : ""}">${fc.min.v < 0 ? "−" : ""}${money(Math.abs(fc.min.v))}</b> on ${longDate(fc.min.d)}, counting your bills and paychecks.</p></div>` : ""}
-    <p class="note small" style="margin:12px 0 0">A typical day is everything you spent (bills included) over the last ${F.days} days, divided by ${F.days}. Many people aim for at least 30 days in checking and 90 or more with savings.</p>`;
+  const bar = (name, v, goal) => v === null ? "" : bxRow(name, Math.min(v, goal), goal, `goal ${goal} days`, v >= goal ? "paid" : v >= goal / 2 ? "soon" : "late", d(v));
+  const reach = F.dChk !== null && toPay !== null ? (F.dChk >= toPay ? ["paid", "your cushion reaches it"] : ["late", `runs out ${toPay - Math.floor(F.dChk)} days before`]) : ["", ""];
+  return `<div class="card rp-card"><div class="bxl">${bar("Checking alone", F.dChk, 30)}${bar("With savings", F.dAll, 90)}${toPay === null ? "" : bxRow("Until payday", Math.min(toPay, 30), 30, reach[1], reach[0], toPay <= 0 ? "Today" : `${toPay} day${toPay === 1 ? "" : "s"}`)}</div>
+      <p class="note small">If no money came in, at your usual ${money(F.perDay)} a day (your last ${F.days} days, bills included).</p></div>
+    ${fc ? `<div class="card" style="margin-top:14px"><h2>Lowest point in the next 60 days</h2><p style="margin:0"><b class="${fc.min.v < 0 ? "neg" : ""}">${fc.min.v < 0 ? "−" : ""}${money(Math.abs(fc.min.v))}</b> on ${longDate(fc.min.d)}, counting your bills and paychecks.</p></div>` : ""}`;
 }
 
 // ---- Balance check-in: every account at once ----
@@ -10879,11 +10900,11 @@ function periodBuckets(){
   });
 }
 function trendCard(){
-  const B = periodBuckets(), max = Math.max(1, ...B.map(b => Math.max(b.income, b.spent))), cur = B.at(-1), prv = B.at(-2);
+  const B0 = periodBuckets(), f0 = B0.findIndex(b => b.income || b.spent), B = f0 > 0 ? B0.slice(Math.min(f0, Math.max(0, B0.length - 3))) : B0, max = Math.max(1, ...B.map(b => Math.max(b.income, b.spent))), cur = B.at(-1), prv = B.at(-2);
   const unit = {month: "month", quarter: "quarter", year: "year"}[repPeriod];
   const d = (a, b) => b ? `${a >= b ? "+" : "−"}${Math.round(Math.abs(a - b) / b * 100)}%` : "—";
-  const cmp = repCmp ? `<table class="cmpt"><tr><th></th><th>This ${unit}</th><th>Last ${unit}</th><th>Change</th></tr>
-    ${[["Income", cur.income, prv.income], ["Spent", cur.spent, prv.spent], ["Kept", r2(cur.income - cur.spent), r2(prv.income - prv.spent)]].map(([n, a, b]) => `<tr><td>${n}</td><td>${money(a)}</td><td>${money(b)}</td><td>${n === "Kept" ? (a >= b ? "+" : "−") + money(Math.abs(a - b)) : d(a, b)}</td></tr>`).join("")}</table>` : "";
+  const pair = (n, a, b, tone) => { const m = Math.max(Math.abs(a), Math.abs(b), 1), neg = v => `${v < 0 ? "−" : ""}${money(Math.abs(v))}`; return bxRow(n, Math.abs(a), m, n === "Kept" ? `${a >= b ? "up" : "down"} ${moneyShort(Math.abs(a - b))}` : !b ? "" : r2(a) === r2(b) ? "same" : d(a, b), tone, neg(a)) + bxRow(`Last ${unit}`, Math.abs(b), m, "", `${tone} rest`, neg(b)); };
+  const cmp = repCmp && prv ? `<div class="bxl rp-cmp">${pair("Income", cur.income, prv.income, "paid")}${pair("Spent", cur.spent, prv.spent, "")}${pair("Kept", r2(cur.income - cur.spent), r2(prv.income - prv.spent), "grace")}</div>` : "";
   return `<div class="card" style="margin-top:16px"><h2>Trends ${legend}</h2>
     <div class="toolbar" style="margin-bottom:6px"><div class="seg act-tabs">${["month", "quarter", "year"].map(p => `<button class="${p === repPeriod ? "on" : ""}" data-act="repPeriod" data-id="${p}">${p[0].toUpperCase() + p.slice(1)}ly`.replace("Monthly", "Monthly").replace("Yearly", "Yearly") + `</button>`).join("")}</div><div style="flex:1"></div><button class="btn small ${repCmp ? "primary" : ""}" data-act="repCmp">Compare to last ${unit}</button></div>
     <div class="trend">${B.map(b => `<div class="col" title="${esc(b.title)}: income ${money(b.income)}, spent ${money(b.spent)}"><div class="bars"><i style="height:${b.income / max * 100}%;background:var(--good)"></i><i style="height:${b.spent / max * 100}%;background:var(--chart-2)"></i></div>
@@ -10928,7 +10949,8 @@ function ageCard(){
   const now = ageOfMoney(), shell = b => `<div class="card"><h2>Age of money</h2>${b}</div>`;
   if (now === null) return shell(`<div class="empty">Needs about 10 expenses and some income logged to work out.</div>`);
   const was = ageOfMoney(addDays(todayISO(), -30)), dd = was === null ? null : now - was;
-  return shell(`<div class="aom">${now}<small>days</small></div><p class="note" style="margin:10px 0 0">The money you spend is about ${now} day${now === 1 ? "" : "s"} old on average, counting the last 10 expenses. ${dd === null ? "" : dd === 0 ? "Same as a month ago. " : `${dd > 0 ? "Up" : "Down"} ${Math.abs(dd)} day${Math.abs(dd) === 1 ? "" : "s"} from a month ago. `}Older is better: it means you're spending last month's money, not this week's paycheck.</p>`);
+  const top = Math.max(now, was || 0, 30);
+  return shell(`<div class="aom">${now}<small>days</small></div><div class="bxl rp-in">${bxRow("Now", now, top, "", now >= 30 ? "paid" : "", `${now} days`)}${was === null ? "" : bxRow("A month ago", was, top, "", "rest", `${was} days`)}${bxRow("A good goal", 30, top, "", "rest", "30 days")}</div><p class="note" style="margin:10px 0 0">How long money sits before you spend it. Older is better: it means you're living on last month's pay.</p>`);
 }
 // ---- Month in Review
 function mirSlides(){
@@ -12101,7 +12123,7 @@ function repOrganize(){
   // repeats: these say the same thing as another card on this page
   v.querySelectorAll(".grad > *, .grid > *, .card > *").forEach(el => { const t = (el.innerText || "").trim(); if (/^(Prices that went up|Lowest point\b|Where it goes\b)/.test(t) && !el.classList.contains("lpx-hero")) el.remove(); });
   const kids = [...v.children]; let grp = "overview";
-  kids.forEach((el, i) => { if (i === 0 && el.matches(".seg")) return; if (el.matches(".lpx-hero")) { el.dataset.repg = "overview"; return; }
+  kids.forEach((el, i) => { if (i === 0 && el.matches(".seg")) return; if (el.matches(".lpx-hero:not(.rp-check)")) { el.dataset.repg = "overview"; return; }
     const head = ((el.matches(".section-title") ? el.innerText : (el.querySelector("h2, h3, .label") || {}).textContent) || "").trim(), hit = REP_OF.find(([re]) => re.test(head));
     if (hit) grp = hit[1]; el.dataset.repg = grp; if (el.matches("p.note") ) el.dataset.repg = grp; });
   kids.forEach(el => { if (el.dataset.repg && el.dataset.repg !== repTab) el.style.display = "none"; });
