@@ -26,6 +26,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Settings is one page of rows that show what each thing is set to and open in place. Rules are under Import, safety copies are inside Backup, and Start over is now Erase all data. On phones, the round button opens Settings.
 - Phones: every list is one line per row, like Bills: the name, the date or amount that matters, and the tick. Tap a row for the details and other buttons. Medicines keep their dose buttons on the line. Eat, Letters and the sleep log use the full width.
 - Fixed on phones: the transaction menu has its Hide button back, and no longer says a purchase is due.
+- Paychecks: the deduction percentage follows what you really take home. Typing your usual take-home in Pay rates or your pay schedule sets it, a percentage you type is used right away, estimates you didn't change no longer count as real paychecks, and a bank deposit keeps the hours of the paycheck it replaces.
 - Updates: a new version no longer loads by itself. Vestige asks when you open it, and switches when you tap Update now.
 - Sync: fixed pairing sometimes sending a device's older data over newer data. The relay now keeps your last 10 saves, then one an hour for 2 days and one a day for 30 days, and the sync page can bring one back (needs the updated relay).
 - Sync: Bring back this device's copy, Make a new phrase and Turn off on this device are on the sync page again instead of under Tips.
