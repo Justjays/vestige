@@ -58,6 +58,10 @@ That's it. Each device syncs when you open Vestige, after you make changes, and 
 
 **Settings → Sync between devices → Show pairing phrase.** Don't share it or post a screenshot of it: anyone with your phrase *and* your relay address could unlock your synced data.
 
+## Getting an older copy back
+
+**Settings → Sync between devices → Get an older copy back** shows your data as it was at any time in the last 30 days. Pick a time, check that it's the right copy, then tap **Use this copy**. What's on the device now is kept, so you can undo it. If you run your own relay, update it first.
+
 ## Lost a phone, or want a fresh start?
 
 On a device you still have, tap **Make a new phrase**. This erases the copy on your relay and starts over with a new key. The lost phone stops getting updates. Pair your other devices again with the new phrase.

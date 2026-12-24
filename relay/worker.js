@@ -6,6 +6,7 @@
 //   GET    ?since=<ver>   -> 200 with the locked copy and an "x-ver" header, 204 if nothing newer, 404 if empty
 //   PUT    (If-Match: <ver you last saw>) -> 200 {"ver": n}, or 409 if another device saved first
 //   DELETE                -> 200, erases the copy
+//   GET /v1/box/<id>/past?at=<ms> -> the locked copy as it was at that moment (up to 30 days back). The mailbox itself isn't changed.
 // Every request needs the "x-auth" header. The relay keeps only a SHA-256 hash of it, set by the first save.
 //
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
@@ -29,7 +30,7 @@ const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, PUT, POST, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "x-auth, if-match, content-type",
-  "Access-Control-Expose-Headers": "x-ver",
+  "Access-Control-Expose-Headers": "x-ver, x-at",
   "Access-Control-Max-Age": "86400",
 };
 const reply = (body, status = 200, extra = {}) => new Response(body === null ? null : typeof body === "string" || body instanceof ArrayBuffer || body instanceof Uint8Array ? body : JSON.stringify(body),
@@ -65,10 +66,18 @@ export class Box {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(req) {
     const s = this.ctx.storage, url = new URL(req.url), meta = await s.get("meta"), boxId = url.pathname.slice(-32);
+    // Only pastCopy below sends these two; the address from outside never reaches them
+    if (url.pathname === "/_restart") { this.ctx.abort("rewind"); return reply({ ok: true }); }
+    if (url.pathname === "/_back") { await s.onNextSessionRestoreBookmark(url.searchParams.get("to")); return reply({ ok: true }); }
     const token = req.headers.get("x-auth") || "";
     if (token.length < 32) return reply({ error: "auth" }, 401);
     const hash = await sha256hex(token);
     if (meta && meta.auth !== hash) return reply({ error: "auth" }, 403);
+
+    if (url.pathname.startsWith("/_rewind/")) {
+      if (!meta) return reply({ error: "empty" }, 404);
+      return reply({ back: await s.onNextSessionRestoreBookmark(await s.getBookmarkForTime(Number(url.searchParams.get("at")))) });
+    }
 
     if (req.method === "GET") {
       if (!meta) return reply({ error: "empty" }, 404);
@@ -76,7 +85,7 @@ export class Box {
       if (meta.ver <= since) return reply(null, 204, { "x-ver": String(meta.ver) });
       const keys = Array.from({ length: meta.n }, (_, i) => "c" + i), got = await s.get(keys), out = new Uint8Array(meta.size);
       let off = 0; for (const k of keys) { const part = new Uint8Array(got.get(k)); out.set(part, off); off += part.length; }
-      return reply(out, 200, { "x-ver": String(meta.ver), "content-type": "application/octet-stream" });
+      return reply(out, 200, { "x-ver": String(meta.ver), "x-at": String(meta.at || 0), "content-type": "application/octet-stream" });
     }
     if (req.method === "PUT") {
       const base = req.headers.get("if-match");
@@ -298,6 +307,27 @@ async function recipeFromLink(req, env) {
   return reply({ error: "norecipe" }, 422);
 }
 
+// An earlier copy: step the mailbox back to that moment, read it, and put it straight back where it was.
+// Cloudflare keeps 30 days of history for each mailbox. Everything read is still locked with your phrase.
+async function pastCopy(req, env, id) {
+  const at = Number(new URL(req.url).searchParams.get("at")), box = () => env.BOX.get(env.BOX.idFromName(id)), headers = { "x-auth": req.headers.get("x-auth") || "" };
+  if (req.method !== "GET") return reply({ error: "method" }, 405);
+  if (!(at > Date.now() - 30 * 864e5 && at <= Date.now())) return reply({ error: "time" }, 400);
+  const restart = async () => { try { await box().fetch("https://box/_restart"); } catch (e) {} };   // it stops on purpose, so the call always fails
+  const r = await box().fetch(`https://box/_rewind/${id}?at=${at}`, { headers });
+  if (!r.ok) return r;
+  const { back } = await r.json();
+  let out = null;
+  try {
+    await restart();
+    const p = await box().fetch(`https://box/v1/box/${id}?since=0`, { headers }), body = await p.arrayBuffer();
+    out = p.ok ? reply(body, 200, { "x-ver": p.headers.get("x-ver") || "0", "x-at": p.headers.get("x-at") || "0", "content-type": "application/octet-stream" }) : reply({ error: "empty" }, 404);
+  } finally {
+    for (let i = 0; i < 5; i++) try { if ((await box().fetch(`https://box/_back?to=${encodeURIComponent(back)}`)).ok) { await restart(); break; } } catch (e) {}
+  }
+  return out;
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -306,6 +336,8 @@ export default {
     if (path === "/v1/recipe") return req.method === "POST" ? recipeFromLink(req, env) : reply({ error: "method" }, 405);
     const p = path.match(/^\/v1\/push\/([0-9a-f]{32})(\/test)?$/);
     if (p) return env.PUSH.get(env.PUSH.idFromName(p[1])).fetch(req);
+    const past = path.match(/^\/v1\/box\/([0-9a-f]{32})\/past$/);
+    if (past) return pastCopy(req, env, past[1]);
     const m = path.match(/^\/v1\/box\/([0-9a-f]{32})$/);
     if (!m) return reply({ ok: true, app: "vestige-relay" }, new URL(req.url).pathname === "/" ? 200 : 404);
     return env.BOX.get(env.BOX.idFromName(m[1])).fetch(req);
