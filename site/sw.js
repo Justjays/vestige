@@ -1,18 +1,33 @@
 // Vestige offline support: keeps a copy of the app so it opens without internet.
-const CACHE = "vestige-0-9-64-b5105";
+const CACHE = "vestige-0-9-64-b5106";
+// The app page itself lives here, apart from the cache above, so a new build never replaces the one in use by itself:
+// the app shows "Update ready", and Update now swaps the page (see takeUpdate in index.html).
+const PAGE = "vestige-page", TRIES = "./__tries";
 const FILES = ["./", "foods-usda.json", "manifest.webmanifest", "icon-192.png", "favicon.ico", "icon-512.png", "icon-maskable-512.png", "icon-life-192.png", "apple-touch-icon.png", "zxing_reader.wasm"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== "vestige-push-key").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== PAGE && k !== "vestige-push-key").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   if (u.searchParams.has("check")) return;   // update checks always go straight to the server and are never stored
-  // the app page is stored under one key, whatever the address looked like
-  const key = e.request.mode === "navigate" || u.pathname.endsWith("/") || u.pathname.endsWith("/index.html") ? "./" : e.request;
-  // network first (so updates show up), fall back to the saved copy when offline
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); } return r; })
-    .catch(() => caches.match(key).then(r => r || caches.match("./"))));
+  if (e.request.mode === "navigate" && (u.pathname.endsWith("/") || u.pathname.endsWith("/index.html"))) { e.respondWith(openPage(e.request)); return; }
+  // everything else: network first, falling back to the saved copy when offline
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })
+    .catch(() => caches.match(e.request).then(r => r || caches.match("./"))));
 });
+// The page opens from the saved build. Each opening adds one to a counter that the app clears once it has started, so a saved
+// page that fails to start twice in a row is dropped for the newest one from the server. Nobody can get stuck on a broken build.
+async function openPage(req){
+  const c = await caches.open(PAGE), at = new URL(TRIES, self.registration.scope).href, home = new URL("./", self.registration.scope).href;
+  const saved = await c.match(home), t = await c.match(at), tries = t ? Number(await t.text()) || 0 : 0;
+  if (saved && tries < 2) { await c.put(at, new Response(String(tries + 1))); return saved; }
+  try {
+    const r = await fetch(req, {cache: "no-store"}); if (!r.ok) return saved || r;
+    const h = new Headers(r.headers); h.delete("content-encoding"); h.delete("content-length");
+    const body = await r.blob(), page = () => new Response(body, {status: 200, headers: h});
+    await c.put(home, page()); await c.put(at, new Response("1")); return page();
+  } catch(err) { return saved || (await caches.match("./")) || Response.error(); }
+}
 // Phone notifications: bill reminders sent by your relay. If the app chose names and amounts, the wording arrives locked
 // with this device's own key (kept in the "vestige-push-key" cache), and is unlocked here. Otherwise, or if that fails,
 // the relay's generic wording ("A bill is due tomorrow") shows.

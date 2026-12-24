@@ -68,7 +68,7 @@ Vestige opens files saved by any earlier version.
 ## Updates
 
 **How do I get updates?**
-On the official site, automatically. When a new version is out, Vestige shows **A new version of Vestige is ready**. Tap **Refresh**. Your data isn't touched, and a safety copy is saved before the new version runs for the first time.
+When a new version is out, Vestige shows **Update ready** as you open it. Tap **Update now** to switch. If you're already using it, the button shows at the top instead. Your data stays as it is.
 
 **Where can I see what changed?**
 **Your menu → What's new**, then **See all patch notes**. Or read the [Changelog](../CHANGELOG.md).

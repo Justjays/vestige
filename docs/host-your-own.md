@@ -1,6 +1,6 @@
 # Host your own copy
 
-Most people should just use the official Vestige at **[app.vestige.help](https://app.vestige.help)**. It updates itself, and your data stays on your device either way.
+Most people should just use the official Vestige at **[app.vestige.help](https://app.vestige.help)**. It asks you to update when a new version is out, and your data stays on your device either way.
 
 Hosting your own copy is for people who want full control: your own web address, choosing when updates arrive, or running a changed version. It's free on Cloudflare's free plan.
 
