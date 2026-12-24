@@ -17,7 +17,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - People is one page with four new parts. Circle shows how long it's been since you talked with each person. Year lays out 12 months of birthdays and dates with what they cost in gifts. Gifts keeps ideas, budgets and what's bought, holidays included. Visits keeps what to bring, cook, buy and get ready, can use saved recipes, and shows on the Plans calendar. A visit can last several days and repeat, such as every other weekend, with a fresh list each time and a way to skip one.
 - Budget: Your month's plan uses rows with bars. An opened category shows where the money went and month-by-month columns.
 - Goals: opened debts show how much of each payment comes off the balance, and what you'll still owe each year.
-- Bills has a new look to try, with a switch at the top to go back to the current one. The data doesn't change.
+- Bills has a new look: a row with a bar for each bill, and paid ones fold away. The data doesn't change.
 - Buy now, pay later, on computers: left to pay, next payment and available on top, then one row per app that opens in place, with a bar for each payment.
 - Reports uses rows and bars on every tab, with less text. Usual amounts skip months with nothing logged.
 - Transactions follows the account you pick at the top.
