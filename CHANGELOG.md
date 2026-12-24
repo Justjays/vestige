@@ -18,6 +18,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Budget: Your month's plan uses rows with bars. An opened category shows where the money went and month-by-month columns.
 - Goals: opened debts show how much of each payment comes off the balance, and what you'll still owe each year.
 - Bills has a new look to try, with a switch at the top to go back to the current one. The data doesn't change.
+- Buy now, pay later, on computers: left to pay, next payment and available on top, then one row per app that opens its purchases.
 - Reports uses rows and bars on every tab, with less text. Usual amounts skip months with nothing logged.
 - Transactions follows the account you pick at the top.
 - Home starts with In checking, then Quick add on computers. The quick transaction buttons under it were removed.
