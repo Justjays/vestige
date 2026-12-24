@@ -19,5 +19,7 @@ jobs:
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Run the Labs checks
         run: python tools/qa/labs_test.py
+      - name: Check that no computer page has a gap
+        run: python tools/qa/gap_check.py
       - name: Run the sync checks
         run: python tools/qa/sync_test.py

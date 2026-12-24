@@ -52,6 +52,10 @@ Both use two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_
 
 The owner approved the phone design on Dec 22, 2026, and its latest change on Dec 23, 2026 (the commit in `LOCK`). Don't change how any page looks or moves at 860 pixels wide or less unless the owner asks for it. After every change to `site/`, run `python3 tools/qa/phone_lock.py`. It compares each phone page with the locked version and fails if one looks different. When a new phone design is approved, set `LOCK` in that file to its commit.
 
+## No gaps on computers
+
+Parts that sit side by side must end level on every page, with any amount of data. `lvPage` in `site/index.html` does this after every render, so don't add spacing fixes to single pages. After a layout change, run `python3 tools/qa/gap_check.py`. It also runs on every push.
+
 ## Releases
 
 **One version per day, at most.** Small updates used to get their own number, which buried the ones that mattered.

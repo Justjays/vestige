@@ -23,7 +23,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Transactions follows the account you pick at the top.
 - Home starts with In checking, then Quick add on computers. The quick transaction buttons under it were removed.
 - Every page has icons at the top that take you down to that part. They stay on screen as you scroll, and the page fades out under them.
-- On computers, short parts sit side by side and end level.
+- No gaps on computers: parts side by side end level on every page, whatever is in them, and stay level when a row opens. One shared layout pass (`lvPage`) does it, and `tools/qa/gap_check.py` fails if any page has a gap.
 - On phones there is one row of icons, all the same size, that swipes between Home, Money, House, You and Growth. The plus button opens a labeled menu, and More left the bottom bar.
 - Eat, on phones: the four food tiles sit two by two.
 - On phones and tablets, forms open without the keyboard. It waits until you tap a box.
