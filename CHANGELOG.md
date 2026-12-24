@@ -9,7 +9,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Garage: Paste car info replaces Paste specs. It sorts a whole answer or manual page into vehicle details, specs, service reminders and notes, with a screen to check and fix it before saving. Source links in the text are left out.
 - Garage: specs without a set spot are kept under their own names, notes show on the page, and Delete pasted info clears a paste in one go, with Undo.
 - The icons on Home, Net worth, Journal and Career open pages of their own. The first icon is the whole page as it was.
-- Home: Brain dump holds a thought until you send it to your to-dos, calendar, groceries or someone's gift ideas. Focus shows one thing to do at a time from bills, to-dos, upkeep and habits.
+- Home: Brain dump holds a thought until you send it to your to-dos, calendar, groceries or someone's gift ideas. Threads shows which parts of your life move together, worked out on your device from the days you log.
 - Net worth: Milestones shows the round numbers passed, the next one and about when. Future estimates 1, 5 and 10 years, with sliders. Own and Owe are a card each.
 - Journal: Let it go burns what you write and never saves it. Good things is a jar you can shake to pull a good moment back out.
 - Career: Wins turns into a list for a review, Pay history charts every raise and job, and Job hunt tracks jobs from eyeing to offer. Interviews show in Key dates and on the Plans calendar.
