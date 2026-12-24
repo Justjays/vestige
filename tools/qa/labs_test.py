@@ -18,6 +18,14 @@ PORT = 8799
 # Each check is JavaScript that returns [ok, detail]. It runs after sample data is loaded, in a fresh page.
 CHECKS = {
   # ---------------- Money Labs ----------------
+  # One paste holds specs, intervals and prose. Existing services keep their last done date; Undo puts the car back exactly.
+  "Garage: a pasted answer sorts into specs, service and notes": """(() => {
+    const T = ['Specs', '- Power: 120 hp at 6,350 rpm', '- Oil: 4.3 qt of 5W-20', '- Brake fluid: DOT 4 LV', '- Warranty: 3 years / 36,000 miles', '10,000 miles or 1 year, whichever is first: oil and filter, tire rotation', '100,000 miles: coolant and spark plugs', '150,000 miles or 10 years: timing belt (check by VIN)', 'Every 30k miles:', '- Replace engine air and cabin air filters', 'Rotate tires every 7,500 miles', '**Timing belt:** It may be due. The 2015 manual cuts another service to 30,000 miles.', 'What is the mileage?'].join('\\n'), R = carParse(T);
+    const svc = R.svc.map(s => [s.name, s.miles, s.months, s.on ? 1 : 0].join('/')).join('|'), sp = R.specs.map(s => (s.key || s.label) + '=' + s.v).join('|');
+    const okP = svc === 'Oil and filter change/10000/12/1|Tire rotation/10000/12/1|Coolant/100000//1|Spark plugs/100000//1|Timing belt/150000/120/1|Engine air filter/30000//1|Cabin air filter/30000//1|Tire rotation/7500//0' && sp === 'Power=120 hp at 6,350 rpm|oil=5W-20|oilQty=4.3 qt|Brake fluid=DOT 4 LV|Warranty=3 years / 36,000 miles' && R.notes.length === 2 && !R.notes[1].on;
+    view = 'garage'; render(); const id = LBA('cars')[0].id, C = () => LBA('cars').find(c => c.id === id), was = JSON.stringify(C()), f = $('#mform'), oil = C().sched.find(t => /^Oil/.test(t.name)).lastDate; actions.garPaste(id); f.elements.t.value = T; f.requestSubmit(); f.requestSubmit();
+    const c = C(), o = c.sched.filter(t => /^Oil/.test(t.name)), okS = !$('#modal').open && o.length === 1 && o[0].miles === 10000 && o[0].lastDate === oil && c.specs.oil === '5W-20' && c.specs.tires === '235/65R17' && c.specX.length === 3 && /may be due/.test(c.specNotes); document.querySelector('#toastUndo').click();
+    return [okP && okS && JSON.stringify(C()) === was, {svc, sp, okP, okS, notes: R.notes}]; })()""",
   # Quick add food: 176 cal per 100 g, so 200 g = 352 and 6 oz (170.1 g) = 299. Typed calories win. "And" splits only when both halves are found.
   "Quick add food: weights, slices, sizes, typed calories and two foods": """(() => {
     const f = q => lpQuickAll(q).map(p => p.hit ? [p.qty, p.hit.x.cal] : null), n = q => lpQuickAll(q).map(p => p.hit && p.hit.x.name).join(' | '), got = {g: f('200 g chicken breast'), oz: f('6 oz chicken breast'), cal: f('sandwich 450'), eggs: f('2 eggs'), bread: f('2 slices of bread'), fries: f('large fries'),
