@@ -59,6 +59,23 @@ CHECKS = {
     const base = JSON.stringify(S), d = S.pay.anchor, run = async (amount, desc) => { S = migrate(JSON.parse(base)); S.transactions = S.transactions.filter(t => t.payday !== d); S.transactions.push({id: 'hand', type: 'income', date: d, payday: d, amount: 3080, desc: 'Paycheck', acct: 'checking'}, {id: 'bank', type: 'income', date: d, amount, desc, src: 'bank', acct: 'checking'}); save(); await new Promise(r => setTimeout(r, 150)); return S.transactions.some(t => t.id === 'hand'); };
     const side = await run(200, 'SIDEJOB PAYROLL'), same = await run(3000, 'ACME PAYROLL'), msg = document.querySelector('#toast').textContent; document.querySelector('#toastUndo').click(); const back = ['hand', 'bank'].every(i => S.transactions.filter(t => t.id === i).length === 1); save();
     return [side && !same && /3,000/.test(msg) && back && S.transactions.some(t => t.id === 'hand'), {side, same, msg, back}]; })()""",
+  # 40 h x $18 = $720. Taking home $597 is 17.08% out, not the 20% guess. A kept estimate teaches nothing; a real $612 (15%) does; a bank deposit keeps the hours.
+  "Paychecks: deductions follow the take-home you type, not the guess": """(async () => {
+    const f = $('#mform'), set = (n, v) => { f.elements[n].value = v; f.elements[n].dispatchEvent(new Event('input')); }, wait = () => new Promise(r => setTimeout(r, 120)), today = todayISO(), d1 = addDays(today, 1), d2 = addDays(today, 8);
+    S.payType = 'hourly'; S.payHours = {}; S.transactions = S.transactions.filter(t => t.type !== 'income'); S.pay = {freq: 'weekly', anchor: d1, amount: 576, d2: 15};
+    const fresh = () => S.shifts = {rate: 18, regHours: 40, otMult: 1.5, holMult: 1.5, wh: 20, on: true};
+    fresh(); save(); const guess = basePay();
+    actions.shiftSetup(); set('net', '597'); const live = f.elements.wh.value; f.requestSubmit(); await wait(); const a = [basePay(), whShow()];
+    fresh(); actions.paySetup(); set('amount', '597'); f.requestSubmit(); await wait(); const b = [basePay(), whShow()];
+    fresh(); actions.paySetup(); set('amount', '900'); f.requestSubmit(); const refused = $('#modal').open && whPct() === 20; $('#modal').close();
+    payExtraModal(d1); set('net', '597'); const label = $('#pxTotal').textContent; f.requestSubmit(); await wait(); const c = whShow();
+    S.payHours = {}; fresh(); logPayModal(d1); f.requestSubmit(); await wait(); const echo = learnedWh().n, est = S.transactions.some(t => t.payday === d1 && t.est);
+    logPayModal(d2); set('amount', '612'); f.requestSubmit(); await wait(); const real = [learnedWh().n, whShow()];
+    S.transactions.push({id: 'bk', type: 'income', date: d2, amount: 597, desc: 'ACME PAYROLL', src: 'bank', acct: 'checking'}); save(); await wait(); const bk = S.transactions.find(t => t.id === 'bk'), kept = bk.payday === d2 && bk.gross === 720 && whShow() === 17.1;
+    actions.shiftSetup(); set('wh', '19'); f.requestSubmit(); await wait(); const typed = whPct();
+    actions.shiftSetup(); set('rate', '19.10'); f.requestSubmit(); await wait(); const raise = [whPct(), basePay()];
+    const ok = guess === 576 && live === '17.1' && String(a) === '597,17.1' && String(b) === '597,17.1' && refused && /17\\.1%/.test(label) && c === 17.1 && echo === 0 && est && String(real) === '1,15' && kept && typed === 19 && String(raise) === '19,618.84';
+    return [ok, {guess, live, a, b, refused, label, c, echo, est, real, kept, typed, raise}]; })()""",
   "What if: no date shows a message, and the counts match the checklists": """(() => {
     view = 'plans'; pnTab = 'whatif'; rpOpen = ''; render(); document.querySelector('[data-act=rpGo]').click(); const msg = document.querySelector('#toast').textContent, el = document.querySelector('#rpStart'), bad = !el.validity.valid; el.value = '2027-02-03'; el.dispatchEvent(new Event('input')); document.querySelector('[data-act=rpGo]').click(); const shown = !!document.querySelector('.rp-hero');
     rpOpen = RP().plans[0].id; render(); const nums = q => [...document.querySelectorAll(q)].map(x => (x.textContent.match(/(\\d+)(?= handled)|\\d+$/) || ['0'])[0]).join(), a = nums('.rp-chip'), b = nums('.rp-shead .muted');
