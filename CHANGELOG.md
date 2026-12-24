@@ -5,6 +5,7 @@ What changed in each Vestige release, from the first build to now. The app shows
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
 ## 0.9.64 — Dec 23, 2026 · New pages behind the icons, a bigger People page and clearer charts
+- About: rewritten to match the website, in short cards that are easier to read on phones.
 - Garage: VIN lookup fills in the year, make, model, engine, trim and body from NHTSA's free database, with typo checks and the same review screen. Only the VIN is sent. Horsepower and fuel type are left out because the database gets some trims wrong.
 - Garage: Paste car info replaces Paste specs. It sorts a whole answer or manual page into vehicle details, specs, service reminders and notes, with a screen to check and fix it before saving. Source links in the text are left out.
 - Garage: specs without a set spot are kept under their own names, notes show on the page, and Delete pasted info clears a paste in one go, with Undo.
