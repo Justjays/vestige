@@ -24,6 +24,8 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - On phones and tablets, forms open without the keyboard. It waits until you tap a box.
 - Recipes has one add button next to search, for pasting a link or typing one in.
 - Settings is one page of rows that show what each thing is set to and open in place. Rules are under Import, safety copies are inside Backup, and Start over is now Erase all data. On phones, the round button opens Settings.
+- Phones: Bills are one line each, with the details inside. Budget, Debts, Reports, Transactions, House, Garage, Career, People, Medicines, Eat, Letters and the sleep log use the full width, so text isn't squeezed or cut off.
+- Fixed on phones: the transaction menu has its Hide button back, and no longer says a purchase is due.
 
 ## 0.9.63 — Dec 22, 2026 · Goal rings, a new font and a cleaner look
 - Savings goals and sinking funds are cards with two rings: everything saved, and this month's share. Tapping one opens your pace, what you've added over six months, and the buttons.
