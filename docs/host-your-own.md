@@ -40,7 +40,7 @@ If you fork the repository on GitHub, every push to `main` can publish for you. 
 3. **Add both to your fork** in **Settings → Secrets and variables → Actions → New repository secret**:
    - `CLOUDFLARE_API_TOKEN`: the token from step 1
    - `CLOUDFLARE_ACCOUNT_ID`: the ID from step 2
-4. **Point the workflow at your project.** In `.github/workflows/deploy-site.yml`, change `--project-name=rampart` to your project's name, and `--branch=Vestige` to the branch Cloudflare treats as production for your project. That's usually `main`; you can check it in Cloudflare under **Workers & Pages → your project → Settings**.
+4. **Point the workflow at your project.** In your GitHub repository, go to **Settings → Secrets and variables → Actions → Variables** and add `APP_PROJECT` with your project's name, `RELAY_WORKER` with your relay's name if you run one (`vestige-relay` unless you changed it), and `APP_BRANCH` with the branch Cloudflare treats as production for your project. That's usually `main`; you can check it in Cloudflare under **Workers & Pages → your project → Settings**.
 5. Push a change under `site/`, or run the workflow by hand from the **Actions** tab.
 
 Never put the token itself in a file in the repository. It belongs only in GitHub's secrets.
