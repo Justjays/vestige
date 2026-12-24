@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-vIAkzzkeABP64bnz9ot2XN1KLD0ZoSYE5MdtP1tAlUk=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="1b236b2ee68a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1hvTT96mo7Qt3wJW09JX7PTYpEPKvx69OlFansT+LXg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="8c872ee7c93f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1357,7 +1357,7 @@ body.has-subnav .subnav{display:block}
 @media (max-width:820px){ .bl-grid{grid-template-columns:1fr} }
 @media (max-width:520px){ .bnpl-grid,.bp-cols{grid-template-columns:1fr} .bnpl-card{padding:16px} .bl-empty{flex-direction:column;align-items:flex-start} }
 /* Computers: Buy now, pay later as three figures and a row per app. Phones keep their cards. */
-.pg-in:has(> .bpl){max-height:none;overflow:visible}.pg-boxes:has(.bpl-in){grid-auto-rows:auto}.pg-boxes:has(.bpl-in) > .pg-col:nth-child(3){align-self:start}
+.pg-in:has(> .bpl){max-height:none;overflow:visible}.pg-boxes:has(.bpl){grid-auto-rows:auto}.pg-boxes:has(.bpl-in:not([hidden])) > .pg-col:nth-child(3){align-self:start}
 .bpl .lpx-stats{margin:0 0 10px;gap:10px}.bpl .lpx-stats div{min-width:0;padding:11px 14px;border-radius:14px}.bpl .lpx-stats span{font-size:12.5px;letter-spacing:0;text-transform:none}.bpl .lpx-stats b{display:block;margin:2px 0 1px;font-size:19px;font-variant-numeric:tabular-nums}.bpl .lpx-stats small{display:block;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bpl-row{--c:#9AA6F0;all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto 14px;grid-template-areas:"i n a g" "i u a g";gap:0 14px;align-items:center;align-content:center;min-height:60px;padding:8px 10px;margin:0 -10px;width:calc(100% + 20px);border-radius:16px;cursor:pointer;color:var(--ink);transition:background .15s}
 .bpl-row:hover,.bpl-row.on{background:color-mix(in srgb,var(--ink) 4%,transparent)}.bpl-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -3660,7 +3660,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5113;
+const APP_BUILD = 5115;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -7215,10 +7215,26 @@ function bnplRowsHTML(open, closed, owed){
     const sub = n ? `${money(used)}${d.date < t ? "" : `<span class="bpl-o"> owed</span>`} · <span class="${d.date < t ? "late" : ""}">${d.date < t ? "late " : ""}${shortDate(d.date)}</span>` : lim ? "Nothing owed" : "No limit set";
     const fig = lim ? `<b>${money(Math.max(0, left))}</b><small>${over ? `over by ${money(-left)}` : `of ${money(lim)}`}</small>` : n ? `<b>${money(used)}</b><small>owed</small>` : `<small>Set a limit</small>`;
     const act = n ? `data-act="bnplToggle" data-id="${k}" aria-expanded="${on}"` : lim ? `data-act="bnplAdd" data-id="${k}" title="Add a purchase"` : `data-act="bnplLimits"`;
-    return `<button type="button" class="bpl-row ${k} ${over ? "over" : tight ? "tight" : ""} ${on ? "on" : ""}" ${act}><span class="bpl-ic" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="bpl-n"><b>${esc(nm)}</b><small>${sub}</small></span><span class="bpl-u" ${lim ? `role="img" aria-label="${Math.round(pct)}% of the limit used"` : `style="visibility:hidden"`}><i style="width:${used ? Math.max(2, pct) : 0}%"></i></span><span class="bpl-a">${fig}</span><span class="bpl-g ${n ? "v" : ""}" aria-hidden="true">${n ? "" : "+"}</span></button>${on ? `<div class="bpl-in" role="region" aria-label="${esc(nm)} purchases">${list.map(bnplCard).join("")}</div>` : ""}`;
+    return `<button type="button" class="bpl-row ${k} ${over ? "over" : tight ? "tight" : ""} ${on ? "on" : ""}" ${act}><span class="bpl-ic" aria-hidden="true">${esc([...nm][0].toUpperCase())}</span><span class="bpl-n"><b>${esc(nm)}</b><small>${sub}</small></span><span class="bpl-u" ${lim ? `role="img" aria-label="${Math.round(pct)}% of the limit used"` : `style="visibility:hidden"`}><i style="width:${used ? Math.max(2, pct) : 0}%"></i></span><span class="bpl-a">${fig}</span><span class="bpl-g ${n ? "v" : ""}" aria-hidden="true">${n ? "" : "+"}</span></button>${n ? `<div class="bpl-in" role="region" aria-label="${esc(nm)} purchases" ${on ? "" : "hidden"}>${list.map(bnplCard).join("")}</div>` : ""}`;
   }).join("");
   return `<div class="card bpl"><div class="lpx-stats">${stat("Left to pay", money(owed), open.length ? `on ${open.length} purchase${open.length === 1 ? "" : "s"}` : "all paid off")}${nx ? stat(nx.date < t ? "Past due" : "Next due", money(nx.amount), `${shortDate(nx.date)} · ${esc(bnplLabel(nx.k))}`, nx.date < t ? "neg" : "") : stat("Next due", "None", "nothing coming up")}${tl ? stat("Available", money(av), `of ${money(tl)}`) : stat("Available", "–", "no limits set")}</div>${rows}${closed.length ? `<details class="bp-closed"><summary>Paid off <span>${closed.length}</span></summary><div class="bnpl-grid">${closed.map(bnplCard).join("")}</div></details>` : ""}</div>`;
 }
+// Opens or closes a row where it is, without redrawing the page. The row you clicked never moves: if the page gets too short
+// to stay put, a spacer at the bottom makes up the difference and shrinks away as you scroll up.
+function bnplRowToggle(k){
+  const btn = document.querySelector(`.bpl-row[data-id="${k}"]`), top = btn.getBoundingClientRect().top; let y = window.scrollY;
+  bnplOpen = bnplOpen === k ? "" : k;
+  document.querySelectorAll(".bpl-row[aria-expanded]").forEach(b => { const on = b.dataset.id === bnplOpen; b.classList.toggle("on", on); b.setAttribute("aria-expanded", on); b.nextElementSibling.hidden = !on; });
+  y = Math.max(0, window.scrollY + btn.getBoundingClientRect().top - top); pgHold(y); window.scrollTo({top: y, behavior: "instant"});
+}
+let pgSpace = null;
+function pgHold(y){
+  const D = document.documentElement, had = pgSpace && pgSpace.isConnected ? pgSpace.getBoundingClientRect().height : 0, need = Math.max(0, Math.ceil(y + innerHeight - (D.scrollHeight - had)));
+  if (!need) { if (pgSpace) pgSpace.remove(); return; }
+  if (!pgSpace) { pgSpace = document.createElement("div"); pgSpace.setAttribute("aria-hidden", "true"); }
+  if (!pgSpace.isConnected) $("main").append(pgSpace); pgSpace.style.height = need / (parseFloat(getComputedStyle(D).getPropertyValue("--z")) || 1) + "px";
+}
+window.addEventListener("scroll", () => { if (pgSpace && pgSpace.isConnected) pgHold(window.scrollY); }, {passive: true});
 // One card per app. Tap a card to open its purchases right underneath it.
 function bnplAppsHTML(open){
   const keys = Object.keys(BNPL).filter(k => BNPL_LIMITED.includes(k) || open.some(p => p.bnpl === k));
@@ -7271,7 +7287,7 @@ function bnplLimitsModal(){
     S.bnplLimits = out; S.bnplNames = names; save(); toast("Saved");
   }, "Save limits");
 }
-Object.assign(actions, { bnplToggle(k){ bnplOpen = bnplOpen === k ? "" : k; render(); requestAnimationFrame(() => { const c = document.querySelector(`:is(.bl-card,.bpl-row)[data-id="${k}"]`); if (c) { c.focus({preventScroll: true}); if (bnplOpen) c.scrollIntoView({block: "nearest", behavior: "smooth"}); } }); }, bnplLimits(){ bnplLimitsModal(); }, bnplAdd(k){ bnplModal(null, k); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
+Object.assign(actions, { bnplToggle(k){ if (document.querySelector(`.bpl-row[data-id="${k}"]`)) return bnplRowToggle(k); bnplOpen = bnplOpen === k ? "" : k; render(); requestAnimationFrame(() => { const c = document.querySelector(`.bl-card[data-id="${k}"]`); if (c) { c.focus({preventScroll: true}); if (bnplOpen) c.scrollIntoView({block: "nearest", behavior: "smooth"}); } }); }, bnplLimits(){ bnplLimitsModal(); }, bnplAdd(k){ bnplModal(null, k); }, bnplEdit(id){ const pl = S.plans.find(p => p.id === id); if (pl) bnplModal(pl); } });
 // ================= END BUY NOW, PAY LATER =================
 // ================= BUDGET LINES & STARTER CATEGORIES (top bar preview) =================
 const CAT_TEMPLATES = [
@@ -16601,6 +16617,10 @@ function demoData(){
   d.acctBal = {checking: {amount: 4125.4, at: Date.now()}, savings: {amount: 12650, at: Date.now()}, democard: {amount: -1512.77, at: Date.now()}};
   d.goals = [{id: uid(), type: "save", name: "Emergency fund", target: 21000, current: 12650, date: `${addMonths(ym, 18)}-28`, log: []}, {id: uid(), type: "save", name: "Family vacation", target: 3200, current: 1450, date: `${addMonths(ym, 3)}-15`, log: []}, {id: uid(), type: "fund", name: "Holiday gifts", target: 1300, current: 1000, date: `${addMonths(ym, 1)}-15`, log: [], repeat: true},
     {id: uid(), type: "debt", name: "Minivan loan", start: 34500, current: 26840, apr: 6.2, minPay: 515, log: []}, {id: uid(), type: "debt", name: "Student loan", start: 31000, current: 18420, apr: 4.9, minPay: 262, log: []}, {id: uid(), type: "debt", name: "Credit card", start: 6200, current: 2870, apr: 22.9, minPay: 95, log: []}];
+  // pay later purchases: two on one app, one on another, one paid off, and an app with nothing owed
+  d.bnplLimits = {sezzle: 600, afterpay: 800, purchasepower: 1000};
+  d.plans = [["sezzle", "Winter coats for the kids", 32.5, 4, 2, -19, "Shopping"], ["sezzle", "Air fryer", 24.75, 4, 1, -5, "Shopping"], ["afterpay", "Soccer cleats and shin guards", 21, 4, 1, -8, "Shopping"], ["afterpay", "Rachel's running shoes", 27.5, 4, 4, -60, "Shopping"]].map(([bnpl, name, amount, n, paid, first, c], i) => ({id: "demo-bp" + i, name, bnpl, catId: C(c), note: "", every: "14",
+    payments: Array.from({length: n}, (_, k) => { const date = addDays(t, first + k * 14); return {id: `demo-bp${i}-${k}`, date, amount, ...(k < paid ? {txId: "m:" + date} : {})}; })}));
   // what they've added to each savings goal lately, so the rings and the monthly bars have something to show. The balances above already include it.
   { const add = {"Emergency fund": [400, 450, 450, 300, 450, 200], "Family vacation": [100, 150, 200, 250, 250, 583.34], "Holiday gifts": [75, 75, 100, 100, 150, 0]};
     d.goals.forEach(g => (add[g.name] || []).forEach((a, i) => { if (a) g.log.push({date: `${addMonths(ym, i - 5)}-01`, amount: a}); })); }

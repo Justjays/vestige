@@ -3,6 +3,7 @@
 
   python3 tools/qa/phone_lock.py     # exit 1 if any phone page looks different
 
+The sample pay later purchases came after the lock, so both sides leave them out.
 Run it after any change, desktop work included. If the owner approves a new phone design, set LOCK to that commit.
 """
 import asyncio, io, subprocess, sys, tempfile, threading, http.server, functools, os, shutil
@@ -22,7 +23,7 @@ def serve(d):
 async def shots(browser, port, w):
     c = await browser.new_context(viewport={"width": w, "height": 844}, has_touch=True, is_mobile=True, service_workers="block", reduced_motion="reduce"); g = await c.new_page()
     await g.clock.set_fixed_time("2026-12-22T15:00:00"); await g.add_init_script(SEED)
-    await g.goto(f"http://127.0.0.1:{port}/"); await g.wait_for_function("typeof actions==='object'&&typeof render==='function'"); await g.evaluate("actions.loadDemo()"); await g.wait_for_timeout(3000); await g.add_style_tag(content=CALM); out = {}
+    await g.goto(f"http://127.0.0.1:{port}/"); await g.wait_for_function("typeof actions==='object'&&typeof render==='function'"); await g.evaluate("actions.loadDemo()"); await g.evaluate("S.plans = []; delete S.bnplLimits; save(); render()"); await g.wait_for_timeout(3000); await g.add_style_tag(content=CALM); out = {}
     async def snap(n): await g.wait_for_timeout(200); out[n] = Image.open(io.BytesIO(await g.screenshot())).convert("RGB")
     for v in PAGES:
         await g.evaluate(f"(document.querySelector('dialog[open]')||{{close(){{}}}}).close(); actions.{'avMenu()' if v == 'more' else f'go({v!r})'}; window.scrollTo(0,0)"); await snap(v)
