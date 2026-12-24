@@ -8,7 +8,7 @@ Run it after any change, desktop work included. If the owner approves a new phon
 import asyncio, io, subprocess, sys, tempfile, threading, http.server, functools, os, shutil
 from PIL import Image, ImageChops
 from playwright.async_api import async_playwright
-LOCK = "765ff0c52df8ceb9463fe91756b222173203d21c"   # phone design approved Dec 22, 2026; Dec 23, at the owner's request: no quick transaction buttons, top bar fades into the page, new pages behind the icons on Home, Net worth, Journal and Career; one line per row on every list page
+LOCK = "155eb68ee9eebf531469134b45ba292dc4bbb83e"   # phone design approved Dec 22, 2026; Dec 23, at the owner's request: no quick transaction buttons, top bar fades into the page, new pages behind the icons on Home, Net worth, Journal and Career; one line per row on every list page; Threads in place of Focus
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 PAGES = ["dashboard", "plans", "rewind", "budget", "bills", "transactions", "goals", "networth", "reports", "household", "garage", "vault", "lifetoday", "health", "lifefood", "liferecipes", "lifehabits", "people", "career", "learn", "play", "settings", "more"]
 SEED = "(() => { let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; })()"
