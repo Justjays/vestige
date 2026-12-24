@@ -21,7 +21,7 @@ Your money at a glance:
 - **Needs you:** things worth a look, like new bank transactions to review or a bill that's past due.
 - **Recent activity**, with a link to the full list.
 
-The icons at the top also open **Brain dump** (get a thought out, then sort it into a to-do, date, groceries or a gift idea) and **Focus** (one thing to do at a time).
+The icons at the top also open **Brain dump** (get a thought out, then sort it into a to-do, date, groceries or a gift idea) and **Threads** (which parts of your life move together, like sleep and spending).
 
 ## Plans
 
