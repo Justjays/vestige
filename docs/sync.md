@@ -60,7 +60,7 @@ That's it. Each device syncs when you open Vestige, after you make changes, and 
 
 ## Getting an older copy back
 
-**Settings → Sync between devices → Get an older copy back** shows your data as it was at any time in the last 30 days. Pick a time, check that it's the right copy, then tap **Use this copy**. What's on the device now is kept, so you can undo it. If you run your own relay, update it first.
+**Settings → Sync between devices → Get an older copy back** shows an earlier save. The relay keeps the last 10 saves, then one an hour for 2 days and one a day for 30 days, all still locked. Pick a time, check that it's the right copy, then tap **Use this copy**. What's on the device now is kept, so you can undo it. If you run your own relay, update it first.
 
 ## Lost a phone, or want a fresh start?
 

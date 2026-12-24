@@ -6,7 +6,8 @@
 //   GET    ?since=<ver>   -> 200 with the locked copy and an "x-ver" header, 204 if nothing newer, 404 if empty
 //   PUT    (If-Match: <ver you last saw>) -> 200 {"ver": n}, or 409 if another device saved first
 //   DELETE                -> 200, erases the copy
-//   GET /v1/box/<id>/past?at=<ms> -> the locked copy as it was at that moment (up to 30 days back). The mailbox itself isn't changed.
+//   GET /v1/box/<id>/past?at=<ms> -> the newest kept copy saved at or before that moment. Only reads; the mailbox isn't changed.
+//   Copies that get replaced are kept: the last 10, then one an hour for 2 days and one a day for 30 days (see keepCopies).
 // Every request needs the "x-auth" header. The relay keeps only a SHA-256 hash of it, set by the first save.
 //
 // Phone notifications (bill reminders), under /v1/push/<id>, where <id> is 32 random hex characters made by the device:
@@ -62,34 +63,41 @@ export class Reg {
 }
 const reg = (env, op, id, name = "all") => env.REG.get(env.REG.idFromName(name)).fetch("https://reg/", { method: "POST", body: JSON.stringify({ op, id }) }).then(r => r.json());
 
+// Where a copy's pieces are stored. Copies saved before this used plain "c0", "c1"...
+const copyKeys = m => Array.from({ length: m.n }, (_, i) => (m.p || "") + "c" + i);
+// Which replaced copies to keep (newest first): the last 10, the newest of each hour for 2 days, the newest of each day for 30 days, 200 MB in all
+function keepCopies(list, now) {
+  const seen = new Set(); let bytes = 0;
+  return list.filter((x, i) => {
+    const age = now - x.at, h = "h" + Math.floor(x.at / 36e5), d = "d" + Math.floor(x.at / 864e5);
+    const keep = i < 10 || (age < 2 * 864e5 && !seen.has(h)) || (age < 30 * 864e5 && !seen.has(d));
+    seen.add(h); seen.add(d); if (!keep || bytes + x.size > 200e6) return false;
+    bytes += x.size; return true;
+  });
+}
 export class Box {
   constructor(ctx, env) { this.ctx = ctx; this.env = env; }
   async fetch(req) {
     const s = this.ctx.storage, url = new URL(req.url), meta = await s.get("meta"), boxId = url.pathname.slice(-32);
-    // Only pastCopy below sends these two; the address from outside never reaches them
-    if (url.pathname === "/_restart") { this.ctx.abort("rewind"); return reply({ ok: true }); }
-    if (url.pathname === "/_back") { this.hold = true; await s.onNextSessionRestoreBookmark(url.searchParams.get("to")); return reply({ ok: true }); }
     const token = req.headers.get("x-auth") || "";
     if (token.length < 32) return reply({ error: "auth" }, 401);
     const hash = await sha256hex(token);
     if (meta && meta.auth !== hash) return reply({ error: "auth" }, 403);
 
-    if (url.pathname.startsWith("/_rewind/")) {
-      if (!meta) return reply({ error: "empty" }, 404);
-      const to = await s.getBookmarkForTime(Number(url.searchParams.get("at")));
-      this.hold = true;   // nothing can be saved between here and the restart, or it would be lost. The restart clears this
-      return reply({ back: await s.onNextSessionRestoreBookmark(to) });
-    }
-
     if (req.method === "GET") {
       if (!meta) return reply({ error: "empty" }, 404);
-      const since = Number(url.searchParams.get("since")) || 0;
-      if (meta.ver <= since) return reply(null, 204, { "x-ver": String(meta.ver) });
-      const keys = Array.from({ length: meta.n }, (_, i) => "c" + i), got = await s.get(keys), out = new Uint8Array(meta.size);
+      let m = meta;
+      if (url.searchParams.has("at")) {   // an older copy
+        const at = Number(url.searchParams.get("at")); if (!(at > 0)) return reply({ error: "time" }, 400);
+        m = [meta, ...((await s.get("hist")) || [])].find(x => (x.at || 0) <= at); if (!m) return reply({ error: "empty" }, 404);
+      } else {
+        const since = Number(url.searchParams.get("since")) || 0;
+        if (meta.ver <= since) return reply(null, 204, { "x-ver": String(meta.ver) });
+      }
+      const keys = copyKeys(m), got = await s.get(keys), out = new Uint8Array(m.size);
       let off = 0; for (const k of keys) { const part = new Uint8Array(got.get(k)); out.set(part, off); off += part.length; }
-      return reply(out, 200, { "x-ver": String(meta.ver), "x-at": String(meta.at || 0), "content-type": "application/octet-stream" });
+      return reply(out, 200, { "x-ver": String(m.ver), "x-at": String(m.at || 0), "content-type": "application/octet-stream" });
     }
-    if (this.hold && req.method !== "GET") return reply({ error: "busy" }, 503);
     if (req.method === "PUT") {
       const base = req.headers.get("if-match");
       if (meta && base !== null && base !== "*" && Number(base) !== meta.ver) return reply({ error: "conflict", ver: meta.ver }, 409, { "x-ver": String(meta.ver) });
@@ -99,12 +107,14 @@ export class Box {
       if (!buf.length || buf.length > MAX_BYTES) return reply({ error: "size" }, 413);
       if (buf.length < 32 || buf[0] !== 82 || buf[1] !== 83 || buf[2] !== 49) return reply({ error: "format" }, 400);   // must be a locked Vestige copy ("RS1")
       if (!meta && this.env.REG && !(await reg(this.env, "admit", boxId)).ok) return reply({ error: "full" }, 507);
-      const n = Math.ceil(buf.length / CHUNK), put = {};
-      for (let i = 0; i < n; i++) put["c" + i] = buf.slice(i * CHUNK, (i + 1) * CHUNK).buffer;
-      const ver = (meta ? meta.ver : 0) + 1;
-      put.meta = { ver, n, size: buf.length, auth: hash, at: Date.now() };
-      if (meta && meta.n > n) await s.delete(Array.from({ length: meta.n - n }, (_, i) => "c" + (n + i)));
-      await s.put(put);
+      const cur = await s.get("meta"); if ((cur ? cur.ver : 0) !== (meta ? meta.ver : 0)) return reply({ error: "conflict", ver: cur ? cur.ver : 0 }, 409, { "x-ver": String(cur ? cur.ver : 0) });   // another device saved while this one was still sending
+      // The new copy gets keys of its own, so the one it replaces stays whole. Everything lands in a single write
+      const ver = (meta ? meta.ver : 0) + 1, now = Date.now(), next = { ver, n: Math.ceil(buf.length / CHUNK), size: buf.length, auth: hash, at: now, p: `v${ver}-` }, put = {};
+      copyKeys(next).forEach((k, i) => { put[k] = buf.slice(i * CHUNK, (i + 1) * CHUNK).buffer; });
+      const old = meta ? [{ ver: meta.ver, n: meta.n, size: meta.size, at: meta.at || 0, p: meta.p || "" }, ...((await s.get("hist")) || [])] : [], hist = keepCopies(old, now);
+      put.meta = next; put.hist = hist; await s.put(put);
+      const gone = old.filter(x => !hist.includes(x)).flatMap(copyKeys);
+      for (let i = 0; i < gone.length; i += 100) await s.delete(gone.slice(i, i + 100));
       return reply({ ver }, 200, { "x-ver": String(ver) });
     }
     if (req.method === "DELETE") { if (!meta) return reply({ ok: true }); await s.deleteAll(); if (this.env.REG) await reg(this.env, "drop", boxId); return reply({ ok: true }); }
@@ -310,33 +320,6 @@ async function recipeFromLink(req, env) {
   return reply({ error: "norecipe" }, 422);
 }
 
-// An earlier copy: step the mailbox back to that moment, read it, and put it straight back where it was.
-// Cloudflare keeps 30 days of history for each mailbox. Everything read is still locked with your phrase.
-async function pastCopy(req, env, id) {
-  const at = Number(new URL(req.url).searchParams.get("at")), box = () => env.BOX.get(env.BOX.idFromName(id)), headers = { "x-auth": req.headers.get("x-auth") || "" };
-  if (req.method !== "GET") return reply({ error: "method" }, 405);
-  if (!(at > Date.now() - 30 * 864e5 && at <= Date.now())) return reply({ error: "time" }, 400);
-  const restart = async () => { try { await box().fetch("https://box/_restart"); } catch (e) {} };   // it stops on purpose, so the call always fails
-  // A mailbox that is still restarting refuses calls for a moment, so each step is tried a few times
-  const tries = async f => { let err; for (let i = 0; i < 6; i++) { try { return await f(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 150 * (i + 1))); } } throw err; };
-  let step = "rewind", back = "", out = null;
-  try {
-    const r = await tries(() => box().fetch(`https://box/_rewind/${id}?at=${at}`, { headers }));
-    if (!r.ok) return reply(await r.text(), r.status);
-    back = (await r.json()).back;
-    await restart(); step = "read";
-    out = await tries(async () => {
-      const p = await box().fetch(`https://box/v1/box/${id}?since=0`, { headers }), body = await p.arrayBuffer(), saved = Number(p.headers.get("x-at")) || 0;
-      if (p.ok && saved > at + 5000) { await restart(); throw new Error("still the newest copy"); }   // it hadn't stepped back yet
-      return p.ok ? reply(body, 200, { "x-ver": p.headers.get("x-ver") || "0", "x-at": String(saved), "content-type": "application/octet-stream" }) : reply({ error: "empty" }, 404);
-    });
-  } catch (e) { out = reply({ error: "past", step, why: String(e && e.message || e).slice(0, 200) }, 502); }
-  finally {
-    if (back) try { await tries(async () => { if (!(await box().fetch(`https://box/_back?to=${encodeURIComponent(back)}`)).ok) throw new Error("back"); }); await restart(); } catch (e) { out = reply({ error: "past", step: "back", why: String(e && e.message || e).slice(0, 200) }, 502); }
-  }
-  return out;
-}
-
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -346,7 +329,11 @@ export default {
     const p = path.match(/^\/v1\/push\/([0-9a-f]{32})(\/test)?$/);
     if (p) return env.PUSH.get(env.PUSH.idFromName(p[1])).fetch(req);
     const past = path.match(/^\/v1\/box\/([0-9a-f]{32})\/past$/);
-    if (past) return pastCopy(req, env, past[1]);
+    if (past) {
+      const at = new URL(req.url).searchParams.get("at") || "0";
+      if (req.method !== "GET") return reply({ error: "method" }, 405);
+      return env.BOX.get(env.BOX.idFromName(past[1])).fetch(`https://box/v1/box/${past[1]}?at=${encodeURIComponent(at)}`, { headers: { "x-auth": req.headers.get("x-auth") || "" } });
+    }
     const m = path.match(/^\/v1\/box\/([0-9a-f]{32})$/);
     if (!m) return reply({ ok: true, app: "vestige-relay" }, new URL(req.url).pathname === "/" ? 200 : 404);
     return env.BOX.get(env.BOX.idFromName(m[1])).fetch(req);
