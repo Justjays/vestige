@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ehBh+KFkPtQvGyzVrE24CvOJz1XCJjBXGx2z3rjOcGA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="fd14f5a4dddc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-q5UxvfpeotIc4S7iscIfP5Kt194dlBY8N48z+TuNROs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="99b77d6e21d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1701,7 +1701,7 @@ button,a,label,summary{touch-action:manipulation !important}
 .ab-hero{display:flex;align-items:center;gap:16px} .ab-logo{width:52px;height:52px;flex:none} .ab-hero h2{margin:0}
 .ab-text p{margin:0 0 10px;line-height:1.6;max-width:70ch} .ab-text p:last-child{margin-bottom:0}
 .ab-top{text-align:center;padding:10px 0 22px} .ab-photo{width:148px;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))} .ab-top h2{margin:14px 0 0;font-size:clamp(32px,5vw,46px);line-height:1.1;letter-spacing:-.035em} .ab-top h2 i{font-style:normal;color:var(--accent)} .ab-top p{margin:10px 0 0;color:var(--muted);font-size:1.08em}
-.ab-cards{display:grid;gap:12px} #view .ab-cards>.card{margin:0} .ab-cards h3{margin:0 0 10px;font-size:18px;letter-spacing:-.015em} .ab-cards p{margin:0;line-height:1.6;text-wrap:pretty} .ab-cards p+p{margin-top:12px} .ab-cards .lf-chips{margin-top:14px}
+.ab-cards{display:grid;gap:12px} #view .ab-cards>.card{margin:0} .ab-cards h3{margin:0 0 10px;font-size:18px;letter-spacing:-.015em} .ab-cards p{margin:0;line-height:1.6;text-wrap:wrap;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3} .ab-cards p+p{margin-top:12px} .ab-cards .lf-chips{margin-top:14px}
 @media (min-width:900px){.ab-cards{grid-template-columns:1fr 1fr;gap:16px}.ab-wide{grid-column:1/-1}}
 .ab-pts{list-style:none;margin:16px 0 0;padding:0;display:grid} .ab-pts li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line);line-height:1.5;color:var(--muted)} .ab-pts b{display:block;color:var(--ink);font-weight:600}
 .ab-ti{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)} .ab-ti svg{width:19px;height:19px;color:inherit} .ab-pts li{--c:#4FB8A4} .ab-pts li:nth-child(3n+2){--c:#8F9BEA} .ab-pts li:nth-child(3n){--c:#FF7A45}
@@ -3670,7 +3670,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5118;
+const APP_BUILD = 5119;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -16171,8 +16171,8 @@ const ABOUT_PHOTO = "data:image/webp;base64,UklGRmKtAABXRUJQVlA4WAoAAAAQAAAAowEA
 const ABOUT_ME = {
   title: "Hi, I'm Jay", lead: "I'm a dad and the person behind Vestige.",
   parts: [
-    ["About me", ["I have ADHD, and I've always had a hard time keeping my life organized. That got even harder after having my daughter. I've forgotten to pay a bill before and didn't even realize it, and I wanted a better way to stay on top of things.", "When something interests me, I go all in on it. I research it, follow whatever rabbit holes come up, and usually end up with my own little database of everything I found. I used to do that on paper, and now it's all digital. I also learn best by getting hands-on with something and figuring out how it works.", "I like having a plan, a system to follow, and a way to see how far I've come. That probably explains why Vestige has so many rings, bars and milestones in it.", "I'm not a developer by trade. Outside of Vestige, most of my free time goes to video games, including some I've played for years."]],
-    ["Why I built Vestige", ["Vestige started in November as a personal finance app just for me. I wanted to be in complete control of my finances, and I wanted one place to do it: what's coming in, what's due, and what each paycheck needs to cover.", "Since then it's grown into a home base for everything else too, including vehicles, home maintenance, recipes, groceries, sleep and a journal. Keeping it all together made sense to me, because those things affect each other. A car repair changes the budget, and a recipe turns into a grocery list.", "I built it for myself first, but I'd like it to be useful to other people too. You don't have to use all of it, and any section you don't need can be turned off.", "I build it with Claude, an AI made by Anthropic. I decide what goes into it and how it should work, Claude writes the code, and I test it. I'm particular about how things look and feel, so a lot of it has been redone more than once."]]
+    ["About me", ["I have ADHD, and I've always had a hard time keeping my life organized. That got even harder after having my daughter. I've forgotten to pay a bill before and didn't even realize it, and I wanted a better way to stay on top of things.", "When something interests me, I go all in on it. I research it, follow whatever rabbit holes come up, and usually end up with my own little database of everything I found. I used to do that on paper, and now it's all digital. I also learn best by getting hands-on with something and figuring out how it works.", "I like having a plan, a system to follow, and a way to see how far I've come. That probably explains why Vestige has so many rings, bars and milestones in it.", "I'm not a developer by trade, but I'm particular about how things look and feel. Outside of Vestige, most of my free time goes to video games, including some I've played for years."]],
+    ["Why I built Vestige", ["Vestige started in November as a personal finance app just for me. I wanted to be in complete control of my finances, and I wanted one place to do it: what's coming in, what's due, and what each paycheck needs to cover.", "Since then it's grown into a home base for everything else too, including vehicles, home maintenance, recipes, groceries, sleep and a journal. Keeping it all together made sense to me, because those things affect each other. A car repair changes the budget, and a recipe turns into a grocery list.", "I built it for myself first, but I'd like it to be useful to other people too. You don't have to use all of it, and any section you don't need can be turned off.", "I build it with Claude, an AI made by Anthropic. I decide what goes into it and how it should work, Claude writes the code, and I test it. A lot of it has been redone more than once to get it right."]]
   ],
   privacy: {lead: "Privacy is the most important part to me. An app like this holds a lot of personal information, mine included. Here's the short version.", rows: [   // [icon, the point, one line about it]
     ["home", "Saved on your device", "There's no account to create, and I can't see what you put in."],

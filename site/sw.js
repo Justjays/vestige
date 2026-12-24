@@ -1,5 +1,5 @@
 // Vestige offline support: keeps a copy of the app so it opens without internet.
-const CACHE = "vestige-0-9-64-b5118";
+const CACHE = "vestige-0-9-64-b5119";
 // The app page itself lives here, apart from the cache above, so a new build never replaces the one in use by itself:
 // the app shows "Update ready", and Update now swaps the page (see takeUpdate in index.html).
 const PAGE = "vestige-page", TRIES = "./__tries";
