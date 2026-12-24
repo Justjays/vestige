@@ -44,7 +44,7 @@ Vestige opens save files and backups made by every earlier version, so nothing y
 
 - It never sees your bank username or password. Your bank is connected only if you turn on [bank sync](#what-bank-sync-does-only-if-you-turn-it-on).
 - It has no analytics, no ads and no tracking.
-- It never sends your data anywhere, except the optional sync and bank sync below. **Recipes from a link** send only that link to Vestige's recipe reader, which opens the page and sends back the recipe. It keeps no record of which recipes you save. **Save from Safari** (an iPhone Shortcut) uses no server at all: the recipe is copied from the page you have open and pasted into Vestige.
+- It never sends your data anywhere, except the optional sync and bank sync below. **Recipes from a link** send only that link to Vestige's recipe reader, which opens the page and sends back the recipe. It keeps no record of which recipes you save. **VIN lookup** in Garage sends only the VIN, when you tap Look it up, to NHTSA, the US government's free vehicle database. **Save from Safari** (an iPhone Shortcut) uses no server at all: the recipe is copied from the page you have open and pasted into Vestige.
 
 ## What sync sends (only if you turn it on)
 

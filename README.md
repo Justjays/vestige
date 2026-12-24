@@ -103,7 +103,7 @@ All pictures use Vestige's built-in sample family, not anyone's real data.
 - Nothing is sent anywhere unless you switch it on:
   - **Sync** between your own devices sends a **locked (encrypted) copy** through a relay that **you** set up. The key to unlock it never leaves your devices.
   - **Bank sync** (optional, in private testing) passes new transactions and balances from Plaid to your device through a small Vestige server. It doesn't store them. It keeps only what it needs to stay connected, with Plaid's access pass encrypted. [Exactly what it keeps](https://vestige.help/trust/bank-sync).
-  - **Barcode scanning** sends only the barcode number to Open Food Facts, and **recipes from a link** send only the link to Vestige's recipe reader (or your own server, if you run one).
+  - **Barcode scanning** sends only the barcode number to Open Food Facts, **VIN lookup** sends only the VIN to NHTSA's free vehicle database, and **recipes from a link** send only the link to Vestige's recipe reader (or your own server, if you run one).
 
 See [Data and privacy](docs/data-and-privacy.md) for the details.
 
