@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JwoQ1DtLTGQ7Cl8ekCHR01kzf+APMHMjzpc0Lq7Vk9M=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="7746bd1065f6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mZZtXSZCisaeHeoHkJPSpGFD+2qSeTKXi09rbZWkMAo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="d5b665a3d3d7">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3670,7 +3670,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5120;
+const APP_BUILD = 5121;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -16172,7 +16172,7 @@ const ABOUT_ME = {
   title: "Hi, I'm Jay", lead: "I'm a dad and the person behind Vestige.",
   parts: [
     ["About me", ["I have ADHD, and I've always had a hard time keeping my life organized. That got even harder after having my daughter. I've forgotten to pay a bill before and didn't even realize it, and I wanted a better way to stay on top of things.", "When something interests me, I go all in on it. I research it, follow whatever rabbit holes come up, and usually end up with my own little database of everything I found. I used to do that on paper, and now it's all digital. I also learn best by getting hands-on with something and figuring out how it works.", "I like having a plan, a system to follow, and a way to see how far I've come. That probably explains why Vestige has so many rings, bars and milestones in it.", "I'm not a developer by trade, but I'm particular about how things look and feel. Outside of Vestige, most of my free time goes to video games, including some I've played for years."]],
-    ["Why I built Vestige", ["Vestige started in November as a personal finance app just for me. I wanted to be in complete control of my finances, and I wanted one place to do it: what's coming in, what's due, and what each paycheck needs to cover.", "Since then it's grown into a home base for everything else too, including vehicles, home maintenance, recipes, groceries, sleep and a journal. Keeping it all together made sense to me, because those things affect each other. A car repair changes the budget, and a recipe turns into a grocery list.", "I built it for myself first, but I'd like it to be useful to other people too. You don't have to use all of it, and any section you don't need can be turned off.", "I build it with Claude, an AI made by Anthropic. I decide what goes into it and how it should work, Claude writes the code, and I test it. A lot of it has been redone more than once to get it right."]]
+    ["Why I built Vestige", ["Vestige started in November as a personal finance app just for me. I wanted to be in complete control of my finances, and I wanted one place to do it: what's coming in, what's due, and what each paycheck needs to cover.", "Since then it's grown into a home base for everything else too, including vehicles, home maintenance, recipes, groceries, sleep and a journal. Keeping it all together made sense to me, because those things affect each other. A car repair changes the budget, and a recipe turns into a grocery list.", "I built it for myself first, but I'd like it to be useful to other people too. You don't have to use all of it, and any section you don't need can be turned off.", "I built it with Claude, an AI made by Anthropic. I decide what goes into it and how it should work, Claude writes the code, and I test it. A lot of it has been redone more than once to get it right."]]
   ],
   privacy: {lead: "Privacy is the most important part to me. An app like this holds a lot of personal information, mine included. Here's the short version.", rows: [   // [icon, the point, one line about it]
     ["home", "Saved on your device", "There's no account to create, and I can't see what you put in."],
