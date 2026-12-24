@@ -68,7 +68,7 @@ export class Box {
     const s = this.ctx.storage, url = new URL(req.url), meta = await s.get("meta"), boxId = url.pathname.slice(-32);
     // Only pastCopy below sends these two; the address from outside never reaches them
     if (url.pathname === "/_restart") { this.ctx.abort("rewind"); return reply({ ok: true }); }
-    if (url.pathname === "/_back") { await s.onNextSessionRestoreBookmark(url.searchParams.get("to")); return reply({ ok: true }); }
+    if (url.pathname === "/_back") { this.hold = true; await s.onNextSessionRestoreBookmark(url.searchParams.get("to")); return reply({ ok: true }); }
     const token = req.headers.get("x-auth") || "";
     if (token.length < 32) return reply({ error: "auth" }, 401);
     const hash = await sha256hex(token);
@@ -76,7 +76,9 @@ export class Box {
 
     if (url.pathname.startsWith("/_rewind/")) {
       if (!meta) return reply({ error: "empty" }, 404);
-      return reply({ back: await s.onNextSessionRestoreBookmark(await s.getBookmarkForTime(Number(url.searchParams.get("at")))) });
+      const to = await s.getBookmarkForTime(Number(url.searchParams.get("at")));
+      this.hold = true;   // nothing can be saved between here and the restart, or it would be lost. The restart clears this
+      return reply({ back: await s.onNextSessionRestoreBookmark(to) });
     }
 
     if (req.method === "GET") {
@@ -87,6 +89,7 @@ export class Box {
       let off = 0; for (const k of keys) { const part = new Uint8Array(got.get(k)); out.set(part, off); off += part.length; }
       return reply(out, 200, { "x-ver": String(meta.ver), "x-at": String(meta.at || 0), "content-type": "application/octet-stream" });
     }
+    if (this.hold && req.method !== "GET") return reply({ error: "busy" }, 503);
     if (req.method === "PUT") {
       const base = req.headers.get("if-match");
       if (meta && base !== null && base !== "*" && Number(base) !== meta.ver) return reply({ error: "conflict", ver: meta.ver }, 409, { "x-ver": String(meta.ver) });
@@ -314,16 +317,22 @@ async function pastCopy(req, env, id) {
   if (req.method !== "GET") return reply({ error: "method" }, 405);
   if (!(at > Date.now() - 30 * 864e5 && at <= Date.now())) return reply({ error: "time" }, 400);
   const restart = async () => { try { await box().fetch("https://box/_restart"); } catch (e) {} };   // it stops on purpose, so the call always fails
-  const r = await box().fetch(`https://box/_rewind/${id}?at=${at}`, { headers });
-  if (!r.ok) return r;
-  const { back } = await r.json();
-  let out = null;
+  // A mailbox that is still restarting refuses calls for a moment, so each step is tried a few times
+  const tries = async f => { let err; for (let i = 0; i < 6; i++) { try { return await f(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 150 * (i + 1))); } } throw err; };
+  let step = "rewind", back = "", out = null;
   try {
-    await restart();
-    const p = await box().fetch(`https://box/v1/box/${id}?since=0`, { headers }), body = await p.arrayBuffer();
-    out = p.ok ? reply(body, 200, { "x-ver": p.headers.get("x-ver") || "0", "x-at": p.headers.get("x-at") || "0", "content-type": "application/octet-stream" }) : reply({ error: "empty" }, 404);
-  } finally {
-    for (let i = 0; i < 5; i++) try { if ((await box().fetch(`https://box/_back?to=${encodeURIComponent(back)}`)).ok) { await restart(); break; } } catch (e) {}
+    const r = await tries(() => box().fetch(`https://box/_rewind/${id}?at=${at}`, { headers }));
+    if (!r.ok) return reply(await r.text(), r.status);
+    back = (await r.json()).back;
+    await restart(); step = "read";
+    out = await tries(async () => {
+      const p = await box().fetch(`https://box/v1/box/${id}?since=0`, { headers }), body = await p.arrayBuffer(), saved = Number(p.headers.get("x-at")) || 0;
+      if (p.ok && saved > at + 5000) { await restart(); throw new Error("still the newest copy"); }   // it hadn't stepped back yet
+      return p.ok ? reply(body, 200, { "x-ver": p.headers.get("x-ver") || "0", "x-at": String(saved), "content-type": "application/octet-stream" }) : reply({ error: "empty" }, 404);
+    });
+  } catch (e) { out = reply({ error: "past", step, why: String(e && e.message || e).slice(0, 200) }, 502); }
+  finally {
+    if (back) try { await tries(async () => { if (!(await box().fetch(`https://box/_back?to=${encodeURIComponent(back)}`)).ok) throw new Error("back"); }); await restart(); } catch (e) { out = reply({ error: "past", step: "back", why: String(e && e.message || e).slice(0, 200) }, 502); }
   }
   return out;
 }
