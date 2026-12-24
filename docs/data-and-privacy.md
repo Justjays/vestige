@@ -51,9 +51,9 @@ Vestige opens save files and backups made by every earlier version, so nothing y
 [Sync](sync.md) lets your phone and computer share the same data. When it's on:
 
 - Your data is **locked (encrypted) on your device** before it leaves, using a key made from your 16-character pairing phrase.
-- The locked copy goes to **a relay that you set up** on your own Cloudflare account. The relay only holds the scrambled copy, one per set of paired devices, replaced each time you sync. It keeps no history.
+- The locked copy goes to **Vestige's relay**, or [one you run yourself](sync.md#run-your-own-relay). The relay only holds scrambled copies: the newest one for each set of paired devices, and older saves for up to 30 days so you can go back.
 - **The pairing phrase and the key never leave your devices.** The relay can't read your data, and neither can the person who runs it.
-- Anyone with **both** your pairing phrase **and** your relay address could unlock your synced data, so keep the phrase to yourself.
+- Anyone with your pairing phrase or code could unlock your synced data, so keep it to yourself.
 
 ## What bank sync does (only if you turn it on)
 

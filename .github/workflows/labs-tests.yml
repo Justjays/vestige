@@ -3,7 +3,7 @@ name: Labs checks
 on:
   push:
     branches: ["main", "claude/**"]
-    paths: ["site/**", "tools/qa/**", ".github/workflows/labs-tests.yml"]
+    paths: ["site/**", "relay/**", "tools/qa/**", ".github/workflows/labs-tests.yml"]
   workflow_dispatch:
 jobs:
   labs:
@@ -19,3 +19,5 @@ jobs:
         run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Run the Labs checks
         run: python tools/qa/labs_test.py
+      - name: Run the sync checks
+        run: python tools/qa/sync_test.py

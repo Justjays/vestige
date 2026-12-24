@@ -101,7 +101,7 @@ All pictures use Vestige's built-in sample family, not anyone's real data.
 - Everything you enter is saved **on your device**, in your browser. There is no Vestige account and no database of what you enter.
 - Vestige never sees your bank login. You add transactions yourself, import a file you downloaded from your bank, or use bank sync, where you sign in on Plaid's page.
 - Nothing is sent anywhere unless you switch it on:
-  - **Sync** between your own devices sends a **locked (encrypted) copy** through a relay that **you** set up. The key to unlock it never leaves your devices.
+  - **Sync** between your own devices sends a **locked (encrypted) copy** through Vestige's relay, or one you run yourself. The key to unlock it never leaves your devices.
   - **Bank sync** (optional, in private testing) passes new transactions and balances from Plaid to your device through a small Vestige server. It doesn't store them. It keeps only what it needs to stay connected, with Plaid's access pass encrypted. [Exactly what it keeps](https://vestige.help/trust/bank-sync).
   - **Barcode scanning** sends only the barcode number to Open Food Facts, **VIN lookup** sends only the VIN to NHTSA's free vehicle database, and **recipes from a link** send only the link to Vestige's recipe reader (or your own server, if you run one).
 
@@ -124,7 +124,7 @@ Vestige is in pre-release (0.x), and 1.0 is saved for when it's ready for everyo
 | [Getting started](docs/getting-started.md) | Opening Vestige, adding it to your Home Screen, and first-time setup |
 | [Using Vestige](docs/using-vestige.md) | A short tour of the pages |
 | [Data and privacy](docs/data-and-privacy.md) | Where your data lives, save files, backups, and what clearing your browser does |
-| [Sync between devices](docs/sync.md) | Setting up your own relay and pairing your phone and computer |
+| [Sync between devices](docs/sync.md) | Pairing your phone and computer, and running your own relay if you want to |
 | [Host your own copy](docs/host-your-own.md) | Running Vestige and the relay on your own free Cloudflare account |
 | [FAQ and fixes](docs/faq.md) | Common questions and what to do when something looks wrong |
 

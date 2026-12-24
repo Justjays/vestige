@@ -17,12 +17,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the app's security stamp is current
         run: python3 tools/build.py --check
+      - name: Check the project settings are there
+        run: test -n "$P" && test -n "$B" || { echo "Set the repository variables APP_PROJECT and APP_BRANCH first (GitHub, Settings, Secrets and variables, Actions, Variables). See docs/host-your-own.md."; exit 1; }
+        env:
+          P: ${{ vars.APP_PROJECT }}
+          B: ${{ vars.APP_BRANCH }}
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=rampart --branch=Rampart --commit-dirty=true
+          command: pages deploy site --project-name=${{ vars.APP_PROJECT }} --branch=${{ vars.APP_BRANCH }} --commit-dirty=true
       - name: Deploy to the Vestige project
         uses: cloudflare/wrangler-action@v3
         with:

@@ -43,19 +43,19 @@ Only Chrome and Edge on a computer let a web app keep a file up to date. On iPho
 ## Sync
 
 **"Check your internet connection."**
-Your device couldn't reach the relay. Check you're online, and that the relay address is exactly right (open it in a browser: it should say `{"ok":true,"app":"vestige-relay"}`).
+Your device couldn't reach the relay. Check you're online. If you run your own relay, check its address is exactly right (open it in a browser: it should say `{"ok":true,"app":"vestige-relay"}`).
 
 **"That phrase doesn't match this mailbox."**
-Check that both devices use the **same relay address** and that the phrase is typed exactly (letters and numbers, dashes optional). If you made a new phrase on one device, the old phrase no longer works anywhere.
+Scan the code again, or check the phrase is typed exactly (letters and numbers, dashes optional). If you run your own relay, both devices need the same address. If you made a new phrase on one device, the old phrase no longer works anywhere.
 
 **"Your relay is full."**
-Your relay holds 8 mailboxes by default, one per set of paired devices. **Make a new phrase** erases the old mailbox before starting a new one, so this usually only happens if several groups of devices share one relay. Turn sync off on devices you no longer use, or raise `MAX_BOXES` in `relay/wrangler.toml` and deploy the relay again.
+A relay holds a set number of mailboxes, one per set of paired devices. Vestige's own relay can fill up too; if it does, try again later or run your own. **Make a new code** erases the old mailbox before starting a new one, so this usually only happens if several groups of devices share one relay. If it's your relay, raise `MAX_BOXES` in `relay/wrangler.toml` and deploy the relay again.
 
 **Something I entered disappeared after syncing.**
-If both devices changed things before syncing, the newer change wins. On the device that lost the change, Vestige shows **Replaced by a newer change** in **Settings → Sync between devices**. Tap **Bring back this device's copy**.
+If both devices changed things before syncing, both sets of changes are kept. Only when both changed the very same thing does the newer change win. Vestige then shows **Changed on both devices** in **Settings → Sync between devices**. Tap **Bring back this device's copy**.
 
 **Can I use someone else's relay?**
-You can, if you trust them to keep it running. They can't read your data without your phrase. But the guide assumes you run your own, so nobody else is involved.
+You can, if you trust them to keep it running. They can't read your data without your phrase. That goes for Vestige's own relay too, which is what sync uses unless you put in another address.
 
 ## Moving to a new phone or computer
 

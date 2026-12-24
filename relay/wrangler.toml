@@ -1,10 +1,10 @@
-name = "rampart-relay"
+name = "vestige-relay"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true   # keep the workers.dev address working next to any custom domain
 
 [vars]
-MAX_BOXES = "8"   # most mailboxes this relay will hold; each paired set of devices uses one
+MAX_BOXES = "50"   # most mailboxes this relay will hold; each paired set of devices uses one
 
 # Recipe links: at most this many a minute from one visitor, and from everyone together (counted per Cloudflare location)
 [[ratelimits]]
