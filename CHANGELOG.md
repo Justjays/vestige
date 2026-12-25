@@ -4,6 +4,15 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.65 — Dec 25, 2026 · Sync that keeps changes from both devices, and a better Home on computers
+- Sync: changes from both devices are combined item by item, even ones made offline. Before, the newer copy replaced the older one. If both changed the very same thing, the newer change is kept and the other can be brought back.
+- Sync: pair by scanning a code. Vestige's relay is used by default, so there's no address to type. Your own relay is still an option.
+- Home, on computers: Needs you and Coming up are matching lists, split at payday, with what's free to spend on top. Mark paid, Review and Start are on the row. Quiet weeks fill in from the to-do list.
+- No gaps on computers: parts side by side end level on every page, whatever is in them, and stay level when a row opens. One shared layout pass (`lvPage`) does it, and `tools/qa/gap_check.py` fails if any page has a gap.
+- Buy now, pay later: on phones, opening or closing an app keeps the page where it is.
+- Pay schedule: the payday and take-home boxes no longer overlap on iPhones. Other forms with a date box got the same fix.
+- Bills: on phones, the page no longer shifts when it updates.
+
 ## 0.9.64 — Dec 23, 2026 · New pages behind the icons, a bigger People page and clearer charts
 - About: rewritten to match the website, in short cards that are easier to read on phones.
 - Garage: VIN lookup fills in the year, make, model, engine, trim and body from NHTSA's free database, with typo checks and the same review screen. Only the VIN is sent. Horsepower and fuel type are left out because the database gets some trims wrong.
@@ -23,7 +32,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 - Transactions follows the account you pick at the top.
 - Home starts with In checking, then Quick add on computers. The quick transaction buttons under it were removed.
 - Every page has icons at the top that take you down to that part. They stay on screen as you scroll, and the page fades out under them.
-- No gaps on computers: parts side by side end level on every page, whatever is in them, and stay level when a row opens. One shared layout pass (`lvPage`) does it, and `tools/qa/gap_check.py` fails if any page has a gap.
+- On computers, short parts sit side by side and end level.
 - On phones there is one row of icons, all the same size, that swipes between Home, Money, House, You and Growth. The plus button opens a labeled menu, and More left the bottom bar.
 - Eat, on phones: the four food tiles sit two by two.
 - On phones and tablets, forms open without the keyboard. It waits until you tap a box.
