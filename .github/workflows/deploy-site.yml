@@ -23,3 +23,11 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=vestige-app --branch=main --commit-dirty=true
+      # Home Screen icons keep opening the address they were added from, so the app's first address gets every update too.
+      - name: Deploy to the app's first address
+        if: github.repository == 'Justjays/vestige'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=rampart --branch=Rampart --commit-dirty=true
