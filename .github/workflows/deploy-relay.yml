@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check the relay's name is set
         run: test -n "$N" || { echo "Set the repository variable RELAY_WORKER to the relay's name in Cloudflare first. Without it, this would make a second, empty relay."; exit 1; }
         env:
