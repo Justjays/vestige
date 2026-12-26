@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-WrGyE2eQv288nuGMIeXXUhONgtchPP7g8hG1L8Bxo9s=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="5893d1c087ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/qFPtSL9I8WpsIKrAlix4ENxMIbzwyU6rXASKUrevOo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="16721778ac2d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -507,7 +507,7 @@ body.privacy .iconbtn-lg,body.privacy .topbtn{color:var(--accent);border-color:v
 .fr-month{font-size:15px;margin-right:4px}.fr-b small{display:block;margin-top:4px;font-size:12px;color:var(--faint)}.fr-b .hi{color:var(--warn)}button.fr-r:hover .fr-n b{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
 @container (max-width:860px){.fr{gap:20px 28px}.fr-r{grid-template-columns:40px minmax(0,1fr) auto;gap:6px 13px;padding:9px 0}.fr-r i{grid-row:1/3}.fr-n{grid-area:1/2}.fr-r strong{grid-area:1/3}.fr-b{grid-area:2/2/3/-1}.fr-r em{height:6px}}
 /* phones: the ring on top, then a row each: name and amount, a full-width bar, one line of detail */
-.fr-colors{display:none}@media (min-width:861px){.fr-step{display:none}}
+.fr-colors{display:none}@media (min-width:861px){.fr-top .fl-bar .fr-step{display:none}}
 @media (max-width:860px){.fr-month{display:none}.fr-top .fl-bar{margin:12px 0 0}.fr-top .fl-bar>:is(label,.fl-sw){display:none}.fr-top .fl-bar>.btn{margin-left:auto}.fr-colors{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.fr-colors label{margin-left:0!important;display:flex;align-items:center;gap:8px}.fr-colors select{font:inherit;font-size:16px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.fr-colors .fl-sw{margin-left:auto}}
 @media (max-width:600px){.fr-set{display:contents}#view .seg.st-theme.fr-seg{width:auto}#view .seg.st-theme.fr-seg button{flex:none;padding:8px 14px}.sk-card .sk-seg{order:2}.fr-top .sk-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fr-top .sk-chip{min-width:0;padding:8px 10px}.fr-top .sk-chip b{font-size:15px}.fr-top .sk-chip:nth-child(4){display:none}}
 @media (max-width:400px){.fr-top .sk-chip{padding:8px}.fr-top .sk-chip b{font-size:13.5px;letter-spacing:-.02em}}
@@ -3708,7 +3708,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5126;
+const APP_BUILD = 5127;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
