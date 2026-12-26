@@ -4,7 +4,7 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.66 — testing · Reports opens with a ring of where your money went
+## 0.9.66 — Dec 26, 2026 · Reports opens with a ring of where your money went
 - Reports: Money flow is a ring at the top of the page, in place of the spent ring. The thick ring shows the groups and what was kept, the thin one the categories inside them. Each group opens to its categories, with last month and usual, and each category to its purchases. The By category list is gone, since Budget shows the same details. Flow brings back the diagram and the old page.
 
 ## 0.9.65 — Dec 25, 2026 · Sync that keeps changes from both devices, and a better Home on computers
