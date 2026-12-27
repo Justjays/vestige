@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dOqBzrZOWAnxT5WaSV2YqAGKIukLX9aGuleXquLLwkw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="f3396f6b22dd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8ApJ4qzMfZ+MN8dpBAUpxzIjGzrg+N2swHUT/fdxbZs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="42ea62d0f0dd">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3426,6 +3426,7 @@ main > header:has(#hbrand[hidden]){margin-bottom:12px}
 .hr-hero .hs-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:10px} .hr-hero .hs-row{min-width:0;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"ico name" "ico amt" "ico sub";align-items:center;gap:2px 12px;padding:13px 14px} .hr-hero .hs-row:hover{border-color:var(--c)}
 .hr-hero .hs-ico{color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--panel))} .hr-hero .hs-name{display:contents} .hr-hero .hs-name b{grid-area:name;font-size:13px;font-weight:500;color:var(--muted)} .hr-hero .hs-amt{justify-self:start;font-size:18px;font-variant-numeric:tabular-nums} .hr-hero .hs-name em{grid-area:sub;font-weight:400} .hr-hero .hs-name em.late{color:var(--bad)} .hr-hero .hs-name :is(b,em){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home-hero.hr-wrap{display:block;margin:0} .hr-wrap > .card{margin:0} .hr-wrap{container-type:inline-size} @container (max-width:860px){ .hr-hero .hs-list:has(> :nth-child(5)){display:flex;flex-wrap:wrap} .hr-hero .hs-list:has(> :nth-child(5)) .hs-row{flex:1 1 30%} }
+@container (max-width:800px){ .hr-hero .lpx-top{gap:26px} .hr-hero .lpx-stats div{padding:13px 12px} .hr-hero .lpx-stats span{letter-spacing:.03em;white-space:nowrap} .hr-hero .lpx-stats span i{margin-right:6px} .hr-hero .lpx-stats b{font-size:20px} }
 @container (max-width:640px){ .hr-hero .hs-list:has(> :nth-child(4):last-child){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))} .hr-hero .lpx-top{gap:20px} .hr-hero .lpx-ring{width:160px;height:160px} .hr-hero .lpx-c b{zoom:.8} .hr-hero .lpx-stats{gap:7px} .hr-hero .lpx-stats div{padding:11px 10px} .hr-hero .lpx-stats b{font-size:15.5px} .hr-hero .lpx-stats span{font-size:10px;letter-spacing:.02em;white-space:nowrap} .hr-hero .lpx-stats span i{margin-right:5px;width:7px;height:7px} .hr-hero .lpx-stats small{font-size:11.5px} .hr-hero .hs-row{padding:12px 10px;gap:2px 9px;grid-template-columns:30px minmax(0,1fr)} .hr-hero .hs-ico{width:30px;height:30px} .hr-hero .hs-amt{font-size:16px} }
 /* Home on computers: the two matching lists (homePair) */
 .hw-row{position:relative;display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 18px;min-width:0} .hw-row + .hw-row{border-top:1px solid var(--line)} .hw-row .cat-ico{flex:none;margin:0}
@@ -3719,7 +3720,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5130;
+const APP_BUILD = 5131;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
