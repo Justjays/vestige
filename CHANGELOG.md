@@ -4,11 +4,9 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.67 — testing · Home's top card matches the other Money pages
-- Home, on computers: the checking card is built like Budget and Bills. A ring splits the balance into bills before payday and what's free, boxes give the amounts and the next payday, and tiles hold savings, pending charges, the next bill, cards and this month's spending. It says how much you're short when the bills are more than the balance. Phones keep their card.
-
-## 0.9.66 — Dec 26, 2026 · Reports opens with a ring of where your money went
+## 0.9.66 — Dec 26, 2026 · Rings for where your money went and what's in checking
 - Reports: Money flow is a ring at the top of the page, in place of the spent ring. The thick ring shows the groups and what was kept, the thin one the categories inside them. Each group opens to its categories, with last month and usual, and each category to its purchases. The By category list is gone, since Budget shows the same details. Flow brings back the diagram and the old page.
+- Home, on computers: the checking card is built like Budget and Bills. A ring splits the balance into bills before payday and what's free, boxes give the amounts and the next payday, and tiles hold savings, pending charges, the next bill, cards and this month's spending. It says how much you're short when the bills are more than the balance. Phones keep their card.
 
 ## 0.9.65 — Dec 25, 2026 · Sync that keeps changes from both devices, and a better Home on computers
 - Sync: changes from both devices are combined item by item, even ones made offline. Before, the newer copy replaced the older one. If both changed the very same thing, the newer change is kept and the other can be brought back.
