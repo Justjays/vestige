@@ -1,0 +1,25 @@
+# Publishes design ideas (ui/** branches) to their own link on Cloudflare Pages: https://ui.vestige.help.
+# The live site and the test link are not touched.
+name: Deploy UI preview
+on:
+  push:
+    branches: ["ui/**"]
+    paths: ["site/**", ".github/workflows/deploy-ui.yml"]
+concurrency:
+  group: deploy-ui
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the app's security stamp is current
+        run: python3 tools/build.py --check
+      - name: Deploy to the UI link
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=vestige-app --branch=ui --commit-dirty=true

@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dOqBzrZOWAnxT5WaSV2YqAGKIukLX9aGuleXquLLwkw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="f3396f6b22dd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9GVT6ImH54M0Hb66KF/MB10t0MVDD19TCxmvHxa5czw=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="123f843ea2f9">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3113,6 +3113,38 @@ body[data-side] .sf-p.on,body[data-side] .side-foot .side-item.on{font-weight:50
 @media (max-height:760px){ body[data-side] .sf-p{font-size:14px} body[data-side] .sf-p svg.i{width:16px;height:16px} }
 }
 
+/* ---- two sidebar designs being tried on the UI link (computers): Orbit and Living icons. See sideLook. ---- */
+.side-try{display:none}
+@media (min-width:861px){
+body[data-side=orbit] nav{width:264px !important;padding:0 0 10px !important;overflow:hidden !important}
+body[data-side=orbit] #sidenav{position:relative;overflow:hidden}
+body[data-side=orbit] nav .brand{position:absolute;visibility:hidden}   /* hidden, not removed: the ring's logo borrows its colors */
+body[data-side=orbit] .side-foot{margin:0 12px}
+.or-s{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.or-in{fill:var(--bg)}
+.or-a{fill:none;stroke:var(--gc);stroke-width:4;stroke-linecap:round;opacity:.5;transition:opacity .25s,stroke-width .25s} .or-a.on{opacity:1;stroke-width:6}
+.or-d{transition:transform .45s cubic-bezier(.3,.8,.3,1)} .or-d.off{opacity:0} .or-d circle{fill:#fff;stroke:var(--panel);stroke-width:4} .or-d .h{fill:var(--accent);stroke:none;opacity:.28}
+.or-p{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:0;display:flex;align-items:center;gap:7px;padding-left:20px;font-size:14.5px;color:color-mix(in srgb,var(--ink) 80%,var(--muted));white-space:nowrap}
+.or-p span{transition:transform .18s} .or-p:hover,.or-p:focus-visible{color:var(--ink)} .or-p:hover span{transform:translateX(3px)} .or-p:focus-visible span{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.or-p.on{color:var(--ink);font-weight:500;font-size:16px}
+.or-n{box-sizing:border-box;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#3A445C;color:#fff;font-style:normal;font-size:11px;font-weight:500;line-height:17px;text-align:center} .or-n.late{background:var(--bad);color:#0B0E14}
+.or-c{position:absolute;left:14px;transform:translateY(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start}
+.or-logo{all:unset;pointer-events:auto;cursor:pointer;width:34px;height:34px;margin:0 0 12px -4px} .or-logo:focus-visible{outline:2px solid var(--accent);border-radius:8px} .or-logo svg{width:34px;height:34px;display:block} .or-logo rect{display:none}
+.or-c b{font-weight:400;font-size:13px;line-height:17px;color:var(--gc,var(--muted))} .or-c strong{font-weight:600;font-size:23px;line-height:29px;letter-spacing:-.02em;white-space:nowrap} .or-c strong.m{font-size:19px} .or-c strong.s{font-size:15.5px} .or-c em{font-style:normal;font-size:12px;line-height:15px;color:var(--muted)}
+.or-c .late{color:var(--bad)}
+@media (max-width:1060px){body[data-side=orbit] nav{width:236px !important} .or-c{left:11px}}
+@media (max-height:640px){.or-p{font-size:13.5px} .or-p.on{font-size:14.5px} .or-logo{margin-bottom:6px}}
+@media (max-height:470px){.or-p{font-size:12px} .or-p.on{font-size:13px}}
+body[data-side=living] .sf-h{flex:.5 1 0;min-height:4px;max-height:18px;padding:0}
+body[data-side=living] .sf-p{gap:13px;max-height:38px}
+.lv-i{width:33px;height:22px;flex:none;overflow:visible;color:var(--gc,var(--ink));--dim:#38425A} .sf-p .lv-i.i-plain{width:22px;height:22px;margin:0 5.5px}
+body[data-side=living] .sf-p svg.i{width:20px;height:20px;margin:0 6.5px;color:var(--gc,var(--ink))}
+.side-try{display:flex;position:fixed;right:18px;bottom:16px;z-index:60;align-items:center;gap:2px;padding:5px 6px 5px 14px;border-radius:14px;background:var(--panel-2);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13px;color:var(--muted)}
+.side-try button{all:unset;cursor:pointer;padding:7px 11px;border-radius:9px;color:var(--ink)} .side-try button:hover{background:var(--hover)} .side-try button:focus-visible{outline:2px solid var(--accent)} .side-try button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)} .side-try span{margin-right:8px}
+}
+@media (prefers-reduced-motion:reduce){.or-d,.or-a,.or-p span{transition:none}}
+@media print{.side-try{display:none}}
+
 .brief{margin-bottom:16px;background:linear-gradient(160deg,var(--panel),var(--panel-2))}
 .br-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}.br-h>div{flex:1}.br-h b{display:block;font-size:22px;letter-spacing:-.02em}.br-h span{color:var(--muted);font-size:14px}
 .br-ls{display:flex;flex-direction:column}.br-l{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.br-l:first-child{border-top:0}
@@ -3719,7 +3751,9 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5130;
+const APP_BUILD = 5131;
+// The test links: test.vestige.help for finished work being tried out, ui.vestige.help for design ideas
+const UI_HOST = ["ui.vestige.help", "ui.vestige-app.pages.dev"].includes(location.hostname), TEST_HOST = UI_HOST || location.hostname === "test.vestige.help";
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -5091,7 +5125,7 @@ function render(){
   const y = window.scrollY;
   let viewHTML; try { viewHTML = views[view](); } catch (e) { console.error(e); viewHTML = `<div class="card"><div class="empty" style="padding:30px 10px"><b style="font-size:17px;color:var(--ink)">This page couldn't load</b><br>Something in your data doesn't look right here. Nothing has been changed or lost.<div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">${view !== "dashboard" ? `<button class="btn" data-act="go" data-id="dashboard">Go to Today</button>` : `<button class="btn" data-act="go" data-id="settings">Open Settings</button>`}<button class="btn" data-act="safetyOpen">Safety copies</button></div></div></div>`; }
   $("#view").innerHTML = viewHTML;
-  try { const sd = $("#sidenav"); if (sd) sd.innerHTML = sideHTML(); const sf = $("#sidenavFoot"); if (sf) sf.innerHTML = sideFootHTML(); const sdd = $("#subnavD"); if (sdd) sdd.innerHTML = view === "settings" ? subnavHTML() : ""; } catch(e) {}
+  try { const sd = $("#sidenav"); if (sd) { sd.innerHTML = sideHTML(); sideAfter(); } const sf = $("#sidenavFoot"); if (sf) sf.innerHTML = sideFootHTML(); const sdd = $("#subnavD"); if (sdd) sdd.innerHTML = view === "settings" ? subnavHTML() : ""; } catch(e) {}
   try { const sn = subnavHTML(); ["#subnav", "#subnavM"].forEach(q => { const el = $(q); if (el) el.innerHTML = sn; }); document.body.classList.toggle("has-subnav", !!sn);
     const on = document.querySelector("#subnavM .sn-tab.on"); if (on) on.parentElement.scrollLeft = on.offsetLeft - (on.parentElement.clientWidth - on.clientWidth) / 2; } catch(e) {}
   if ((["dashboard", "budget", "reports", "calendar"].includes(view) || (view === "bills" && billsMode === "calendar")) && histFill(month)) $("#view").insertAdjacentHTML("afterbegin", `<div class="banner histsrc"><span>${monthLabel(month)} includes <b>${histTx(month).length}</b> transaction${histTx(month).length === 1 ? "" : "s"} from your <b>Bank History</b>. Ones you also logged yourself are only counted once, and transfers between your accounts aren't counted as spending.</span><button class="btn small" data-act="go" data-id="history">Bank History</button></div>`);
@@ -9257,7 +9291,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       if (Date.now() - opened < 15000 && !typing()) askUpdate();
     } catch(e) {} finally { checking = false; }
   };
-  setTimeout(check, 300); setInterval(check, location.hostname === "test.vestige.help" ? 60 * 1000 : 30 * 60 * 1000);
+  setTimeout(check, 300); setInterval(check, TEST_HOST ? 60 * 1000 : 30 * 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { opened = Date.now(); check(); } });
 }
 // The one update notice: an icon, a few words and one link in the page's top row. "Update ready" shows while a newer build is
@@ -13986,7 +14020,111 @@ const sideNoteHTML = n => n ? `<em class="sf-n ${n[1] ? "late" : ""}">${n[0]}</e
 function sideFitHTML(cur){
   return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}${items.map(([v, n, ic]) => `<button type="button" class="sf-p sf-g${["", "Money", "House", "You", "Growth"].indexOf(l || "")} ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
 }
-function sideHTML(){ return sideFitHTML(SIDE_OF[view] || view); }
+// ---------- Two sidebar designs being tried on the UI link: "orbit" and "living". Everywhere else the sidebar is "color", the list above.
+const SIDE_LOOKS = [["orbit", "Orbit"], ["living", "Living icons"], ["color", "Current"]];
+let sideTry = UI_HOST ? (() => { try { const q = new URLSearchParams(location.search).get("side"), v = q || sessionStorage.getItem("vestige-side-try"); return SIDE_LOOKS.some(x => x[0] === v) ? v : "orbit"; } catch(e) { return "orbit"; } })() : "color";
+const sideLook = () => UI_HOST && innerWidth >= 861 ? sideTry : "color";
+const SIDE_GC = ["var(--ink)", "var(--accent)", "#A9B2F2", "#6CC7B4", "#E8C468"];
+const sideGroups = () => SIDENAV.map(([l, it], i) => ({l: l || "", g: i, it: it.filter(x => viewOn(x[0]))})).filter(x => x.it.length);
+const sdShort = v => { const a = Math.abs(v), t = a >= 1e6 ? (a / 1e6).toFixed(2) + "M" : a >= 1e5 ? Math.round(a / 1e3) + "k" : Math.round(a).toLocaleString("en-US"); return (v < 0 ? "-$" : "$") + t; };
+const sdSpend = n => { const t = todayISO(), out = []; for (let i = n - 1; i >= 0; i--) { const d = addDays(t, -i); out.push(S.transactions.reduce((a, x) => a + (x.date === d && x.type !== "income" && !x.hidden ? x.amount : 0), 0)); } return out; };
+const sdGoals = () => S.goals.filter(g => g.target > 0).map(g => ({g, p: Math.max(0, Math.min(1, g.current / g.target))})).filter(x => x.p < 1).sort((a, b) => b.p - a.p);
+const sdStreak = () => { const J = LP().journal || {}; let d = todayISO(), n = 0; if (!J[d]) d = addDays(d, -1); while (J[d]) { n++; d = addDays(d, -1); } return n; };
+const sdMinsWeek = () => plMinsSince(addDays(todayISO(), -6));
+// The one figure Orbit shows for each page: [big, small, late?]. Taken from the same numbers the pages use.
+const SIDE_FACT = {
+  dashboard: () => { const b = acctBalance("checking"); return b === null ? ["Hello", "your day so far"] : [sdShort(b), "in checking", b < 0]; },
+  plans: () => { const t = todayISO(), o = LP().todos.filter(x => !x.done), d = o.filter(x => x.date && x.date <= t).length; return d ? [d + " due", "on your list"] : [String(o.length), o.length === 1 ? "to-do open" : "to-dos open"]; },
+  rewind: () => [monthLabel(thisMonth(), {month: "short"}), "looking back"],
+  budget: () => { const F = budgetFigures(thisMonth()); return !(F.avail > 0) ? ["No limits", "set yet"] : [sdShort(Math.abs(F.avail - F.spent)), F.avail >= F.spent ? "left to spend" : "over budget", F.avail < F.spent]; },
+  bills: () => { const F = billFigures(thisMonth()); return !F.obs.length ? ["No bills", "this month"] : F.late.length ? [F.late.length + " late", `${F.paid.length} of ${F.obs.length} paid`, 1] : F.open.length ? [`${F.paid.length} of ${F.obs.length}`, "bills paid"] : ["All paid", "this month"]; },
+  transactions: () => [sdShort(sdSpend(7).reduce((a, x) => a + x, 0)), "past 7 days"],
+  goals: () => { const g = sdGoals()[0]; return g ? [Math.floor(g.p * 100) + "%", "closest goal"] : S.goals.length ? ["Done", "every goal"] : ["No goals", "yet"]; },
+  networth: () => [sdShort(liveNW().net), "net worth"],
+  reports: () => [sdShort(totals(thisMonth()).spent), "spent this month"],
+  household: () => { const d = HM().tasks.map(t => hmStatus(t).d), l = d.filter(x => x < 0).length, w = d.filter(x => x >= 0 && x <= 7).length; return l ? [l + " late", "around the house", 1] : w ? [w + " due", "this week"] : ["All set", "at home"]; },
+  garage: () => { const n = LBA("cars").length, l = sdCars().filter(x => x === "late").length; return !n ? ["No cars", "yet"] : l ? [l + " late", "on your cars", 1] : ["All set", n === 1 ? "1 car" : n + " cars"]; },
+  vault: () => VT().check ? [vtUnlocked() ? "Open" : "Locked", "only you"] : ["Not set", "up yet"],
+  lifetoday: () => { const n = sdStreak(); return n ? [n + (n === 1 ? " day" : " days"), "in a row"] : ["Today", "is still blank"]; },
+  health: () => { const x = hlSleepLast()[0]; return x && x.hrs ? [`${Math.floor(x.hrs)}h ${Math.round(x.hrs % 1 * 60)}m`, "last sleep"] : ["Sleep", "not logged"]; },
+  people: () => { const n = PP().people.map(ppTouch).filter(x => x && x.due).length; return n ? [String(n), "to catch up with"] : ["Caught up", "with everyone"]; },
+  career: () => { const n = (CR().wins || []).length; return n ? [n + (n === 1 ? " win" : " wins"), "written down"] : [String(CR().certs.filter(c => c.status === "held").length), "certifications"]; },
+  learn: () => { const n = lnAllDue(); return n ? [n + (n === 1 ? " card" : " cards"), "to review"] : ["Caught up", "on cards"]; },
+  play: () => [plFmt(sdMinsWeek()), "this week"]
+};
+const sdCars = () => LBA("cars").flatMap(c => [...(c.sched || []).map(t => svcStatus(c, t).cls), ...carDates(c).map(d => d.n < 0 ? "late" : d.n <= 30 ? "soon" : "ok")]);
+const sideFact = v => { try { return SIDE_FACT[v]() || ["", ""]; } catch(e) { return ["", ""]; } };
+
+// Orbit: page names along the edge of one big ring. The space inside shows a figure for the page you're on, or the one you point at.
+let orbAt = null;
+function orbitHTML(cur){
+  const el = $("#sidenav"), H = (el && el.clientHeight) || 600, W = (el && el.clientWidth) || 264, G = sideGroups(), n = G.reduce((a, x) => a + x.it.length, 0);
+  const half = H / 2, top = 13, step = Math.min(38, (H - top * 2) / (n + (G.length - 1) * .45)), used = step * (n + (G.length - 1) * .45), bulge = Math.min(W > 250 ? 86 : 62, H * .15), edge = W > 250 ? 128 : 104;
+  const R = (half * half + bulge * bulge) / (2 * bulge), X = edge - R, at = y => X + Math.sqrt(Math.max(0, R * R - (y - half) * (y - half))), f = v => v.toFixed(1);
+  let y = (H - used) / 2, arcs = "", rows = "", ang = null, col = "";
+  G.forEach(x => {
+    const y0 = y + step / 2, y1 = y + step * (x.it.length - .5), p = Math.min(9, step * .3);
+    arcs += `<path class="or-a ${x.it.some(i => i[0] === cur) ? "on" : ""}" style="--gc:${SIDE_GC[x.g]}" d="M${f(at(y0 - p))} ${f(y0 - p)}A${f(R)} ${f(R)} 0 0 1 ${f(at(y1 + p))} ${f(y1 + p)}"/>`;
+    x.it.forEach(([v, name]) => { const m = y + step / 2, t = sideNote(v), c = sideFact(v); if (v === cur) { ang = Math.asin((m - half) / R) * 180 / Math.PI; col = SIDE_GC[x.g]; }
+      rows += `<button type="button" class="or-p ${v === cur ? "on" : ""}" data-act="go" data-id="${v}" data-f="${esc(JSON.stringify([name, c[0], c[1], c[2] ? 1 : 0, SIDE_GC[x.g]]))}" style="left:${f(at(m))}px;top:${f(y)}px;height:${f(step)}px" ${t ? `title="${name}: ${t[0]}" aria-label="${name}, ${t[0]}"` : ""} ${v === cur ? 'aria-current="page"' : ""}><span>${name}</span>${t ? `<em class="or-n ${t[1] ? "late" : ""}" aria-hidden="true">${parseInt(t[0], 10)}</em>` : ""}</button>`; y += step; });
+    y += step * .45;
+  });
+  const logo = ($("nav .brand .logo") || {}).outerHTML || "", from = orbAt === null || ang === null ? ang : orbAt;
+  return `<svg class="or-s" aria-hidden="true"><circle class="or-in" cx="${f(X)}" cy="${f(half)}" r="${f(R - 9)}"/>${arcs}<g class="or-d ${ang === null ? "off" : ""}" data-to="${ang === null ? "" : ang}" style="transform-origin:${f(X)}px ${f(half)}px;transform:rotate(${from || 0}deg)"><circle class="h" cx="${f(X + R)}" cy="${f(half)}" r="13"/><circle cx="${f(X + R)}" cy="${f(half)}" r="8"/></g></svg>
+    <div class="or-c" style="top:${f(half)}px"><button type="button" class="or-logo" data-act="go" data-id="dashboard" aria-label="Vestige, go to Home">${logo}</button><b></b><strong></strong><em></em></div>${rows}`;
+}
+function orbShow(b){
+  const c = $("#sidenav .or-c"); if (!c) return; b = b || $("#sidenav .or-p.on"); const d = b ? JSON.parse(b.dataset.f) : ["", "", "", 0, ""], g = c.querySelector("strong");
+  c.style.setProperty("--gc", d[4]); c.querySelector("b").textContent = d[0]; g.textContent = d[1]; g.className = (d[1].length > 8 ? "s" : d[1].length > 6 ? "m" : "") + (d[3] ? " late" : ""); c.querySelector("em").textContent = d[2];
+}
+function sideAfter(){   // after each draw: fill the middle, and slide the dot along the ring from where it was
+  if (sideLook() !== "orbit") { orbAt = null; return; }
+  orbShow(); const d = $("#sidenav .or-d"); if (!d) return; if (d.dataset.to === "") { orbAt = null; return; }
+  const to = Number(d.dataset.to); if (to !== orbAt) { d.getBoundingClientRect(); d.style.transform = `rotate(${to}deg)`; } orbAt = to;
+}
+
+// Living icons: each icon is a small picture of what's on that page, 30 by 20. A page with nothing in it yet keeps its usual icon.
+const lvRing = (r, p, k) => `<circle cx="15" cy="10" r="${r}" fill="none" stroke="var(--dim)" stroke-width="2.6"/>${p > 0 ? `<circle cx="15" cy="10" r="${r}" fill="none" stroke="${k}" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="${(Math.min(1, p) * 100).toFixed(1)} 200" transform="rotate(-90 15 10)"/>` : ""}`;
+const lvRect = (x, y, w, h, k) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(.1, w).toFixed(1)}" height="${h.toFixed(1)}" rx="1.3" fill="${k}"/>`;
+const lvDot = (x, y, r, k) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${k}"/>`;
+const lvPath = (d, k) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const lvBars = (a, last) => { const m = Math.max(...a), w = 27 / a.length; return m > 0 && a.map((v, i) => { const h = v > 0 ? Math.max(2.5, v / m * 17) : 1.5; return lvRect(1.5 + i * w, 18.5 - h, w - 1.3, h, i === a.length - 1 ? last : v > 0 ? "currentColor" : "var(--dim)"); }).join(""); };
+const lvLine = a => { const lo = Math.min(...a), hi = Math.max(...a), pt = a.map((v, i) => [2 + i * 25 / (a.length - 1), hi > lo ? 17 - (v - lo) / (hi - lo) * 14 : 10]), z = pt[pt.length - 1]; return lvPath("M" + pt.map(q => q.map(n => n.toFixed(1)).join(" ")).join("L"), "currentColor") + lvDot(z[0], z[1], 2.4, "#fff"); };
+const LV_BAD = "var(--bad)", LV_GOLD = "#E8C468";
+const SIDE_PIC = {
+  plans: () => { const t = todayISO(), ev = [...pnEvents(t.slice(0, 7)), ...(addDays(t, 6).slice(0, 7) !== t.slice(0, 7) ? pnEvents(addDays(t, 6).slice(0, 7)) : [])]; return [0, 1, 2, 3, 4, 5, 6].map(i => { const d = addDays(t, i), n = ev.filter(e => e.date === d && !/done/.test(e.cls)).length; return lvRect(1.5 + i * 3.9, 17 - Math.min(4, n) * 3.4, 2.8, 2 + Math.min(4, n) * 3.4, i === 0 ? "var(--accent)" : n ? "currentColor" : "var(--dim)"); }).join(""); },   // the next 7 days, taller when more is on
+  rewind: () => { const m = thisMonth(); const a = [7, 6, 5, 4, 3, 2, 1, 0].map(k => totals(addMonths(m, -k)).spent), i = a.findIndex(v => v > 0); return i >= 0 && lvBars(a.slice(Math.min(i, 3)), "#fff"); },   // spending, 8 months
+  budget: () => { const F = budgetFigures(thisMonth()); return F.avail > 0 && lvRing(8, F.spent / F.avail, F.spent > F.avail ? LV_BAD : "currentColor"); },
+  bills: () => { const F = billFigures(thisMonth()), n = F.obs.length; if (!n) return ""; const c = Math.min(n, 10), late = F.late.length ? Math.max(1, Math.round(F.late.length / n * c)) : 0, paid = Math.min(c - late, F.open.length ? Math.min(c - late - (F.open.length > F.late.length ? 1 : 0), Math.round(F.paid.length / n * c)) : c), per = Math.ceil(c / 2), w = Math.min(6.6, 27 / per); return Array.from({length: c}, (_, i) => lvRect((30 - per * w) / 2 + (i % per) * w, i < per ? 3.5 : 11, w - 1.5, 5.5, i < paid ? "currentColor" : i < paid + late ? LV_BAD : "var(--dim)")).join(""); },
+  transactions: () => lvBars(sdSpend(7), "#fff"),
+  goals: () => { const g = sdGoals(); return g.length && lvRing(8.3, g[0].p, "currentColor") + (g[1] ? lvRing(4, g[1].p, LV_GOLD) : ""); },
+  networth: () => { const a = S.snapshots.slice().sort((x, y) => x.date.localeCompare(y.date)).slice(-7).map(x => x.net).filter(x => typeof x === "number"); return a.length && lvLine([...a, liveNW().net]); },
+  reports: () => { const b = Object.values(totals(thisMonth()).byCat).filter(v => v > 0).sort((x, y) => y - x), t = b.reduce((x, y) => x + y, 0); if (!t) return ""; const v = [b[0], b[1] || 0, t - b[0] - (b[1] || 0)].filter(Boolean); let x = 1.5; return v.map((q, i) => { const w = q / t * 27, r = lvRect(x, 6, w - 1.3, 8, ["currentColor", LV_GOLD, "#A9B2F2"][i]); x += w; return r; }).join(""); },   // the two biggest categories and the rest
+  household: () => { const d = HM().tasks.map(t => hmStatus(t).d).sort((a, b) => a - b).slice(0, 6); return d.length && d.map((n, i) => lvRect((30 - d.length * 4.6) / 2 + i * 4.6, 3.5, 3.2, 13, n < 0 ? LV_BAD : n <= 7 ? LV_GOLD : "currentColor")).join(""); },   // the next chores
+  garage: () => { const l = sdCars().filter(Boolean); if (!l.length) return ""; const w = l.includes("late") ? 2 : l.includes("soon") ? 1 : 0, a = [-140, -90, -35][w] * Math.PI / 180; return lvPath("M5 17A10.5 10.5 0 0 1 25 17", "currentColor") + lvPath(`M15 16.500L${(15 + Math.cos(a) * 7.5).toFixed(1)} ${(16.5 + Math.sin(a) * 7.5).toFixed(1)}`, [LV_GOLD, LV_GOLD, LV_BAD][w]); },   // needle: fine, soon, late
+  lifetoday: () => { const J = LP().journal || {}, t = todayISO(), a = [6, 5, 4, 3, 2, 1, 0].map(k => J[addDays(t, -k)]); return a.some(Boolean) && a.map((e, i) => { const m = jrMood(e && e.mood); return lvDot(3 + i * 4, m ? 17 - (m[0] - 1) * 3.5 : 17, m ? 1.9 : 1.2, m ? m[2] : "var(--dim)"); }).join(""); },   // a week of moods
+  health: () => { const a = hlSleepLast().slice(0, 7).reverse().map(x => Number(x.hrs) || 0); return a.length > 1 && a.map((h, i) => { const q = Math.min(17, h / 10 * 17); return lvRect(15 - a.length * 1.95 + i * 3.9, 18.5 - q, 2.6, q, i === a.length - 1 ? "#fff" : "currentColor"); }).join(""); },   // sleep
+  people: () => { const l = PP().people.map(ppTouch).filter(Boolean), d = l.filter(x => x.due).length, n = Math.min(4, l.length), k = d ? Math.max(1, Math.min(n, d)) : 0; return n && Array.from({length: n}, (_, i) => `<circle cx="${(15 + (n - 1) * 3.2 - i * 6.4).toFixed(1)}" cy="10" r="5" fill="${i < k ? LV_BAD : "currentColor"}" stroke="var(--panel)" stroke-width="1.5"/>`).join(""); },   // who to catch up with
+  career: () => { const a = (CR().pay || []).filter(x => Number(x.amt) > 0 && x.per === "year").sort((x, y) => x.date.localeCompare(y.date)).slice(-5).map(x => Number(x.amt)); if (a.length < 2) return ""; const lo = Math.min(...a), hi = Math.max(...a), w = 26 / a.length, y = v => hi > lo ? 17 - (v - lo) / (hi - lo) * 14 : 10; let d = `M2 ${y(a[0]).toFixed(1)}`; a.forEach((v, i) => { d += `V${y(v).toFixed(1)}H${(2 + (i + 1) * w).toFixed(1)}`; }); return lvPath(d, "currentColor"); },   // each raise is a step
+  learn: () => { const l = LN().courses.filter(c => Number(c.total) > 0).slice(0, 3); return l.length && l.map((c, i) => { const y = 10 - l.length * 3 + i * 6, p = Math.min(1, (Number(c.done) || 0) / c.total); return lvRect(2, y + 1, 26, 3.8, "var(--dim)") + (p ? lvRect(2, y + 1, 26 * p, 3.8, "currentColor") : ""); }).join(""); },   // each course
+  play: () => { const l = PL().goals.filter(g => !plDone(g)).map(plPct).sort((a, b) => b - a).slice(0, 1); return l.length && lvRect(2, 6.500, 26, 7, "var(--dim)") + (l[0] ? lvRect(2, 6.500, 26 * l[0] / 100, 7, "currentColor") : ""); }   // the goal nearest done
+};
+const sidePic = (v, ic) => { let p = ""; try { p = SIDE_PIC[v] && SIDE_PIC[v](); } catch(e) {} return p ? `<svg class="lv-i" viewBox="0 0 30 20" aria-hidden="true">${p}</svg>` : icon(ic, "i"); };
+function livingHTML(cur){
+  return sideGroups().map((x, i) => `${i ? '<div class="sf-h"></div>' : ""}${x.it.map(([v, n, ic]) => `<button type="button" class="sf-p sf-g${x.g} ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${sidePic(v, ic)}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
+}
+function sideTryDraw(){ if (!UI_HOST) return; let b = $("#sideTry"); if (!b) { b = document.createElement("div"); b.id = "sideTry"; b.className = "side-try"; b.setAttribute("role", "group"); b.setAttribute("aria-label", "Sidebar design to try"); document.body.appendChild(b); }
+  b.innerHTML = `<span>Sidebar</span>${SIDE_LOOKS.map(([k, l]) => `<button type="button" data-side-try="${k}" aria-pressed="${k === sideTry}">${l}</button>`).join("")}`; }
+function sideDraw(){ const el = $("#sidenav"); if (!el) return; document.body.dataset.side = sideLook(); el.innerHTML = sideHTML(); sideAfter(); }
+if (UI_HOST) {
+  document.addEventListener("click", e => { const b = e.target.closest("[data-side-try]"); if (!b) return; sideTry = b.dataset.sideTry; try { sessionStorage.setItem("vestige-side-try", sideTry); } catch(err) {} orbAt = null; sideTryDraw(); sideDraw(); render(); });
+  for (const t of ["mouseover", "focusin"]) document.addEventListener(t, e => { const b = e.target.closest && e.target.closest("#sidenav .or-p"); if (b) orbShow(b); });
+  const back = () => { if (sideLook() === "orbit") orbShow(); };
+  $("#sidenav").addEventListener("mouseleave", back); $("#sidenav").addEventListener("focusout", back);
+  let _st; addEventListener("resize", () => { clearTimeout(_st); _st = setTimeout(() => { orbAt = null; sideDraw(); }, 80); });
+  sideTryDraw();
+}
+function sideHTML(){ const cur = SIDE_OF[view] || view, k = sideLook(); return k === "orbit" ? orbitHTML(cur) : k === "living" ? livingHTML(cur) : sideFitHTML(cur); }
 const sideMode = () => innerWidth >= 861;
 // ================= END SIDEBAR =================
 // ================= LIFE (test, Dec 8, 2026): food & calories, meals, habits & to-dos =================
@@ -16772,7 +16910,7 @@ Object.assign(actions, {
   pnLife(){ actions.pnBook("life"); }
 });
 Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Vestige is, who made it, and where your data lives", security: "What protects your data, and how it's tested"});
-function footHTML(){ return `<span>Vestige ${APP_VERSION}${location.hostname === "test.vestige.help" ? ` · test copy ${BUILD_STAMP.slice(0, 5)}` : ""}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
+function footHTML(){ return `<span>Vestige ${APP_VERSION}${TEST_HOST ? ` · test copy ${BUILD_STAMP.slice(0, 5)}` : ""}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
 function footNote(){ return typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Your data lives on this device"; }
 // Settings ends with a fuller footer: the logo and version, then What's new, About and Security as an icon over a word. Every other page keeps the one-line footer.
 const FOOT_ICONS = {
@@ -16976,10 +17114,10 @@ try {
 // anything at all worth protecting: money, recipes, cars, journal, balances, or another person's profile
 const anythingHere = () => { try { const R = rootSnapshot(); return hasData() || hasAnyData() || !!S.pay || !!(S.acctBal && Object.keys(S.acctBal).length) || !!(R.people || []).length; } catch(e) { return true; } };
 // ---------- The test link always opens with sample data ----------
-// On test.vestige.help every visit starts on the sample household. If someone kept their own data there, it is set aside untouched
+// On the test links (TEST_HOST) every visit starts on the sample household. If someone kept their own data there, it is set aside untouched
 // (the same preview as in Settings). "Start with my own money", "Back to my data" or adding ?blank to the address shows
 // the real thing (or the welcome screen) until that tab is closed. Never runs on the live app.
-const TEST_LINK = location.hostname === "test.vestige.help", TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
+const TEST_LINK = TEST_HOST, TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
 const testOwn = () => { if (TEST_LINK) try { sessionStorage.setItem(TEST_OWN, "1"); } catch(e) {} };
 function testLinkStart(){
   if (!TEST_LINK) return;
@@ -17161,7 +17299,7 @@ function applyTheme(){
   root.dataset.theme = "dark"; root.dataset.palette = "dark"; root.dataset.accent = curAccent(); root.dataset.tone = curTone();
   $$("[data-tone-set]").forEach(b => { b.classList.toggle("on", b.dataset.toneSet === curTone()); b.setAttribute("aria-pressed", b.dataset.toneSet === curTone()); });
   root.dataset.tabs = curTabs(); $$("[data-tabs-set]").forEach(b => { b.classList.toggle("on", b.dataset.tabsSet === curTabs()); b.setAttribute("aria-pressed", b.dataset.tabsSet === curTabs()); });
-  document.body.dataset.side = "color"; try { localStorage.removeItem("vestige-side-look"); localStorage.removeItem("vestige-side-fold"); } catch(e) {}   // there used to be a choice of sidebars
+  document.body.dataset.side = sideLook(); try { localStorage.removeItem("vestige-side-look"); localStorage.removeItem("vestige-side-fold"); } catch(e) {}   // there used to be a choice of sidebars
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", P.meta);
   $$("[data-palette-set]").forEach(b => { b.classList.toggle("on", b.dataset.paletteSet === p); b.setAttribute("aria-pressed", b.dataset.paletteSet === p); });
   $$("[data-accent-set]").forEach(b => { b.classList.toggle("on", b.dataset.accentSet === root.dataset.accent); b.setAttribute("aria-pressed", b.dataset.accentSet === root.dataset.accent); });
@@ -17239,7 +17377,7 @@ Object.assign(SUBTITLES, {plans: "Your calendar, trips, dreams, and what a plan 
 { const _r4 = render; render = function(...a){ const out = _r4.apply(this, a); try { const v = $("#view"); if (v) delete v.dataset.rep; repOrganize(); } catch(e) {} return out; }; }
 
 ICON.pen = '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>';
-try { $("#sidenav").innerHTML = sideHTML(); } catch(e) {}   // the first draw ran before this icon existed
+try { sideDraw(); } catch(e) {}   // the first draw ran before this icon existed
 
 // move data out of retired Labs tools once the app has loaded (0.9.25)
 setTimeout(() => { try { retireLabs(); } catch(e) {} }, 400);
