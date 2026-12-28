@@ -7,6 +7,7 @@ Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app i
 ## 0.9.67 — testing now · Play picks one game, times it and saves it
 - Play, on computers: Tonight suggests one game with a Start button. The ring shows goal progress, then counts down the time. Stop saves the session, and one left running for over 6 hours opens so the minutes can be fixed. A month chart shows every day by game, with its sessions a click away. Games opens with a ring of time by game, this month or all time. Goals and Projects are rows that open in place. Phones keep their page.
 - Home, on computers: the top card's box labels stay on one line in narrow windows.
+- Home: the checking ring is on tablets and phones too, in place of the old card. On tablets Quick add sits under it, as on computers. On phones the ring is on top with the boxes and tiles below.
 
 ## 0.9.66 — Dec 26, 2026 · Rings for where your money went and what's in checking
 - Reports: Money flow is a ring at the top of the page, in place of the spent ring. The thick ring shows the groups and what was kept, the thin one the categories inside them. Each group opens to its categories, with last month and usual, and each category to its purchases. The By category list is gone, since Budget shows the same details. Flow brings back the diagram and the old page.
