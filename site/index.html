@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-l8ES3gXfKDgxcJ2QIbDmB46QsVHPxu+g55hSx1v3iOs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="a029c3a6a283">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-d6q9TLMCFWleaAFXYJAFwGKu//0+0aVzPke/mxunn1Y=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="a7c0c8fc5301">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3676,6 +3676,68 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
 }
 @media (max-width:400px){#view .hm-row.ol{gap:0 9px}#view .hm-row.ol > .br-t > b{font-size:15px}#view .hm-row.ol > .ol-s{font-size:12.5px}}
 @media (max-width:410px){ .bnx > summary{gap:0 8px!important;padding:12px 12px 12px 13px!important}.bnx > summary::before{width:8px;height:8px}.bnx > summary .bcx-nm b{font-size:14.5px;letter-spacing:-.01em}.bn1-s{font-size:12.5px}.bnx > summary .bcx-amt > b{font-size:15px;min-width:0} }
+/* ================= TRACE (test link, computers): the V is today, and every day before it still trails behind ================= */
+#tcSwitch{display:none}
+@media (min-width:861px){
+html.trace.trace.trace{--bg:#F4F2F8;--panel:#FFFFFF;--panel-2:#F3F0F8;--ink:#17131F;--muted:#554E61;--faint:#645D71;--line:#E6E1EE;--track:#E6E1EE;--hover:#F3F0F8;--accent:#CB3F0D;--accent-text:#5B45D6;--accent-soft:#ECE8FA;--accent-line:#FFC7B3;--accent-ink:#FFFFFF;--blue:#5B45D6;--good:#0B6B5A;--bad:#C2264B;--warn:#94590A;--shadow:none;--radius:24px;--glow1:transparent;--glow2:transparent;--glass:var(--bg);
+ --tc-chip:#E7E2EE;--tc-on:#FFFFFF;--pill-paid-bg:#DDF3EE;--pill-paid:#0B6B5A;--pill-soon-bg:#FFF0D6;--pill-soon:#7F4B05;--pill-over-bg:#FFE3EA;--pill-over:#A81D40;background:var(--bg);color-scheme:light}
+html.trace.trace.trace body{--bg:#F4F2F8;--panel:#FFFFFF;--panel-2:#F3F0F8;--ink:#17131F;--muted:#554E61;--faint:#645D71;--line:#E6E1EE;--track:#E6E1EE;--hover:#F3F0F8;--accent:#CB3F0D;--accent-text:#5B45D6;--accent-soft:#ECE8FA;--accent-line:#FFC7B3;--accent-ink:#FFFFFF;--blue:#5B45D6;--good:#0B6B5A;--bad:#C2264B;--warn:#94590A;--shadow:none;--radius:24px;--hero:#FFFFFF;--hero-ink:#17131F;
+ display:block!important;background:var(--bg)!important;color:var(--ink);overflow-x:clip}
+html.trace.trace.trace[data-theme=dark],html.trace.trace.trace[data-theme=dark] body{--bg:#0D0C15;--panel:#181523;--panel-2:#221E30;--ink:#F7F5FB;--muted:#BDB7CB;--faint:#A39CB4;--line:#2C273B;--track:#2F2A40;--hover:#221E30;--accent:#FF7A45;--accent-text:#B5A8FF;--accent-soft:#2A2542;--accent-line:#6B3522;--good:#4FCDB4;--bad:#FF8FA3;--warn:#F0C463;--tc-chip:#262136;--tc-on:#262136;--pill-paid-bg:#15362F;--pill-paid:#7FE0CC;--pill-soon-bg:#3A2D12;--pill-soon:#F5CE7C;--pill-over-bg:#42182A;--pill-over:#FFA9BA;--hero:#181523;--hero-ink:#F7F5FB}
+html.trace.trace.trace[data-theme=dark]{color-scheme:dark}
+/* the menu goes across the top */
+html.trace.trace.trace body nav,html.trace.trace.trace body[data-side] nav{position:sticky!important;top:0;z-index:40;width:auto!important;height:auto!important;flex-direction:row!important;align-items:center;gap:0!important;padding:14px 48px!important;overflow:visible!important;background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(14px)}
+html.trace.trace.trace body[data-side] nav .brand{padding:0!important;font-size:18px!important;font-weight:600;letter-spacing:-.02em;margin-right:auto;color:var(--ink)} html.trace.trace.trace nav .brand .logo{display:none}
+html.trace.trace.trace body[data-side] #sidenav{flex:none!important;display:flex!important;flex-direction:row!important;gap:3px!important;overflow:visible!important;min-height:0} html.trace.trace.trace nav :is(.spacer,.side-foot){display:none!important}
+html.trace.trace.trace body[data-side] nav .navright{position:static!important;margin-left:14px;padding:0!important}
+.tc-g{position:relative} .tc-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:76px;height:60px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:600;line-height:1.2;color:var(--muted)} .tc-t svg.i{width:20px;height:20px;stroke-width:1.7} .tc-t:hover{color:var(--ink)} .tc-t.on{background:var(--tc-on);color:var(--ink)} .tc-t:focus-visible,.tc-i:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tc-t i{position:absolute;right:22px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tc-pop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);display:none;gap:4px;padding:10px;border-radius:22px;background:var(--panel);box-shadow:0 18px 50px rgba(40,20,70,.18)} .tc-g.open .tc-pop{display:flex} .tc-g:last-child .tc-pop{left:auto;right:0;transform:none}
+html.trace.trace.trace[data-theme=dark] .tc-pop{box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.tc-i{all:unset;box-sizing:border-box;cursor:pointer;min-width:92px;padding:13px 10px 11px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap} .tc-i svg.i{width:21px;height:21px;color:var(--c)} .tc-i:hover,.tc-i.on{background:var(--panel-2)} .tc-i em{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);line-height:1.1;min-height:13px} .tc-i em.late{color:var(--bad)}
+html.trace.trace.trace main{max-width:1208px;margin:0 auto!important;padding:0 48px 60px!important;width:auto!important} html.trace.trace.trace main>header{display:none!important} html.trace.trace.trace #subnavD:empty{display:none}
+/* the ribbon */
+.tc-hero{position:relative;margin:0 0 30px} .tc-hero canvas{position:absolute;top:0;display:block;cursor:ew-resize;touch-action:pan-y} .tc-hero.still canvas{cursor:default}
+.tc-hero svg{position:absolute;top:0;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.tc-tip{position:absolute;z-index:2;transform:translateX(-50%);padding:9px 15px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center;white-space:nowrap;pointer-events:none} .tc-tip b{display:block;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.02em} .tc-tip span{font-size:13px}
+.tc-hero svg,.tc-tip{visibility:hidden} .tc-hero.at svg,.tc-hero.at .tc-tip{visibility:visible}
+.tc-k{font-size:17px;font-weight:500} .tc-n{margin:0;font-size:70px;line-height:1.08;font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap} .tc-n.neg{color:var(--bad)} .tc-n a{color:inherit} .tc-s{margin-top:6px;color:var(--muted);font-size:15px}
+.tc-hero.big .tc-in{position:relative;padding-top:528px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:40px;align-items:start;pointer-events:none} .tc-hero.big .tc-in>*{pointer-events:auto} .tc-hero.big .tc-n{font-size:84px}
+.tc-hero.strip .tc-in{position:relative;min-height:216px;padding-top:32px;width:46%;pointer-events:none} .tc-hero.strip.still .tc-in{min-height:176px}
+.tc-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:4px} .tc-x{display:flex;flex-direction:column;align-items:flex-start;min-width:0} .tc-x span{font-size:13.5px;color:var(--muted)} .tc-x span.late{color:var(--bad);font-weight:600} .tc-x b{margin-top:4px;font-size:17.5px;line-height:1.3;font-weight:600;letter-spacing:-.02em;text-wrap:balance} .tc-x small{font-size:15px;color:var(--muted);margin-bottom:14px} .tc-x .btn{margin-top:auto}
+.tc-fig{grid-template-columns:repeat(4,minmax(0,1fr))} .tc-f{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;border-radius:10px} .tc-f:focus-visible{outline:2px solid var(--accent);outline-offset:6px} .tc-f span{display:block;font-size:15px;font-weight:600} .tc-f b{display:block;margin-top:5px;font-size:27px;line-height:1.2;font-weight:600;letter-spacing:-.04em;white-space:nowrap} .tc-f small{display:block;font-size:14px;color:var(--muted)} .tc-f u{display:block;margin-top:12px;height:8px;border-radius:8px;background:var(--tc-chip);overflow:hidden} .tc-f u i{display:block;height:100%;border-radius:8px;background:var(--c)}
+/* the rest of each page, quiet */
+html.trace.trace.trace #view>.seg.act-tabs,html.trace.trace.trace #view>.pg-tabs{position:static!important;justify-content:flex-start!important;margin:0 0 22px!important;padding:0!important;background:none!important;overflow:visible!important} html.trace.trace.trace #view>.seg.act-tabs::before,html.trace.trace.trace #view>.pg-tabs::before,html.trace.trace.trace #view>.pg-tabs::after,html.trace.trace.trace #view>.seg.act-tabs::after{display:none!important}
+html.trace.trace.trace #view .seg.act-tabs button{color:var(--muted);box-shadow:none!important} html.trace.trace.trace #view .seg.act-tabs button.on{color:var(--ink)!important;background:var(--tc-on)!important;border-color:transparent!important;box-shadow:none!important} html.trace.trace.trace #view .seg.act-tabs button.on svg{color:var(--accent)} html.trace.trace.trace #view .seg .pill-bg,html.trace.trace.trace #view .has-pill>.tpill{background:var(--tc-on)!important;border-color:transparent!important;box-shadow:none!important}
+html.trace.trace.trace #view .card:not(.hero){background:var(--panel)!important;box-shadow:none!important;border:0;color:var(--ink)}
+html.trace.trace.trace #view .btn{border-radius:99px;box-shadow:none!important;border-color:transparent;background:var(--tc-chip);color:var(--ink);font-weight:600} html.trace.trace.trace #view .btn.primary,html.trace.trace.trace dialog .btn.primary{background:var(--ink)!important;color:var(--bg)!important;border-color:transparent!important;box-shadow:none!important} html.trace.trace.trace #view .btn.neg{color:var(--bad)}
+html.trace.trace.trace #view .hw-row:not(.tc-urg) .btn.primary{background:var(--tc-chip)!important;color:var(--ink)!important}
+html.trace.trace.trace #view :is(.lpx-stats div,.gar-facts>div,.hs-row,.lpx-hero .hs-row){background:var(--panel-2)!important;border:0!important}
+html.trace.trace.trace :is(.lpx-fl,.hr-arc,.hr-arc.hr-bills,.hr-arc.hr-free){filter:none!important}
+html.trace.trace.trace .banner.demo{background:var(--panel)!important;color:var(--ink);border:0;box-shadow:none}
+html.trace.trace.trace #view.tc-noring .lpx-hero .lpx-ring{display:none} html.trace.trace.trace #view.tc-health .hx-hero :is(h2,.sub,.hx-rings){display:none} html.trace.trace.trace #view.tc-health .hx-quick{margin-top:0} html.trace.trace.trace .hx-hero,html.trace.trace.trace .lpx-hero{background:var(--panel)!important}
+#tcSwitch{position:fixed;right:18px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:99px;background:#17131F;font:600 13px/1 var(--sys,sans-serif)} #tcSwitch button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;color:#CFC9DA} #tcSwitch button[aria-pressed=true]{background:#fff;color:#17131F} #tcSwitch button:focus-visible{outline:2px solid #FF7A45}
+
+html.trace.trace.trace #view .seg.act-tabs>button.on{background:var(--tc-on)!important;border-color:transparent!important;box-shadow:none!important} html.trace.trace.trace #view .has-pill>.tpill{background:var(--tc-on)!important;border:0!important;box-shadow:none!important}
+html.trace.trace.trace #view.tc-noring:not(.tc-keep) .lpx-hero .lpx-stats{display:none}
+html.trace.trace.trace #view.tc-home .lpx-hero{background:none!important;padding:0!important;border:0!important;gap:14px} html.trace.trace.trace #view.tc-home .lpx-hero .hh-side{border:0;padding:0} html.trace.trace.trace #view.tc-home .lpx-hero .hs-list .hs-row{background:var(--panel)!important}
+html.trace.trace.trace #view.tc-health .hx-hero{background:none!important;padding:0!important}
+html.trace.trace.trace #view .lpx-hero :is(.bud-hero-foot,.bud-hero-foot a,.hero-upd a,.bud-hero-foot b){color:var(--ink)} html.trace.trace.trace #view .lpx-hero .bud-hero-foot{color:var(--muted)} html.trace.trace.trace #view .bud-hero-foot :is(.pn-ok,.pn-warn){background:var(--pill-soon-bg);color:var(--pill-soon)} html.trace.trace.trace #view .bud-hero-foot .pn-ok{background:var(--pill-paid-bg);color:var(--pill-paid)}
+html.trace.trace.trace #view :is(.pos,b.pos,.lpx-stats b.pos){color:var(--good)!important} html.trace.trace.trace #view :is(.neg,b.neg):not(.btn){color:var(--bad)!important} html.trace.trace.trace #view :is(.t-ph,.hr-pend,.hero-after,.ag-pend .ag-l,.ag-pend .ag-a,.t-rec.t-pend b){color:var(--accent-text)}
+html.trace.trace.trace #view .chip .chip-name{color:var(--ink)} html.trace.trace.trace #view .chip.done .chip-name{color:var(--muted)} html.trace.trace.trace #view .cal-cell .cal-num{color:var(--ink)}
+html.trace.trace.trace #view .pchip.on{background:#17131F!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important;--muted:#CFC9DA;--faint:#CFC9DA} html.trace.trace.trace #view .pchip.on *{color:#fff!important} html.trace.trace.trace #view .pchip.past{opacity:1} html.trace.trace.trace #view .pchip.past *{opacity:1}
+html.trace.trace.trace #view :is(.dp-main,.acct-card.checking){background:#17131F!important;border:0!important;box-shadow:none!important;color:#fff} html.trace.trace.trace[data-theme=dark] #view :is(.dp-main,.acct-card.checking,.pchip.on){background:#2B2540!important}
+html.trace.trace.trace #view :is(.rw-tag,.act-tag,.bpl-ic,.pp-av){color:color-mix(in srgb,currentColor 0%,var(--ink))!important} html.trace.trace.trace #view .rw-act.rwmo .fut{opacity:.75}
+html.trace.trace.trace #view .plx-nav:disabled{opacity:.6}
+html.trace.trace.trace #view .tab-pill{background:none!important;border:0!important;box-shadow:none!important} html.trace.trace.trace #view .has-pill>button.on{background:var(--tc-on)!important}
+html.trace.trace.trace #view .nw-list.bcx-list{background:var(--panel);border:0} html.trace.trace.trace #view .bcx.bnx{background:transparent} html.trace.trace.trace #view .bcx.bnx .d-body{background:transparent}
+html.trace.trace.trace[data-theme=light] #view :is(.bcx-bar,.nw-bar,.bar,.d-bar) i[style*="--warn"],html.trace.trace.trace[data-theme=light] #view .c-warn .bcx-bar i{background:#E0A13A!important}
+html.trace.trace.trace #view .rc-chip.on{background:var(--ink)!important;color:var(--bg)!important} html.trace.trace.trace[data-theme=dark] #view .dp-n{color:#17131F}
+html.trace.trace.trace #view .chip.done{opacity:1!important} html.trace.trace.trace #view .dp-top .dp-n{color:var(--bg)!important;background:var(--ink)!important} html.trace.trace.trace #view .t-ph *{opacity:1}
+@media (min-width:1240px){html.trace.trace.trace #tcSwitch{top:30px;bottom:auto;left:max(190px,calc(50vw - 510px));right:auto;background:var(--tc-chip)} html.trace.trace.trace #tcSwitch button{color:var(--muted)} html.trace.trace.trace #tcSwitch button[aria-pressed=true]{background:var(--ink);color:var(--bg)}}
+}
+@media (min-width:861px) and (max-width:1100px){.tc-hero.big .tc-n{font-size:62px}.tc-n{font-size:52px}.tc-t{width:64px}html.trace.trace.trace body nav,html.trace.trace.trace body[data-side] nav{padding:12px 24px!important}html.trace.trace.trace main{padding:0 24px 60px!important}.tc-hero.big .tc-in{gap:24px}.tc-next{gap:14px}.tc-f b{font-size:21px}}
+@media print{#tcSwitch{display:none}}
 </style>
 </head>
 <body>
@@ -3754,7 +3816,8 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5135;
+const APP_BUILD = 5137;
+const TEST_LINK = location.hostname === "test.vestige.help";
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -7578,8 +7641,8 @@ function homeTimeline(){
 // Both use hwRow, and the right side shows about as many rows as the left, so neither is stretched. Phones keep their own layout (locked).
 let homeAll = false;   // "Show more" on the left list
 const HW_MIN = 4, HW_MAX = 6;
-const hwRow = r => `<div class="hw-row ${r.paid ? "paidrow" : ""}"><span class="cat-ico">${icon(r.ic)}</span><div class="hw-n"><b>${r.name}</b><small class="${r.cls || ""}">${r.sub}</small></div>${r.amt ? `<div class="hw-f"><b>${r.amt}</b><small>${r.date}</small></div>` : ""}${r.btn ? `<button class="btn small ${r.main ? "primary" : ""}" ${r.act}>${r.btn}</button>` : ""}</div>`;
-const hwBill = o => { const st = obStatus(o); return hwRow({ic: iconFor(o.name, catName(o.ref && o.ref.catId)), name: esc(o.name), sub: o.auto ? "Taken out of your paycheck" : st.text, cls: st.cls, amt: money(o.amount), date: shortDate(o.date), paid: o.paid, main: !o.paid, act: `data-act="payOb" data-id="${esc(o.key)}"`, btn: o.auto ? "" : o.paid ? "Undo" : "Mark paid"}); };
+const hwRow = r => `<div class="hw-row ${r.paid ? "paidrow" : ""} ${r.urg ? "tc-urg" : ""}"><span class="cat-ico">${icon(r.ic)}</span><div class="hw-n"><b>${r.name}</b><small class="${r.cls || ""}">${r.sub}</small></div>${r.amt ? `<div class="hw-f"><b>${r.amt}</b><small>${r.date}</small></div>` : ""}${r.btn ? `<button class="btn small ${r.main ? "primary" : ""}" ${r.act}>${r.btn}</button>` : ""}</div>`;
+const hwBill = o => { const st = obStatus(o); return hwRow({ic: iconFor(o.name, catName(o.ref && o.ref.catId)), name: esc(o.name), sub: o.auto ? "Taken out of your paycheck" : st.text, cls: st.cls, amt: money(o.amount), date: shortDate(o.date), paid: o.paid, urg: !o.paid && o.date <= todayISO(), main: !o.paid, act: `data-act="payOb" data-id="${esc(o.key)}"`, btn: o.auto ? "" : o.paid ? "Undo" : "Mark paid"}); };
 // The payday the right side starts at: the first one the left side doesn't already cover
 function homeNextPay(){
   if (!S.pay) return null;
@@ -14099,8 +14162,117 @@ const sideNoteHTML = n => n ? `<em class="sf-n ${n[1] ? "late" : ""}">${n[0]}</e
 function sideFitHTML(cur){
   return SIDENAV.map(([l, it]) => [l, it.filter(x => viewOn(x[0]))]).filter(([, it]) => it.length).map(([l, items]) => `${l ? `<div class="sf-h"><span>${l}</span></div>` : ""}${items.map(([v, n, ic]) => `<button type="button" class="sf-p sf-g${["", "Money", "House", "You", "Growth"].indexOf(l || "")} ${cur === v ? "on" : ""}" data-act="go" data-id="${v}" ${cur === v ? 'aria-current="page"' : ""}>${icon(ic, "i")}<span>${n}</span>${sideNoteHTML(sideNote(v))}</button>`).join("")}`).join("");
 }
-function sideHTML(){ return sideFitHTML(SIDE_OF[view] || view); }
+function sideHTML(){ return tcOn() ? tcMenu() : sideFitHTML(SIDE_OF[view] || view); }
 const sideMode = () => innerWidth >= 861;
+// ================= TRACE =================
+// A design being tried on the test links (computers). The V from the logo is today; the ribbon behind it is every day before, and its
+// height is that page's own number on that day. Pages with no day-by-day history show the V with a short, plain echo instead of made-up data.
+const TC_LOOKS = [["light", "Light"], ["dark", "Dark"], ["now", "Current look"]];
+let tcLook = (() => { try { const v = localStorage.getItem("vestige-test-look"); return TC_LOOKS.some(x => x[0] === v) ? v : "light"; } catch(e) { return "light"; } })();
+const tcOn = () => TEST_LINK && tcLook !== "now" && innerWidth >= 861;
+const TC_COL = {money: [["#FF6A3D", "#FF7E74", "#E879B8", "#A98BF5", "#7DB4F0", "#8FD6C6"], ["#FF7A45", "#FF5470", "#C341B8", "#6A4BE8", "#2F7FE0", "#3FB59F"]], house: [["#6474F0", "#9A7BF0", "#D07FDC", "#F58DB0", "#FFB08A", "#FFD9A0"], ["#7C8BFF", "#8E5BF0", "#C044C8", "#F0527F", "#F08A4A", "#E8B24A"]], you: [["#23B39B", "#3FB4DC", "#7C95F5", "#B08BF0", "#E59ACB", "#F6BFA8"], ["#2FD0B2", "#2B9BE8", "#5866F0", "#8E45D8", "#C93F98", "#E8705A"]], growth: [["#F2A31D", "#FF8A4C", "#F56A8A", "#B974DC", "#7C8AF2", "#86C6EA"], ["#F7B83A", "#FF7A45", "#EE4A7C", "#A23FD0", "#4F63E8", "#2F9FD8"]]};
+const TC_DOT = {money: "#FF6A3D", house: "#6474F0", you: "#23B39B", growth: "#F2A31D"}, tcGroup = v => /^(household|garage|vault)$/.test(v) ? "house" : /^(lifetoday|health|people|lifefood|liferecipes|lifehabits)$/.test(v) ? "you" : /^(career|learn|play)$/.test(v) ? "growth" : "money";
+const tcDays = (n, f) => Array.from({length: n}, (_, i) => f(addDays(todayISO(), -i)));
+// gaps take the value of the nearest day that has one, so the ribbon stays whole; tips only speak for days that were really logged
+const tcFill = L => { const k = L.map((v, i) => v === null ? -1 : i).filter(i => i >= 0); return k.length < 3 ? null : L.map((v, i) => v !== null ? v : L[k.reduce((a, b) => Math.abs(b - i) < Math.abs(a - i) ? b : a)]); };
+const tcLogged = (L, say) => { const v = tcFill(L); return v && {v, tip: i => L[i] === null ? null : say(L[i])}; };
+const tcSpendOn = d => S.transactions.reduce((a, x) => a + (x.date === d && x.type !== "income" && !x.hidden ? x.amount : 0), 0);
+// Checking on each of the last 30 days: today's balance, with each day's activity taken back out
+function tcChecking(){
+  const b = currentBalance(); if (b === null) return null; let v = b; const out = [v];
+  for (let i = 0; i < 30; i++) { const d = addDays(todayISO(), -i); S.transactions.forEach(x => { if (x.date === d && (x.acct || "checking") === "checking") v += x.type === "income" ? -x.amount : x.amount; }); (S.xfers || []).forEach(x => { if (x.date === d) { if (x.from === "checking") v += x.amount; if (x.to === "checking") v -= x.amount; } }); out.push(r2(v)); }
+  return {v: out, tip: x => `About ${money(out[x])} in checking`};
+}
+const tcRun = (n, f, w, say) => { const L = tcDays(n, d => { let a = 0; for (let k = 0; k < w; k++) a += f(addDays(d, -k)); return a; }); return L.some(x => x) ? {v: L, tip: i => say(L[i])} : null; };
+const tcMins = L => d => L.reduce((a, x) => a + (x.date === d ? Number(x.mins) || 0 : 0), 0);
+// What each page says at the top: a label, one figure, a line under it, and the history that shapes its ribbon
+const TC_PAGE = {
+  dashboard(){ const s = safeToSpend(); if (!s) return {k: "Welcome back", n: `<a href="#" data-act="setAcct" data-id="checking">Add your balance</a>`, s: "Then this shows what's free to spend."}; const f = r2(s.bal + s.payIn - s.due); return {k: f < 0 ? "Short before " + (S.pay ? "payday" : "the end of the month") : "Free to spend until " + (S.pay ? "payday" : "the end of the month"), n: money(Math.abs(f)), bad: f < 0, s: `${money(s.bal)} in checking, ${s.due ? money(s.due) + " in bills" : "no bills due"}`, h: tcChecking()}; },
+  plans(){ const o = LP().todos.filter(x => !x.done), d = o.filter(x => x.date && x.date <= todayISO()).length; return {k: "On your list", n: o.length ? `${o.length} to-do${o.length === 1 ? "" : "s"}` : "All clear", s: d ? `${d} due today or earlier` : "Nothing due today"}; },
+  rewind(){ return {k: "Looking back", n: monthLabel(rwMo ? rwMo() : thisMonth(), {month: "long"}), s: "What this month left behind"}; },
+  budget(){ const F = budgetFigures(month), cur = month === thisMonth(), t = todayISO(), n = Number(t.slice(8)), L = tcDays(n, d => { let a = 0; for (let x = d; x.slice(0, 7) === t.slice(0, 7); x = addDays(x, -1)) a += tcSpendOn(x); return r2(F.avail - a); }); return {k: F.left < 0 ? `Over budget in ${monthLabel(month, {month: "long"})}` : `Left to spend in ${monthLabel(month, {month: "long"})}`, n: money(Math.abs(F.left)), bad: F.left < 0, s: F.avail ? `${money(F.spent)} spent of ${money(F.avail)}` : "No limits set yet", h: cur && F.avail && n > 3 ? {v: L, tip: i => `${money(L[i])} left`} : null}; },
+  bills(){ const F = billFigures(month), cur = month === thisMonth(), n = cur ? Number(todayISO().slice(8)) : 0, L = cur ? tcDays(n, d => r2(F.paid.filter(o => o.date <= d).reduce((a, o) => a + o.amount, 0))) : []; return {k: `${monthLabel(month, {month: "long"})} bills paid`, n: money(F.paidAmt), s: F.open.length ? `${F.paid.length} of ${F.obs.length}, with ${money(F.openAmt)} to go` : F.obs.length ? "Every one of them" : "No bills this month", h: n > 3 && F.paidAmt ? {v: L, tip: i => `${money(L[i])} paid`} : null}; },
+  transactions(){ const F = budgetFigures(month), s = totals(month).spent; return {k: `Spent in ${monthLabel(month, {month: "long"})}`, n: money(s), s: F.avail ? `${money(Math.abs(F.left))} ${F.left < 0 ? "over" : "left of"} your ${money(F.avail)} limit` : "No limits set yet", h: tcRun(31, tcSpendOn, 7, v => `${money(v)} that week`)}; },
+  goals(){ const G = S.goals.filter(g => g.type !== "debt"), now = r2(G.reduce((a, g) => a + (Number(g.current) || 0), 0)), L = [now]; let v = now; for (let i = 0; i < 6; i++) { const ym = addMonths(thisMonth(), -i); v -= G.reduce((a, g) => a + (g.log || []).filter(x => x.date.slice(0, 7) === ym).reduce((b, x) => b + (Number(x.amount) || 0), 0), 0); L.push(r2(Math.max(0, v))); } return {k: "Saved so far", n: money(now), s: G.length ? `Across ${G.length} goal${G.length === 1 ? "" : "s"}` : "Add your first goal below", h: L[6] < now ? {v: L, tip: i => `${money(L[i])} saved`, when: i => i ? "By the start of " + monthLabel(addMonths(thisMonth(), 1 - i), {month: "long"}) : "Today"} : null}; },
+  networth(){ const net = liveNW().net, s = [...S.snapshots].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 24), L = [net, ...s.map(x => x.net)]; return {k: "Net worth", n: money(net), bad: net < 0, s: s.length ? `${net >= s[0].net ? "Up" : "Down"} ${money(Math.abs(r2(net - s[0].net)))} since ${shortDate(s[0].date)}` : "Everything you own, minus what you owe", h: s.length > 1 ? {v: L, tip: i => money(L[i]), when: i => i ? longDate(s[i - 1].date) : "Today"} : null}; },
+  reports(){ return {k: `Spent in ${monthLabel(month, {month: "long"})}`, n: money(totals(month).spent), s: "The ribbon is what you spent each week", h: tcRun(31, tcSpendOn, 7, v => `${money(v)} that week`)}; },
+  household(){ const d = HM().tasks.map(t => hmStatus(t).d), l = d.filter(x => x < 0).length, w = d.filter(x => x >= 0 && x <= 7).length; return {k: "Around the house", n: l ? `${l} overdue` : w ? `${w} due soon` : "All set", s: `${d.length} thing${d.length === 1 ? "" : "s"} on the schedule`}; },
+  garage(){ const c = GAR().find(x => x.id === garSel); if (!c) return {k: "Garage", n: "No cars yet", s: "Add one to keep track of its service."}; const m = carOdo(c), L = Array.from({length: 12}, (_, i) => { const ym = addMonths(thisMonth(), -i); return r2((c.log || []).filter(x => x.date.slice(0, 7) === ym).reduce((a, x) => a + (Number(x.amount) || 0), 0)); }); return {k: carName(c), n: m ? `${m.toLocaleString()} mi` : "No miles yet", s: `${money(carStats(c).year)} spent this year`, h: L.filter(x => x).length > 2 ? {v: L, tip: i => `${money(L[i])} on it`, when: i => monthLabel(addMonths(thisMonth(), -i), {month: "long", year: "numeric"})} : null}; },
+  vault(){ return {k: "Vault", n: !VT().check ? "Not set up" : vtUnlocked() ? "Open" : "Locked", s: "Only you can see what's inside"}; },
+  lifetoday(){ const J = LP().journal || {}, n = typeof jxStreak === "function" ? jxStreak() : 0; return {k: "Journal", n: n ? `${n} day${n === 1 ? "" : "s"} in a row` : "Today is blank", s: "The ribbon is how each day felt", h: tcLogged(tcDays(31, d => J[d] && Number(J[d].mood) || null), v => (JR_MOODS.find(m => m[0] === v) || [])[1] || "")}; },
+  health(){ const B = Object.fromEntries((HL().sleep || []).map(x => [x.date, Number(x.hrs) || null])), t = todayISO(), h = B[t], g = hxSleepGoal(); return {k: h ? "Last night you slept" : "Last night", n: h ? `${h} hours` : `<a href="#" data-act="hlSleep">Log your sleep</a>`, s: h ? h >= g ? "You hit your goal" : `${Math.round((g - h) * 10) / 10} hours short of your goal` : `Your goal is ${g} hours`, h: tcLogged(tcDays(31, d => B[d] || null), v => `${v} hours`)}; },
+  people(){ const n = PP().people.map(ppTouch).filter(x => x && x.due).length; return {k: "People", n: n ? `${n} to catch up with` : "All caught up", s: `${PP().people.length} in your circle`}; },
+  career(){ const h = CR().certs.filter(c => c.status === "held").length, w = (CR().wins || []).length; return {k: "Career", n: `${h} certification${h === 1 ? "" : "s"}`, s: w ? `${w} win${w === 1 ? "" : "s"} written down` : "Held right now"}; },
+  learn(){ const L = LN().sessions || [], m = tcMins(L), t = todayISO(), w = tcDays(7, m).reduce((a, x) => a + x, 0); return {k: "Studied this week", n: plFmt(w), s: "The ribbon is each week's study time", h: tcRun(31, m, 7, v => `${plFmt(v)} that week`)}; },
+  play(){ const m = tcMins(PL().sessions || []), w = tcDays(7, m).reduce((a, x) => a + x, 0); return {k: "Played this week", n: plFmt(w), s: "The ribbon is each week's play time", h: tcRun(31, m, 7, v => `${plFmt(v)} that week`)}; },
+  settings(){ return {k: "Settings", n: "Make it yours", s: "Your data stays on this device"}; }
+};
+// ---------- drawing ----------
+const tcHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), tcMix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), tcRgb = (c, a = 1) => `rgba(${c.map(v => Math.max(0, Math.min(255, Math.round(v)))).join(",")},${a})`;
+const tcRamp = (s, t) => { const n = s.length - 1, i = Math.min(n - 1, Math.max(0, Math.floor(t * n))); return tcMix(s[i], s[i + 1], t * n - i); };
+const tcSoft = (v, x) => { const w2 = Math.max(.35, 1.7 * Math.pow((v.length - 1) / 30, 2)); let s = 0, w = 0; for (let k = 0; k < v.length; k++) { const q = Math.exp(-(k - x) * (k - x) / w2); s += v[k] * q; w += q; } return s / w; };
+function tcSpot(D, d){ const n = D.v.length - 1, t = d / n, m = x => D.max > D.min ? (tcSoft(D.v, x) - D.min) / (D.max - D.min) : .5; return {t, x: D.x + D.dx * t, y: D.y - (m(d) - m(0)) * D.amp * (1 - .35 * t) - D.dy * t, s: D.size * (1 - D.shrink * t)}; }
+const tcKeep = new Map();   // finished drawings, so tapping around a page doesn't draw the same ribbon twice
+function tcDraw(c, D, key){
+  const g = c.getContext("2d"), S0 = c.width / D.W; if (tcKeep.has(key)) { g.drawImage(tcKeep.get(key), 0, 0); return; }
+  g.setTransform(S0, 0, 0, S0, 0, 0); g.lineCap = g.lineJoin = "round"; const dk = D.dk, lt = dk ? [255, 235, 215] : [255, 255, 255], sh = tcMix(D.col[2], [18, 8, 50], dk ? .92 : .62), hi = dk ? .34 : .5, lo = dk ? .6 : .34;
+  const V = (p, col) => { const w = p.s * .5, h = p.s, a = g.createLinearGradient(p.x - w, p.y - h, p.x, p.y), b = g.createLinearGradient(p.x + w, p.y - h, p.x, p.y); a.addColorStop(0, tcRgb(tcMix(col, lt, hi))); a.addColorStop(1, tcRgb(tcMix(col, sh, lo))); b.addColorStop(0, tcRgb(tcMix(col, lt, hi * .35))); b.addColorStop(1, tcRgb(tcMix(col, sh, lo * 1.1))); g.lineWidth = p.s * .17; g.strokeStyle = b; g.beginPath(); g.moveTo(p.x + w, p.y - h); g.lineTo(p.x, p.y); g.stroke(); g.strokeStyle = a; g.beginPath(); g.moveTo(p.x - w, p.y - h); g.lineTo(p.x, p.y); g.stroke(); };
+  const n = D.v.length - 1; for (let i = D.layers; i > 0; i--) { const p = tcSpot(D, i / D.layers * n); V(p, tcMix(tcRamp(D.col, p.t), D.bg, Math.pow(p.t, D.still ? 1.1 : 2.6) * (D.still ? 1 : .95))); }
+  const p = tcSpot(D, 0), w = p.s * .5; g.save(); g.shadowColor = tcRgb(sh, .4); g.shadowBlur = 34 * S0; g.shadowOffsetX = 11 * S0; g.strokeStyle = D.ink; g.lineWidth = p.s * .17; g.beginPath(); g.moveTo(p.x - w, p.y - p.s); g.lineTo(p.x, p.y); g.lineTo(p.x + w, p.y - p.s); g.stroke(); g.restore();
+  g.fillStyle = tcRgb(D.bg); g.beginPath(); g.arc(p.x + w, p.y - p.s, p.s * .134, 0, 7); g.fill(); g.fillStyle = D.dot; g.beginPath(); g.arc(p.x + w, p.y - p.s, p.s * .108, 0, 7); g.fill();
+  const k = document.createElement("canvas"); k.width = c.width; k.height = c.height; k.getContext("2d").drawImage(c, 0, 0); if (tcKeep.size > 8) tcKeep.delete(tcKeep.keys().next().value); tcKeep.set(key, k);
+}
+// Home's three things to do next, and Health's four figures, beside the big number
+function tcNext(){
+  const s = safeToSpend(), t = todayISO(), ny = needsYou().filter(n => !n.ob), B = (s ? s.items : []).slice(0, Math.max(2, 3 - ny.length)), X = B.map((o, i) => { const late = o.date < t, st = o.date === t ? "Due today" : late ? "Past due" : daysBetween(t, o.date) < 7 ? parseISO(o.date).toLocaleDateString("en-US", {weekday: "long"}) : shortDate(o.date); return `<div class="tc-x"><span class="${late ? "late" : ""}">${st}</span><b>${esc(o.name)}</b><small>${money(o.amount)}</small><button class="btn small ${o.date <= t || !i ? "primary" : ""}" data-act="payOb" data-id="${esc(o.key)}">Mark paid</button></div>`; });
+  if (ny[0]) X.push(`<div class="tc-x"><span>For you</span><b>${ny[0].text}</b><small></small>${ny[0].btn ? `<button class="btn small" ${ny[0].act}>${ny[0].btn}</button>` : ""}</div>`);
+  return X.length ? `<div class="tc-next">${X.slice(0, 3).join("")}</div>` : `<div class="tc-next"><div class="tc-x"><span>Right now</span><b>You're all caught up</b></div></div>`;
+}
+function tcToday(){
+  const t = todayISO(), tg = lpTargets(), T = lpTotals(t), w = LP().water[t] || 0, wg = tg ? tg.water : 8, due = LP().habits.filter(h => lpDue(h, t)), dn = due.filter(h => lpDid(h, t)).length, ds = hxDoses(t);
+  const f = (l, b, s, p, c, a) => `<button type="button" class="tc-f" style="--c:${c}" ${a}><span>${l}</span><b>${b}</b><small>${s}</small><u><i style="width:${Math.max(p ? 4 : 0, Math.min(100, p * 100))}%"></i></u></button>`;
+  return `<div class="tc-next tc-fig">${f("Food", kcal(T.cal), tg ? `of ${kcal(tg.cal)}` : "calories", tg ? T.cal / tg.cal : 0, "#FF6A3D", `data-act="hxAddFood"`)}${f("Water", `${w} cup${w === 1 ? "" : "s"}`, `of ${wg}`, w / wg, "#3FB4DC", `data-act="lpWater" data-id="1"`)}${f("Habits", `${dn} done`, due.length ? `of ${due.length}` : "none due", due.length ? dn / due.length : 0, "#23B39B", `data-act="hlGo" data-id="habits"`)}${f("Meds", `${ds.done} taken`, ds.due ? `of ${ds.due}` : "none today", ds.due ? ds.done / ds.due : 0, "#A98BF5", `data-act="hlGo" data-id="meds"`)}</div>`;
+}
+function tcHero(){
+  const v = $("#view"), on = tcOn(), R = document.documentElement; R.classList.toggle("trace", on); if (on) { if (R.dataset.tcTheme === undefined) R.dataset.tcTheme = R.dataset.theme; R.dataset.theme = tcLook === "dark" ? "dark" : "light"; } else if (R.dataset.tcTheme !== undefined) { R.dataset.theme = R.dataset.tcTheme; delete R.dataset.tcTheme; }
+  tcSwitch(); v.classList.remove("tc-noring", "tc-health", "tc-keep", "tc-home"); const old = v.querySelector(".tc-hero"); if (old) old.remove(); if (!on) return;
+  const side = SIDE_OF[view] || view, F = TC_PAGE[side]; if (!F || (typeof needsSetup === "function" && view === "dashboard" && (needsSetup() || setupStep > 0))) return;
+  let P; try { P = F(); } catch(e) { console.error(e); return; }
+  const tab = v.querySelector(":scope > .has-pill > button.on"), first = !tab || tab === tab.parentElement.firstElementChild, big = first && (view === "dashboard" || view === "health"), h = P.h && P.h.v.length > 3 ? P.h : null; if (!h && /^The ribbon/.test(P.s)) P.s = "Log a few and a ribbon grows here";
+  if (["dashboard", "bills", "budget", "transactions", "networth"].includes(view)) v.classList.add("tc-noring"); if (view === "health") v.classList.add("tc-health"); if (view === "networth") v.classList.add("tc-keep"); if (view === "dashboard") v.classList.add("tc-home");
+  const el = document.createElement("section"); el.className = `tc-hero ${big ? "big" : "strip"} ${h ? "" : "still"}`; el.innerHTML = `<canvas role="img" aria-label="${h ? "A ribbon showing how this changed over time" : "The Vestige V"}"></canvas><svg aria-hidden="true"><polyline/></svg><div class="tc-tip" role="status"><b></b><span></span></div><div class="tc-in"><div><div class="tc-k">${esc(P.k)}</div><h1 class="tc-n ${P.bad ? "neg" : ""}">${P.n}</h1><div class="tc-s">${P.s}</div></div>${big ? view === "health" ? tcToday() : tcNext() : ""}</div>`; v.prepend(el);
+  const c = el.querySelector("canvas"), box = el.getBoundingClientRect(), z = box.width / el.offsetWidth || 1, full = document.documentElement.clientWidth / z, left = box.left / z, W0 = el.offsetWidth, G = tcGroup(view), dk = tcLook === "dark", px = Math.min(2, (window.devicePixelRatio || 1)) * z;
+  // one long word can need the whole left side: shrink it rather than run into the V
+  const num = el.querySelector(".tc-n"), room = big ? num.parentElement.offsetWidth : W0 * .46; if (num.scrollWidth > room) num.style.fontSize = Math.max(26, parseFloat(getComputedStyle(num).fontSize) / (parseFloat(getComputedStyle(num).zoom) || 1) * room / num.scrollWidth) + "px";
+  // Home and Health: the ribbon gives way so the number under it always fits on the first screen
+  const fit = big ? Math.min(1, Math.max(.5, (innerHeight / z - 320) / 450)) : 1, x = big ? left + 44 + 128 * fit : left + W0 * (h ? .53 : .84), data = h ? h.v : [1, 1], D = {W: full, v: data, min: Math.min(...data), max: Math.max(...data), x, y: big ? 456 : 172, dx: h ? full - x + (big ? 60 : 40) : full * .13, dy: big ? 46 : h ? 0 : 6, amp: big ? 158 * fit : 58, size: big ? 256 * fit : 118, shrink: h ? .42 : .25, layers: big ? 700 : h ? 460 : 160, still: !h, dk, col: TC_COL[G][dk ? 1 : 0].map(tcHex), bg: dk ? [13, 12, 21] : [244, 242, 248], ink: dk ? "#FFFFFF" : "#17131F", dot: TC_DOT[G]};
+  // keep the whole ribbon in view: ease the swings if they're too tall, then move it so nothing is cut off
+  const reach = () => { let a = 1e9, b = -1e9; for (let i = 0; i <= 120; i++) { const p = tcSpot(D, i / 120 * (data.length - 1)); a = Math.min(a, p.y - p.s * 1.1); b = Math.max(b, p.y + p.s * .1); } return [a, b]; };
+  const most = big ? 450 * fit : 206; for (let k = 0, q = reach(); k < 12 && q[1] - q[0] > most; k++) { D.amp *= .86; if (k > 6) D.dy *= .7; q = reach(); }
+  const ext = reach(), H = big ? Math.round(ext[1] - ext[0] + 44) : 236; if (big || ext[0] < 12 || ext[1] > H - 14) D.y += big ? 18 - ext[0] : ext[1] > H - 14 ? H - 14 - ext[1] : 12 - ext[0]; if (big) el.querySelector(".tc-in").style.paddingTop = H + "px";
+  c.width = Math.round(full * px); c.height = Math.round(H * px); c.style.cssText = `left:${-left}px;width:${full}px;height:${H}px`; const svg = el.querySelector("svg"); svg.setAttribute("viewBox", `0 0 ${full} ${H}`); svg.style.cssText = `left:${-left}px;width:${full}px;height:${H}px`;
+  tcDraw(c, D, [G, dk, c.width, c.height, big, data.map(q => Math.round(q * 10)).join()].join("|"));
+  if (h) { const n = data.length - 1, move = e => { const r = c.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * full; let i = Math.round(Math.max(0, Math.min(1, (mx - D.x) / D.dx)) * n); while (i > 0 && tcSpot(D, i).x > full - 20) i--; const say = h.tip(i), p = tcSpot(D, i), q = p.s * .5; if (!i) { el.classList.remove("at"); return; }
+      const pl = svg.firstElementChild; pl.setAttribute("points", `${p.x - q},${p.y - p.s} ${p.x},${p.y} ${p.x + q},${p.y - p.s}`); pl.setAttribute("stroke-width", p.s * .045);
+      const tip = el.querySelector(".tc-tip"); tip.children[0].textContent = say || "Nothing logged"; tip.children[1].textContent = h.when ? h.when(i) : longDate(addDays(todayISO(), -i)); tip.style.left = Math.max(130, Math.min(full - 130, p.x)) - left + "px"; tip.style.top = p.y + 16 + "px"; el.classList.add("at"); };
+    c.addEventListener("pointermove", move); c.addEventListener("pointerdown", move); c.addEventListener("pointerleave", () => el.classList.remove("at")); }
+}
+// ---------- the menu across the top ----------
+const TC_NAV = [["dashboard"], ["Money", "wallet"], ["House", "shield"], ["You", "heart"], ["Growth", "learn"], ["plans"], ["More", "list", [["rewind", "Rewind", "rewind"], ["settings", "Settings", "cog"]]]];
+let tcOpen = "";
+function tcMenu(){
+  const cur = SIDE_OF[view] || view, all = SIDENAV.flatMap(x => x[1]), C = {Money: "#E9501F", House: "#6474F0", You: "#1F9D88", Growth: "#D98C0B", More: "var(--muted)"};
+  return TC_NAV.map(([k, ic, own]) => { const one = all.find(x => x[0] === k); if (one) return viewOn(k) ? `<div class="tc-g"><button type="button" class="tc-t ${cur === k ? "on" : ""}" data-act="go" data-id="${k}" ${cur === k ? 'aria-current="page"' : ""}>${icon(one[2], "i")}${one[1]}</button></div>` : "";
+    const L = (own || (SIDENAV.find(x => x[0] === k) || [0, []])[1]).filter(x => x[0] === "settings" || viewOn(x[0])).map(x => [x[0], x[1], (all.find(y => y[0] === x[0]) || x)[2]]); if (!L.length) return ""; const has = L.some(x => x[0] === cur), N = L.map(x => sideNote(x[0]));
+    return `<div class="tc-g ${tcOpen === k ? "open" : ""}"><button type="button" class="tc-t ${has ? "on" : ""}" data-act="tcMenu" data-id="${k}" aria-expanded="${tcOpen === k}">${icon(ic, "i")}${k}${N.some(n => n && n[1]) ? "<i></i>" : ""}</button><div class="tc-pop">${L.map((x, i) => `<button type="button" class="tc-i ${cur === x[0] ? "on" : ""}" style="--c:${C[k]}" data-act="go" data-id="${x[0]}">${icon(x[2], "i")}${x[1]}<em class="${N[i] && N[i][1] ? "late" : ""}">${N[i] ? N[i][0] : ""}</em></button>`).join("")}</div></div>`; }).join("");
+}
+const tcMenuDraw = () => { const s = $("#sidenav"); if (s && tcOn()) s.innerHTML = tcMenu(); };
+Object.assign(actions, { tcMenu(k){ tcOpen = tcOpen === k ? "" : k; tcMenuDraw(); const b = document.querySelector(`.tc-t[data-id="${k}"]`); if (b) b.focus(); }, tcLook(k){ tcLook = k; try { localStorage.setItem("vestige-test-look", k); } catch(e) {} tcOpen = ""; render(); window.scrollTo(0, 0); } });
+document.addEventListener("click", e => { if (tcOpen && !e.target.closest(".tc-t")) { tcOpen = ""; tcMenuDraw(); } }); document.addEventListener("keydown", e => { if (e.key === "Escape" && tcOpen) { tcOpen = ""; tcMenuDraw(); } });
+function tcSwitch(){ if (!TEST_LINK) return; let s = $("#tcSwitch"); if (!s) { s = document.createElement("div"); s.id = "tcSwitch"; s.setAttribute("role", "group"); s.setAttribute("aria-label", "Look to try"); document.body.append(s); } s.innerHTML = TC_LOOKS.map(([k, l]) => `<button type="button" data-act="tcLook" data-id="${k}" aria-pressed="${tcLook === k}">${l}</button>`).join(""); }
+if (TEST_LINK) { let q = 0, w = innerWidth; addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(q); q = setTimeout(() => { if (!document.activeElement || !document.activeElement.matches("#view input,#view textarea")) render(); }, 160); }); }
+// ================= END TRACE =================
+
 // ================= END SIDEBAR =================
 // ================= LIFE (test, Dec 8, 2026): food & calories, meals, habits & to-dos =================
 // Its own section at the bottom of the sidebar. Everything lives in S.lp, so each person in the save file has their own.
@@ -17092,7 +17264,7 @@ const anythingHere = () => { try { const R = rootSnapshot(); return hasData() ||
 // On test.vestige.help every visit starts on the sample household. If someone kept their own data there, it is set aside untouched
 // (the same preview as in Settings). "Start with my own money", "Back to my data" or adding ?blank to the address shows
 // the real thing (or the welcome screen) until that tab is closed. Never runs on the live app.
-const TEST_LINK = location.hostname === "test.vestige.help", TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
+const TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
 const testOwn = () => { if (TEST_LINK) try { sessionStorage.setItem(TEST_OWN, "1"); } catch(e) {} };
 function testLinkStart(){
   if (!TEST_LINK) return;
@@ -17723,7 +17895,7 @@ document.addEventListener("click", e => { if (e.target.closest("#subnavP .sn-tab
 window.addEventListener("resize", slideMeasure);
 { const _rh = render; render = function(...a){ const out = _rh.apply(this, a); try { hxLayout(); } catch(e) { console.error(e); } return out; }; }   // Health > Today: level columns
 { const _rp = render; render = function(...a){ const out = _rp.apply(this, a); try { pageTabs(); dockTabs(); } catch(e) { console.error(e); } return out; }; }   // icon tabs on top of every page
-{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { if (view === "people") ppSlide(); slideSync(); pgEven(); lvPage(); pgSpy(); tabPill(); pgStuck(); } catch(e) { console.error(e); } return out; }; }
+{ const _r7 = render; render = function(...a){ const out = _r7.apply(this, a); try { tcHero(); } catch(e) { console.error(e); } try { if (view === "people") ppSlide(); slideSync(); pgEven(); lvPage(); pgSpy(); tabPill(); pgStuck(); } catch(e) { console.error(e); } return out; }; }
 // ================= BANK SYNC (paid; its own server, see vestige-bank) =================
 // The lock is enforced by the server. This device keeps only the bank sync key, never a bank login or token.
 // Unlocking one device unlocks the others: the key rides inside the locked sync copy (never in backup files).
