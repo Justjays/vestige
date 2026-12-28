@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-l8ES3gXfKDgxcJ2QIbDmB46QsVHPxu+g55hSx1v3iOs=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="a029c3a6a283">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6DR3Gi9lv7rNZ7HjR6eIWqIKmfYprHke4ffCoDfPltg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="8ef100e2ea94">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3676,6 +3676,58 @@ html[data-tabs=hud] #view > .seg.tx-acctbar > button{min-width:84px;overflow:hid
 }
 @media (max-width:400px){#view .hm-row.ol{gap:0 9px}#view .hm-row.ol > .br-t > b{font-size:15px}#view .hm-row.ol > .ol-s{font-size:12.5px}}
 @media (max-width:410px){ .bnx > summary{gap:0 8px!important;padding:12px 12px 12px 13px!important}.bnx > summary::before{width:8px;height:8px}.bnx > summary .bcx-nm b{font-size:14.5px;letter-spacing:-.01em}.bn1-s{font-size:12.5px}.bnx > summary .bcx-amt > b{font-size:15px;min-width:0} }
+/* ================= THE TRAIL (UI link, computers): one line that stands for time ================= */
+.tr-chart,.tr-road,.tr-use{display:none} #trEdge{display:none}
+@media (min-width:861px){
+body.trail{background:var(--bg)!important;--tr-c:#FF7A45}
+body.trail #trEdge{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:31;pointer-events:none}
+body.trail #view{position:relative;isolation:isolate}
+.tr-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tr-back{z-index:-1} .tr-front{z-index:1} .tr-front [data-tip]{pointer-events:auto}
+.tr-svg path{stroke-width:4.2} .tr-svg text{fill:var(--muted);stroke:none;font-size:13px;font-variant-numeric:tabular-nums} .tr-svg text.b{fill:var(--ink);font-weight:600}
+.tr-run{animation:trRun 1.5s cubic-bezier(.4,0,.2,1) both} @keyframes trRun{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+body.trail nav{background:var(--bg)!important;border-right:0!important;box-shadow:none!important}
+body.trail[data-side] .sf-p.on,body.trail[data-side] .sf-p.on:hover{border-color:transparent;background:none;font-weight:600} body.trail[data-side] .sf-p.on svg.i{color:var(--gc,var(--accent))}
+/* no boxes: content sits on the page, split by thin rules */
+body.trail #view .card:not(.hero):not(.t-main){background:none;border:0;border-radius:0;box-shadow:none;padding-left:0;padding-right:0}
+body.trail #view .card .card{padding:14px 0}
+body.trail #view :is(.grid,.pg-row,.t-grid){column-gap:56px}
+body.trail #view :is(.lpx-stats div,.gar-facts>div){background:none;border:0;border-radius:0;padding-left:0}
+body.trail #view :is(.btiles.as-list,.nw-list,.bcx-list,.lp-list,.paynav,.pg-box):not(.x){background:none;box-shadow:none;border-radius:0;border-left:0;border-right:0}
+body.trail #view .btn.primary:not(.tr-urg .btn):is(.hw-row .btn){background:none;color:var(--ink);border:1px solid #38425A;box-shadow:none}
+body.trail #view .btn{border-radius:11px} body.trail #view .pg-box{padding-left:0;padding-right:0;justify-content:flex-start} body.trail #view .pg-row:has(.hw-list)+.pn-section{margin-top:56px}
+/* figures: plain words, bigger numbers */
+body.trail .lpx-stats span{font-size:14px!important;letter-spacing:0!important;text-transform:none!important} body.trail .lpx-c small{text-transform:none;letter-spacing:0;font-size:14px;color:color-mix(in srgb,var(--ink) 78%,var(--muted))}
+body.trail .hr-hero .lpx-stats b,body.trail .bills-hero .lpx-stats b{font-size:28px;letter-spacing:-.03em} body.trail .hr-line .label,body.trail .bills-hero .lpx-info>.label{font-size:23px;font-weight:600;letter-spacing:-.03em;color:var(--ink);text-transform:none}
+body.trail .lpx-stats span i{display:none!important} body.trail .hr-hero .lpx-stats div:nth-child(2){order:-1} body.trail .hr-hero .lpx-stats{grid-template-columns:1.25fr 1fr 1fr;align-items:end} body.trail .hr-hero .lpx-stats div:nth-child(2) b{font-size:37px;line-height:1.1}
+/* a ring with a chart beside it */
+body.trail .lpx-top:has(.tr-chart){display:grid;grid-template-columns:196px minmax(0,1fr);gap:0 52px;align-items:start} body.trail .lpx-top:has(.tr-chart) .lpx-ring{width:196px;height:196px;grid-row:1/3;margin-top:10px} body.trail .lpx-top:has(.tr-chart) .lpx-info{min-width:0}
+body.trail .tr-chart{display:block;position:relative;grid-column:2;height:206px;margin-top:4px} body.trail .tr-month{height:100px;margin-top:10px}
+body.trail .bills-hero :is(.lpx-split,.jx-legend){display:none}
+/* Home's tiles become one row of figures */
+body.trail .hr-hero .hs-row{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:2px 0 2px 18px;grid-template-columns:20px minmax(0,1fr);grid-template-areas:"ico name" "amt amt" "sub sub";gap:3px 8px} body.trail .hr-hero .hs-row:first-child{border-left:0;padding-left:0} body.trail .hr-hero .hs-row:hover .hs-amt{color:var(--c)}
+body.trail .hr-hero .hs-ico{background:none;width:20px;height:20px} body.trail .hr-hero .hs-amt{font-size:21px} body.trail .hr-hero .hs-list{gap:16px}
+/* lists strung on the line */
+body.trail .tl-dot{background:none;width:24px;height:24px;margin-right:4px} body.trail .tl-dot svg{visibility:hidden}
+body.trail .hw-row{padding-left:0;padding-right:0} body.trail .hw-row .cat-ico{background:none;width:24px;height:24px;margin-right:4px} body.trail .hw-row .cat-ico svg{visibility:hidden}
+body.trail .hw-list{border:0!important;padding:0!important} body.trail .hw-row{border:0!important;position:relative} body.trail .hw-row+.hw-row::before{content:"";position:absolute;left:40px;right:0;top:0;height:1px;background:var(--line)} body.trail .tl-head{margin-left:0;margin-right:0} body.trail .hw-foot{margin:14px 0 0 40px}
+body.trail .is-bills .tl-seg{margin-bottom:30px} body.trail .is-bills .tl-seg>:not(.tl-head){margin-left:40px} 
+/* Health: rings on a string, then down the middle of the day */
+body.trail .hx-hero{overflow:visible} body.trail .hx-quick{justify-content:center;margin-top:24px} body.trail .hx-ring svg{width:104px;height:104px} body.trail .hx-cols.set .hx-foodcard{padding-bottom:0} body.trail .hx-cols{margin-top:52px;column-gap:56px} body.trail .hx-cols.set{column-gap:96px}
+/* Garage: the road ahead */
+body.trail .gar-facts{grid-template-columns:repeat(4,minmax(0,1fr))} body.trail .gar-facts b{font-size:28px;letter-spacing:-.03em;font-weight:600} body.trail .gar-facts span{font-size:14px} body.trail .gar-hero>.br-i{display:none} body.trail .gar-hero h2{font-size:32px}
+body.trail .tr-road{display:flex;margin-top:52px;padding-left:30px} .tr-stop{flex:1 1 0;min-width:0;text-align:center;padding:34px 6px 0;position:relative} .tr-stop b{display:block;font-weight:600;font-size:14.5px;line-height:1.3} .tr-stop small{display:block;margin-top:2px;font-size:13px;color:var(--muted)} .tr-stop.late small{color:var(--bad)} .tr-stop.soon small{color:var(--warn)} .tr-stop.now b{position:absolute;left:0;right:0;top:-30px}
+body.trail .tr-use{display:block;flex:0 1 22%;height:6px;border-radius:6px;background:var(--panel-2);overflow:hidden} .tr-use i{display:block;height:100%;border-radius:6px;background:#A9B2F2} .tr-use.late i{background:var(--bad)} .tr-use.soon i{background:var(--warn)}
+body.trail .is-garage .hm-row>.br-i{display:none} body.trail .is-garage .hm-pill{background:none;padding:0;width:250px;text-align:right;font-weight:400;color:var(--muted);white-space:normal} body.trail .is-garage .hm-pill.late{color:var(--bad)} body.trail .is-garage .hm-pill.soon{color:var(--warn)}
+body.trail .is-garage .gar-tbl{border-collapse:separate;border-spacing:0} body.trail .is-garage .gar-tbl td:first-child{padding-left:42px;white-space:nowrap} body.trail .is-garage .gar-tbl td{border-top:0;border-bottom:1px solid var(--line);padding-top:11px;padding-bottom:11px;vertical-align:middle}
+}
+@media (min-width:861px){
+@container (max-width:800px){ body.trail .lpx-top:has(.tr-chart){grid-template-columns:168px minmax(0,1fr);column-gap:34px} body.trail .lpx-top:has(.tr-chart) .lpx-ring{width:168px;height:168px} body.trail .hr-hero .lpx-stats b,body.trail .bills-hero .lpx-stats b{font-size:21px} body.trail .hr-hero .lpx-stats div:nth-child(2) b{font-size:27px} }
+@container (max-width:620px){ body.trail .lpx-top:has(.tr-chart){grid-template-columns:150px minmax(0,1fr);column-gap:24px} body.trail .lpx-top:has(.tr-chart) .lpx-ring{width:150px;height:150px;grid-row:1} body.trail .tr-chart{grid-column:1/-1} body.trail .hr-hero .lpx-stats b,body.trail .bills-hero .lpx-stats b{font-size:17px} body.trail .hr-hero .lpx-stats div:nth-child(2) b{font-size:20px} body.trail .lpx-stats span{white-space:nowrap}
+  body.trail .tr-use{display:none} body.trail .is-garage .hm-pill{width:auto} }
+}
+@media (prefers-reduced-motion:reduce){.tr-run{animation:none}}
+@media print{.tr-svg,#trEdge{display:none!important}}
 </style>
 </head>
 <body>
@@ -3754,7 +3806,10 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5135;
+const APP_BUILD = 5136;
+// The test links: test.vestige.help for finished work being tried out, ui.vestige.help for design ideas
+const UI_HOST = ["ui.vestige.help", "ui.vestige-app.pages.dev"].includes(location.hostname), TEST_HOST = UI_HOST || location.hostname === "test.vestige.help";
+const trOn = () => UI_HOST && innerWidth >= 861;   // the trail design, on computers, on the UI link only
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -7166,7 +7221,7 @@ bills(){
   const hero = `<div class="card lpx-hero bud-hero bills-hero"><div class="lpx-top"><div class="lpx-ring static"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="74" class="lpx-tr"></circle><circle cx="90" cy="90" r="74" class="lpx-fl" stroke-dasharray="${(pct * C0).toFixed(1)} ${C0}" transform="rotate(-90 90 90)"></circle></svg><span class="lpx-c"><b class="sm">${F.obs.length && !F.open.length ? "All paid" : money(F.openAmt)}</b><small>${F.obs.length && !F.open.length ? "this month" : "left to pay"}</small></span></div>
       <div class="lpx-info"><div class="label">Bills · ${monthLabel(month, {month: "long", year: "numeric"})}</div>${lpxStats([["Paid", money(F.paidAmt), F.paidAmt ? "pos" : ""], ["Total", money(F.total)], ["Left", money(F.openAmt), F.late.length ? "neg" : ""]])}
       ${F.total ? `<div class="nw-bar lpx-split"><i style="width:${w(F.paidAmt)}%;background:var(--good)"></i><i style="width:${w(F.lateAmt)}%;background:var(--bad)"></i><i style="width:${w(F.nearAmt)}%;background:var(--warn)"></i><i style="width:${w(F.laterAmt)}%;background:color-mix(in srgb,var(--faint) 60%,transparent)"></i></div>
-      <div class="jx-legend" style="margin-top:10px"><span><em style="background:var(--good)"></em>Paid · ${F.paid.length}</span>${F.late.length ? `<span><em style="background:var(--bad)"></em>Past due · ${money(F.lateAmt)}</span>` : ""}<span><em style="background:var(--warn)"></em>Next 7 days · ${money(F.nearAmt)}</span><span><em style="background:color-mix(in srgb,var(--faint) 60%,transparent)"></em>Later this month · ${money(F.laterAmt)}</span></div>` : ""}</div></div>
+      <div class="jx-legend" style="margin-top:10px"><span><em style="background:var(--good)"></em>Paid · ${F.paid.length}</span>${F.late.length ? `<span><em style="background:var(--bad)"></em>Past due · ${money(F.lateAmt)}</span>` : ""}<span><em style="background:var(--warn)"></em>Next 7 days · ${money(F.nearAmt)}</span><span><em style="background:color-mix(in srgb,var(--faint) 60%,transparent)"></em>Later this month · ${money(F.laterAmt)}</span></div>` : ""}</div>${trOn() && F.obs.length ? `<div class="tr-chart tr-month" role="img" aria-label="${mName}: ${F.paid.length} of ${F.obs.length} bills paid"></div>` : ""}</div>
     <div class="bud-hero-foot"><span>${F.obs.length} bill${F.obs.length === 1 ? "" : "s"} · ${F.paid.length} paid${nextUp ? ` · next up: <b>${esc(nextUp.name)}</b> ${money(nextUp.amount)} on ${shortDate(nextUp.date)}` : ""} · ${money(monthlyTotal)} a month in bills${yearlyTotal ? `, plus about ${money(yearlyTotal / 12)} a month for less-often ones` : ""} · <a href="#" data-act="billsCal">See them on the calendar</a></span>${status}</div></div>`;
   if (false) return `${hero}
     ${strip}
@@ -7578,8 +7633,8 @@ function homeTimeline(){
 // Both use hwRow, and the right side shows about as many rows as the left, so neither is stretched. Phones keep their own layout (locked).
 let homeAll = false;   // "Show more" on the left list
 const HW_MIN = 4, HW_MAX = 6;
-const hwRow = r => `<div class="hw-row ${r.paid ? "paidrow" : ""}"><span class="cat-ico">${icon(r.ic)}</span><div class="hw-n"><b>${r.name}</b><small class="${r.cls || ""}">${r.sub}</small></div>${r.amt ? `<div class="hw-f"><b>${r.amt}</b><small>${r.date}</small></div>` : ""}${r.btn ? `<button class="btn small ${r.main ? "primary" : ""}" ${r.act}>${r.btn}</button>` : ""}</div>`;
-const hwBill = o => { const st = obStatus(o); return hwRow({ic: iconFor(o.name, catName(o.ref && o.ref.catId)), name: esc(o.name), sub: o.auto ? "Taken out of your paycheck" : st.text, cls: st.cls, amt: money(o.amount), date: shortDate(o.date), paid: o.paid, main: !o.paid, act: `data-act="payOb" data-id="${esc(o.key)}"`, btn: o.auto ? "" : o.paid ? "Undo" : "Mark paid"}); };
+const hwRow = r => `<div class="hw-row ${r.paid ? "paidrow" : ""} ${r.urg ? "tr-urg" : ""}"><span class="cat-ico">${icon(r.ic)}</span><div class="hw-n"><b>${r.name}</b><small class="${r.cls || ""}">${r.sub}</small></div>${r.amt ? `<div class="hw-f"><b>${r.amt}</b><small>${r.date}</small></div>` : ""}${r.btn ? `<button class="btn small ${r.main ? "primary" : ""}" ${r.act}>${r.btn}</button>` : ""}</div>`;
+const hwBill = o => { const st = obStatus(o); return hwRow({ic: iconFor(o.name, catName(o.ref && o.ref.catId)), name: esc(o.name), sub: o.auto ? "Taken out of your paycheck" : st.text, cls: st.cls, amt: money(o.amount), date: shortDate(o.date), paid: o.paid, urg: !o.paid && o.date <= todayISO(), main: !o.paid, act: `data-act="payOb" data-id="${esc(o.key)}"`, btn: o.auto ? "" : o.paid ? "Undo" : "Mark paid"}); };
 // The payday the right side starts at: the first one the left side doesn't already cover
 function homeNextPay(){
   if (!S.pay) return null;
@@ -7649,7 +7704,7 @@ function homeRingHero(h){
       <button type="button" class="lpx-ring" data-act="setAcct" data-id="checking" title="Update your checking balance" aria-label="${sts ? `${money(sts.bal)} in checking. ${money(due)} for bills before payday, ${short ? `${money(-net)} short` : `${money(free)} free to spend`}. Tap to update` : "Enter your checking balance"}"><svg viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="${R}" class="lpx-tr"/>${ring}</svg><span class="lpx-c"><b class="${sts && sts.bal < 0 ? "neg" : ""}" style="font-size:${fs}px">${big}</b><small>${sts ? "in checking" : "your balance"}</small></span></button>
       <div class="lpx-info"><div class="hr-line"><span class="label">${S.pay ? "Until payday" : "Until the end of the month"}</span><span class="hr-upd">${sts && acct ? `<span class="${balStale() ? "stale" : ""}">${balStale() ? "Last updated" : "Updated"} ${balAge(acct.at)}</span>` : ""}<a href="#" data-act="setAcct" data-id="checking">${sts ? "Update balance" : "Enter my balance"}</a>${openAccts().length > 1 ? `<a href="#" data-act="checkIn">Check all accounts</a>` : ""}</span></div>
         <div class="lpx-stats">${box("Bills due", sts ? money(due) : "—", sts ? sts.count ? `${n(sts.count, "bill")}${sts.pastCount ? ` · ${sts.pastCount} past due` : ""}` : "All paid" : "Needs your balance", "", "hr-bills")}${box(short ? "Short" : "Free to spend", sts ? money(Math.abs(net)) : "—", sts ? short ? "To cover those bills" : sts.payIn ? "Counts today's paycheck" : "After those bills" : "Needs your balance", short ? "neg" : "pos", short ? "" : "hr-free")}${np ? box("Next payday", S.pay ? money(paycheckAmount(np)) : shortDate(np), longDate(np)) : box("Next payday", `<a href="#" data-act="paySetup">Set up</a>`, "Plan by payday")}</div>
-        ${pend ? `<div class="hr-pend">${pend}</div>` : ""}</div></div>
+        ${pend ? `<div class="hr-pend">${pend}</div>` : ""}</div>${trOn() ? trChartBox(sts) : ""}</div>
     <div class="hs-list">${tiles}</div></div></div>`;
 }
 // Home: one hero for checking, expandable rows for bills and free money, and "Needs you" as rows.
@@ -9275,7 +9330,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       if (Date.now() - opened < 15000 && !typing()) askUpdate();
     } catch(e) {} finally { checking = false; }
   };
-  setTimeout(check, 300); setInterval(check, location.hostname === "test.vestige.help" ? 60 * 1000 : 30 * 60 * 1000);
+  setTimeout(check, 300); setInterval(check, TEST_HOST ? 60 * 1000 : 30 * 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { opened = Date.now(); check(); } });
 }
 // The one update notice: an icon, a few words and one link in the page's top row. "Update ready" shows while a newer build is
@@ -12041,6 +12096,117 @@ function svcStatus(c, t){
 const carDates = c => [["Registration", c.reg], ["Inspection", c.inspect], ["Insurance renews", c.insure]].filter(x => x[1]).map(([l, d]) => ({l, d, n: daysBetween(todayISO(), d)}));
 const garSearch = (c, what) => `https://www.google.com/search?q=${encodeURIComponent([c.year, c.make, c.model, c.engine, what].filter(Boolean).join(" ") || carName(c) + " " + what)}`;
 function GAR(){ const C = LBA("cars"); if (!C.some(c => c.id === garSel)) garSel = (C[0] || {}).id || ""; return C; }
+// ================= THE TRAIL =================
+// A design being tried on the UI link (computers). Every page has one line, and it always stands for time: the balance on its way
+// to payday, the month of bills, the day, a car's road ahead. trDraw runs after lvPage has settled the layout and measures the page,
+// so the line follows whatever is really there. Lines go behind the page (.tr-back), stops in front (.tr-front).
+const TR = {o: "var(--tr-c)", l: "#A9B2F2", t: "#4FB8A4", g: "#E8C468", p: "#FF8FA3"};
+// What checking does from today until the payday after next: each day's change, and what's left
+function trBalance(sts){
+  if (!sts) return null;
+  const t = todayISO(), nx = homeNextPay(), by = {}, add = (d, v, n, pay) => { d = d < t ? t : d; const e = by[d] = by[d] || {d, v: 0, n: [], big: null, pay: 0}; e.v = r2(e.v + v); if (pay) e.pay = v; else { e.n.push(`${n} ${money(-v)}`); if (!e.big || -v > e.big.v) e.big = {n, v: -v}; } };
+  if (sts.payIn) add(t, sts.payIn, "Paycheck", 1);
+  sts.items.forEach(o => add(o.date, -o.amount, o.name));
+  let end = sts.end;
+  if (nx) { add(nx.pd, paycheckAmount(nx.pd), "Payday", 1); nx.list.filter(o => !o.paid).forEach(o => add(o.date, -o.amount, o.name)); end = nx.end.startsWith("9999") ? addDays(nx.pd, 14) : nx.end; }
+  const E = Object.values(by).sort((a, b) => a.d.localeCompare(b.d)); let v = sts.bal; E.forEach(e => { v = e.bal = r2(v + e.v); });
+  // the lowest point counts a payday's own bills after its paycheck
+  const low = Math.min(sts.bal, ...E.map(e => e.bal)), lowAt = E.find(e => e.bal === low);
+  return {t, end, start: sts.bal, E, low, lowAt: lowAt ? lowAt.d : t, last: v, days: Math.max(1, daysBetween(t, end))};
+}
+function trChartBox(sts){
+  const B = trBalance(sts); if (!B) return "";
+  return `<div class="tr-chart tr-bal" role="img" aria-label="Your checking balance from today to ${shortDate(B.end)}. Lowest point ${money(B.low)} on ${shortDate(B.lowAt)}, ending at ${money(B.last)}"></div>`;
+}
+const svcDue = (c, t) => { const d = t.months && t.lastDate ? addMonthsISO(t.lastDate, Number(t.months)) : null; return d; };
+// Garage's road: what's late, today, then what's next, in order
+function trRoad(c){
+  const t = todayISO(), S1 = (c.sched || []).map(x => { const st = svcStatus(c, x), d = svcDue(c, x); return {n: x.name, d: st.cls === "late" && !(d && d < t) ? t : d, cls: st.cls, st}; }).filter(x => x.d || x.cls === "late"), all = [...S1, ...carDates(c).map(x => ({n: x.l, d: x.d, cls: x.n < 0 ? "late" : x.n <= 30 ? "soon" : ""}))];
+  const by = {}; all.forEach(x => { const k = (x.cls === "late" ? "0" : "1") + x.d; (by[k] = by[k] || {...x, more: 0, names: []}).names.push(x.n); if (by[k].names.length > 1) { by[k].more++; if (x.cls) by[k].cls = x.cls; } });
+  const L = Object.entries(by).sort((a, b) => a[0].localeCompare(b[0])).map(x => x[1]), late = L.filter(x => x.cls === "late").slice(-2), next = L.filter(x => x.cls !== "late").slice(0, 5); if (!late.length && !next.length) return "";
+  const stop = x => { const n = daysBetween(x.d, t); return `<div class="tr-stop ${x.cls === "late" ? "late" : x.cls === "soon" ? "soon" : ""}" title="${esc(x.names.join(", "))}"><b>${esc(x.n)}${x.more ? ` +${x.more}` : ""}</b><small>${x.cls === "late" ? n > 0 ? `${n} day${n === 1 ? "" : "s"} over` : "Due now" : shortDate(x.d)}</small></div>`; };
+  return `<div class="tr-road">${late.map(stop).join("")}<div class="tr-stop now"><b>Today</b></div>${next.map(stop).join("")}</div>`;
+}
+// How much of a service's miles or months is used up
+function trUse(c, t, st){
+  const cur = carOdo(c), d = svcDue(c, t), a = d ? daysBetween(t.lastDate, todayISO()) / Math.max(1, daysBetween(t.lastDate, d)) : 0, m = t.miles && t.lastOdo !== "" && t.lastOdo != null && cur ? (cur - Number(t.lastOdo)) / Number(t.miles) : 0;
+  return `<span class="tr-use ${st.cls}" aria-hidden="true"><i style="width:${Math.round(Math.max(.02, Math.min(1, Math.max(a, m))) * 100)}%"></i></span>`;
+}
+let trLead = null, trKey = "", trT0 = 0;
+function trDraw(){
+  const v = $("#view"); if (!v) return; document.querySelectorAll("#view .tr-svg").forEach(x => x.remove());
+  const on = trOn(); document.body.classList.toggle("trail", on); ["bills", "garage"].forEach(k => v.classList.toggle("is-" + k, on && view === k)); trLead = null; if (!on) return;
+  const V = v.getBoundingClientRect(), k = V.width / v.offsetWidth || 1, nav = $("nav").getBoundingClientRect(), W = v.offsetWidth;
+  const P = e => { const r = e.getBoundingClientRect(), l = (r.left - V.left) / k, t = (r.top - V.top) / k, w = r.width / k, h = r.height / k; return {l, t, w, h, r: l + w, b: t + h, cx: l + w / 2, cy: t + h / 2}; };
+  const x0 = (nav.right - V.left) / k, back = [], front = [], f = n => Math.round(n * 10) / 10, key = view + garSel; if (key !== trKey) { trKey = key; trT0 = performance.now(); }
+  const el = Math.min(1600, performance.now() - trT0), run = el < 1550 ? ` pathLength="1" stroke-dasharray="1" class="tr-run" style="animation-delay:-${Math.round(el)}ms"` : "";
+  const line = (d, c = TR.o) => back.push(`<path d="${d}" stroke="${c}"${run}/>`), dots = (d, c) => back.push(`<path d="${d}" stroke="${c}" stroke-dasharray=".1 11"/>`);
+  const node = (x, y, c, r = 7, full, tip) => front.push(`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${full ? c : "var(--bg)"}" stroke="${c}" stroke-width="3.2"${tip ? ` data-tip` : ""}>${tip ? `<title>${esc(tip)}</title>` : ""}</circle>`);
+  const now = (x, y) => front.push(`<circle cx="${f(x)}" cy="${f(y)}" r="12.500" fill="var(--ink)"/><circle cx="${f(x)}" cy="${f(y)}" r="5.500" fill="var(--bg)"/>`);
+  const txt = (x, y, s, a = "start", cls = "", c = "") => front.push(`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" class="${cls}"${c ? ` style="fill:${c}"` : ""}>${esc(s)}</text>`);
+  const sel = $("#sidenav .sf-p.on") || $("#sidenavFoot .side-item.on"), g = sel && (sel.className.match(/sf-g(\d)/) || [])[1], col = [TR.o, TR.o, TR.l, TR.t, TR.g][g || 0];
+  // the way in from the sidebar: trEdge draws it, because it bends up or down depending on how far you've scrolled
+  const lead = (x, y, c) => { trLead = {x0, x, y, c}; back.push(`<path class="tr-lead" stroke="${c}"/>`); };
+  const ring = $("#view .lpx-hero .lpx-ring, #view .plx-hero .lpx-ring"), box = $("#view .tr-chart");
+  if (ring && lvShown(ring) && P(ring).t < 520) { const R = P(ring.querySelector("svg")), arc = R.w * (view === "dashboard" ? 78 : 74) / 180; lead(R.cx - arc, R.cy, col);
+    if (box) { const Z = P(box), y0 = R.cy + arc, s0 = Z.l;
+      const joinTo = y => s0 < R.cx + 60 ? `M${f(s0)} ${f(y)}` : `M${f(R.cx)} ${f(y0)}C${f(R.cx + 70)} ${f(y0)} ${f(s0 - 62)} ${f(y)} ${f(s0)} ${f(y)}`;
+      if (box.matches(".tr-bal")) { const B = trBalance(safeToSpend()); if (B) {
+        const hi = Math.max(B.start, ...B.E.map(e => e.bal)), lo = Math.min(B.low, B.start), top = Z.t + 34, bot = Z.b - 48, Y = n => hi === lo ? (top + bot) / 2 : bot - (n - lo) / (hi - lo) * (bot - top), X = d => s0 + 14 + daysBetween(B.t, d) / B.days * (Z.w - 24);
+        let d = joinTo(Y(B.start)), px = s0, py = Y(B.start); const pts = [];
+        B.E.forEach((e, i) => { const x = X(e.d), y = Y(e.bal), q = Math.max(1, Math.min(6, (x - px) / 2 - 1)); d += `H${f(x - q)}C${f(x)} ${f(py)} ${f(x)} ${f(y)} ${f(x + q)} ${f(y)}`; pts.push({e, x: x + q, y, from: py}); px = x + q; py = y; });
+        line(d + `H${f(Z.r - 6)}`); back.push(`<path d="M${f(s0)} ${f(Y(lo))}H${f(Z.r - 6)}" stroke="var(--line)" style="stroke-width:1.500" stroke-dasharray="2 7"/>`);
+        pts.forEach(p => { const pay = p.e.pay > 0; node(p.x, p.y, pay ? TR.t : p.e.d < (B.E.find(z => z.pay) || {d: "9"}).d ? TR.p : TR.o, pay ? 8 : 4.6, pay, `${shortDate(p.e.d)}: ${[pay ? `payday +${money(p.e.pay)}` : "", ...p.e.n].filter(Boolean).join(", ")}. Leaves ${money(p.e.bal)}`); });
+        const pay = pts.find(p => p.e.pay > 0 && p.e.d > B.t), big = pts.filter(p => p.e.big && !p.e.pay && (!pay || p.x < pay.x)).sort((a, b) => b.e.big.v - a.e.big.v)[0];
+        if (big && big.y - big.from > 34 && (!pay || pay.x - big.x > 130)) txt(big.x + 9, (big.from + big.y) / 2 + 6, `${big.e.big.n.slice(0, 20)} ${money(big.e.big.v).replace(/\.00$/, "")}`);
+        if (pay) txt(pay.x > Z.r - 110 ? pay.x + 6 : pay.x + 12, pay.y - 13, `Payday +${money(pay.e.pay).replace(/\.00$/, "")}`, pay.x > Z.r - 110 ? "end" : "start", "b", TR.t);
+        const lowTx = `Lowest you'll go: ${money(B.low)}`, room = pay && pts.filter(p => p.x > pay.x - 1 && p.x < pay.x + 210).every(p => p.y < Y(lo) - 26) && Z.r - pay.x > 210 && B.lowAt < pay.e.d; if (B.low < B.start) room ? txt(pay.x + 12, Y(lo) - 8, lowTx, "start", "b") : txt((s0 + Z.r) / 2, Y(lo) + 20, lowTx, "middle", "b");
+        if (pts.length) txt(Z.r - 6, py + (py > bot - 22 ? -12 : 21), `${money(B.last)}`, "end");
+        const ticks = [[B.t, "Today"], ...(pay ? [[pay.e.d, shortDate(pay.e.d)]] : []), [B.end, shortDate(B.end)]]; ticks.forEach(([dd, l], i) => { const x = Math.min(Z.r - 6, X(dd)); if (i && i < ticks.length - 1 && (x - X(B.t) < 70 || Z.r - x < 90)) return; txt(x, Z.b - 6, l, i === 0 ? "start" : i === ticks.length - 1 ? "end" : "middle"); });
+      } }
+      if (box.matches(".tr-month")) { const F = billFigures(month), y = Z.t + 52, n = daysInMonth(month), X = d => s0 + 16 + (Number(d.slice(8)) - 1) / (n - 1) * (Z.w - 30), t = todayISO(), cur = month === thisMonth(), at = cur ? X(t) : month < thisMonth() ? Z.r : s0;
+        line(joinTo(y) + (at > s0 ? `H${f(at)}` : "")); if (at < Z.r - 8) dots(`M${f(at + (cur ? 18 : 4))} ${f(y)}H${f(Z.r)}`, TR.o);
+        const by = {}; F.obs.forEach(o => { if (o.date.slice(0, 7) === month) (by[o.date] = by[o.date] || []).push(o); });
+        Object.entries(by).forEach(([d, L]) => { const all = L.every(o => o.paid), late = L.some(o => !o.paid && o.date < t), c = all ? TR.o : late ? TR.p : TR.g; node(X(d), y, c, Math.min(7, 3.6 + L.length * .8), all, `${shortDate(d)}: ${L.map(o => `${o.name} ${money(o.amount)}${o.paid ? " paid" : ""}`).join(", ")}`); });
+        const pds = S.pay ? paydaysIn(month) : []; pds.forEach(d => { node(X(d), y, TR.t, 9.5, 1, `Payday ${shortDate(d)} +${money(paycheckAmount(d))}`); txt(X(d), y - 20, "Payday", "middle", "b", TR.t); txt(X(d), y + 30, shortDate(d), "middle"); });
+        if (cur) { const near = pds.some(d => Math.abs(X(d) - at) < 58); now(at, y); txt(at, y + (near ? 46 : 30), "Today", "middle", "b"); }
+      } } }
+  // lists on the line
+  if (view === "dashboard") { const C = [...v.querySelectorAll(".pg-row .tl")].filter(c => c.querySelector(".hw-list")).map(c => ({h: c.querySelector(".tl-dot"), rows: [...c.querySelectorAll(".hw-row")], foot: c.querySelector(".hw-foot")})).filter(c => c.rows.length);
+    const pt = C.map(c => ({a: c.h && lvShown(c.h) ? P(c.h) : null, R: c.rows.map(r => ({...P(r.querySelector(".cat-ico")), late: r.querySelector("small.over,small.late"), soon: r.querySelector("small.soon,small.grace"), urg: r.matches(".tr-urg"), paid: r.matches(".paidrow")})), f: c.foot && P(c.foot)}));
+    pt.forEach((c, i) => { const c1 = i ? TR.t : TR.o, s = c.a || c.R[0], e = c.R[c.R.length - 1], n = pt[i + 1]; let d = `M${f(s.cx)} ${f(s.cy)}V${f(e.cy)}`;
+      if (n && n.a) { if (n.a.cx - s.cx > 80) { const by = Math.max(e.cy + 34, (c.f ? c.f.b : e.b) + 14), gx = n.a.cx - 34; d += `V${f(by - 26)}Q${f(s.cx)} ${f(by)} ${f(s.cx + 26)} ${f(by)}H${f(gx - 22)}Q${f(gx)} ${f(by)} ${f(gx)} ${f(by - 22)}V${f(n.a.cy + 20)}Q${f(gx)} ${f(n.a.cy)} ${f(n.a.cx - 12)} ${f(n.a.cy)}`; } else d += `V${f(n.a.cy)}`; }
+      line(d, c1); if (c.a) node(s.cx, s.cy, c1, 9.5, 1); c.R.forEach(r => node(r.cx, r.cy, r.late ? TR.p : r.soon ? TR.g : c1, 6, r.urg || r.paid)); }); }
+  if (view === "bills") { const T = [...v.querySelectorAll(":scope > .tl .tl-seg")]; const A = []; T.forEach((s, i) => { const h = s.querySelector(".tl-dot"); if (!h || !lvShown(h)) return; const H = P(h); A.push([H.cx, H.cy, h.matches(".muted") ? TR.o : TR.t, 9.5, 1]); s.querySelectorAll(":scope .bcx-list > details").forEach(r => { const q = P(r.querySelector("summary")), t = r.dataset.tone; A.push([H.cx, q.cy, t === "late" ? TR.p : t === "soon" ? TR.g : TR.o, 5.5, r.matches(".bnx-fold,.paidrow")]); }); });
+    if (A.length > 1) { line(`M${f(A[0][0])} ${f(A[0][1])}V${f(A[A.length - 1][1])}`); A.forEach(a => node(...a)); } }
+  if (view === "health") { const Rs = [...v.querySelectorAll(".hx-ring svg")].map(P), C = $("#view .hx-cols.set"); if (Rs.length) { const y = Rs[0].cy, rr = Rs[0].w * .47; lead(Rs[0].cx - rr, y, TR.t);
+      const oneRow = Math.abs(Rs[Rs.length - 1].cy - y) < 4; if (oneRow) Rs.slice(1).forEach((r, i) => line(`M${f(Rs[i].cx + rr)} ${f(y)}H${f(r.cx - rr)}`, TR.t));
+      const cols = C ? [...C.querySelectorAll(":scope > .hx-col")] : []; if (oneRow && cols.length === 2) { const L = P(cols[0]), R = P(cols[1]), m = (L.r + R.l) / 2, xr = W + 17, yt = L.t - 26, end = Math.max(L.b, R.b) - 10; line(`M${f(Rs[Rs.length - 1].cx + rr)} ${f(y)}H${f(xr - 26)}Q${f(xr)} ${f(y)} ${f(xr)} ${f(y + 26)}V${f(yt - 30)}Q${f(xr)} ${f(yt)} ${f(xr - 30)} ${f(yt)}H${f(m + 30)}Q${f(m)} ${f(yt)} ${f(m)} ${f(yt + 30)}V${f(end)}`, TR.t);
+          const hr = new Date().getHours() + new Date().getMinutes() / 60, when = [8, 12.5, 18.5, 21], M = [...cols[0].querySelectorAll(".hx-meal-h")].map(e => P(e).cy), h2 = P(cols[0]).t + 24, stops = [[5, h2 + 14], ...M.map((q, i) => [when[i] || 22, q]), [24, end]].filter((s, i, a) => !i || s[1] > a[i - 1][1]);
+          M.forEach((q, i) => { node(m, q, TR.t, 7.5, hr >= when[i]); back.push(`<path d="M${f(m - 26)} ${f(q)}H${f(m - 19)}" stroke="${TR.t}" style="stroke-width:2.600"/>`); });
+          cols[1].querySelectorAll(".rt-head").forEach(e => { const s = e.querySelector("summary") || e, q = P(s).cy; back.push(`<path d="M${f(m + 19)} ${f(q)}H${f(m + 26)}" stroke="${TR.t}" style="stroke-width:2.600"/>`); });
+          const i = Math.max(1, stops.findIndex(s => s[0] > hr)), a = stops[i - 1], b = stops[i] || a; let yn = a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (hr - a[0]) / Math.max(.1, b[0] - a[0]))); M.forEach(q => { if (Math.abs(q - yn) < 24) yn = q + (hr >= when[M.indexOf(q)] ? 24 : -24); }); now(m, yn); txt(m + 18, yn + 4.5, "Now", "start", "b"); } } }
+  if (view === "garage") { const Rd = $("#view .tr-road"); if (Rd) { const Z = P(Rd), y = Z.t + 6, Q = [...Rd.children].map(e => ({e, p: P(e)})), nw = Q.find(q => q.e.matches(".now")); lead(nw.p.cx, y, TR.l); dots(`M${f(nw.p.cx + 20)} ${f(y)}H${f(Z.r)}`, TR.l); Q.forEach(q => q === nw ? now(q.p.cx, y) : node(q.p.cx, y, q.e.matches(".late") ? TR.p : q.e.matches(".soon") ? TR.g : TR.l, 8.5, q.e.matches(".late"), q.e.title)); }
+    const H = $("#view .gar-tbl"); if (H) { const amt = r => num((r.cells[3] || {}).textContent || "0"), L = [...H.rows].map(r => ({r, p: P(r), a: amt(r)})), mx = Math.max(1, ...L.map(x => x.a)), x = L[0].p.l + 15; front.push(`<path d="M${f(x)} ${f(L[0].p.cy)}V${f(L[L.length - 1].p.cy)}" stroke="${TR.l}"${run}/>`); L.forEach(q => { const big = q.a / mx; node(x, q.p.cy, TR.l, big > .12 ? 6 + big * 8 : 5, big <= .12); }); } }
+  const mk = (cls, h) => v.insertAdjacentHTML("beforeend", `<svg class="tr-svg ${cls}" ${cls === "tr-back" ? 'aria-hidden="true"' : 'aria-hidden="true"'}>${h}</svg>`); mk("tr-back", back.join("")); mk("tr-front", front.join("")); trEdge(col);
+  // things above can still move a little after this (a banner, the icon bar): look again shortly, and redraw only if something did
+  const was = trSig(); clearTimeout(trQ); trQ = setTimeout(() => { if (trOn() && trSig() !== was) trDraw(); }, 60); clearTimeout(trQ2); trQ2 = setTimeout(() => { if (trOn() && trSig() !== was) trDraw(); }, 500);
+}
+let trQ = 0, trQ2 = 0;
+const trSig = () => { const v = $("#view"), T = v.getBoundingClientRect(); return view + Math.round(T.width) + [...v.querySelectorAll(".lpx-ring,.tr-chart,.tr-road,.tl-dot,.hw-row,.hx-ring,.hx-meal-h,.gar-tbl,.bcx-list > details")].map(e => Math.round(e.getBoundingClientRect().top - T.top)).join(); };
+// The sidebar's edge: a color for each group, a dot on the page you're on, and the start of its line. It stays put while the page scrolls.
+let trCol = "";
+function trEdge(c = trCol){
+  if (!trOn() || !c) return; trCol = c; let s = $("#trEdge"); if (!s) { s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.id = "trEdge"; s.setAttribute("aria-hidden", "true"); document.body.append(s); }
+  const nav = $("nav").getBoundingClientRect(), v = $("#view"), V = v.getBoundingClientRect(), k = V.width / v.offsetWidth || 1, x = nav.right, sel = $("#sidenav .sf-p.on") || $("#sidenavFoot .side-item.on"), R = sel && sel.getBoundingClientRect(), y = R ? R.top + R.height / 2 : 0, sw = 4.2 * k;
+  let h = `<path d="M${x} 0V${innerHeight}" stroke="var(--line)" stroke-width="1.500"/>`; [TR.o, TR.l, TR.t, TR.g].forEach((gc, i) => { const G = [...document.querySelectorAll(`#sidenav .sf-g${i + 1}`)].map(e => e.getBoundingClientRect()); if (G.length) h += `<path d="M${x} ${G[0].top + 6}V${G[G.length - 1].bottom - 6}" stroke="${gc}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`; });
+  if (R && trLead) { const ty = V.top + trLead.y * k, dy = ty - y, q = Math.min(28 * k, Math.abs(dy), Math.max(0, (trLead.x - trLead.x0) * k - 8)), gone = ty < 96, to = gone ? -20 : Math.max(-20, Math.min(innerHeight + 20, ty - Math.sign(dy) * q)), a = trLead.y - Math.sign(dy) * q / k, lp = $("#view .tr-lead");
+    if (lp) lp.style.opacity = gone ? 0 : 1; if (lp) lp.setAttribute("d", `M${trLead.x0} ${a}Q${trLead.x0} ${trLead.y} ${trLead.x0 + q / k} ${trLead.y}H${trLead.x}`);
+    h += `<path d="M${x} ${y}V${to}" stroke="${trLead.c}" stroke-width="${sw}" stroke-linecap="round"/>`; }
+  if (R) h += `<circle cx="${x}" cy="${y}" r="${7.5 * k}" fill="${c}"/>`; s.innerHTML = h;
+}
+if (UI_HOST) { let q = 0; addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(() => { q = 0; trEdge(); }); }, {passive: true}); addEventListener("resize", () => lvSoon(true)); }
+// ================= END THE TRAIL =================
 function garageHTML(){
   const C = GAR(), c = C.find(x => x.id === garSel);
   if (!c) return `<div class="card"><div class="empty" style="padding:34px 12px"><b style="font-size:18px;color:var(--ink)">No vehicles yet</b><br>Add a car or truck to track service, costs, specs and receipts. It only takes a name to start.<br><br><button class="btn primary" data-act="garCarEdit">+ Add a vehicle</button> <button class="btn" data-act="garVin">Look up a VIN</button> <button class="btn" data-act="garPaste">Paste car info</button></div></div>`;
@@ -12048,9 +12214,9 @@ function garageHTML(){
   const tabs = C.length > 1 ? `<div class="seg act-tabs" style="margin-bottom:14px;overflow-x:auto">${C.map(v => `<button class="${v.id === c.id ? "on" : ""}" data-act="garPick" data-id="${esc(v.id)}">${esc(carName(v))}</button>`).join("")}</div>` : "";
   const hero = `<div class="card"><div class="gar-hero"><span class="br-i" style="width:44px;height:44px;border-radius:14px">${icon("car", "i")}</span><div><h2>${esc(carName(c))}</h2><div class="sub">${[c.engine, c.plate ? "Plate " + c.plate : "", cur ? cur.toLocaleString() + " miles" : "No odometer yet"].filter(Boolean).map(esc).join(" · ")}</div></div>
     <div class="gar-btns"><button class="btn small primary" data-act="garLog" data-id="${esc(c.id)}">+ Log a cost</button><button class="btn small" data-act="garGas" data-id="${esc(c.id)}">Log gas</button><button class="btn small" data-act="garOdo" data-id="${esc(c.id)}">Update miles</button><button class="btn small ghost" data-act="garCarEdit" data-id="${esc(c.id)}">Edit</button></div></div>
-    <div class="gar-facts"><div><span>This year</span><b>${money(s.year)}</b></div><div><span>Per month</span><b>${money(s.perMonth)}</b></div><div><span>Per mile</span><b>${s.perMile === null ? "—" : "$" + s.perMile.toFixed(2)}</b></div><div><span>Miles per gallon</span><b>${s.mpg === null ? "—" : (Math.round(s.mpg * 10) / 10)}</b></div></div></div>`;
+    <div class="gar-facts"><div><span>This year</span><b>${money(s.year)}</b></div><div><span>Per month</span><b>${money(s.perMonth)}</b></div><div><span>Per mile</span><b>${s.perMile === null ? "—" : "$" + s.perMile.toFixed(2)}</b></div><div><span>Miles per gallon</span><b>${s.mpg === null ? "—" : (Math.round(s.mpg * 10) / 10)}</b></div></div>${trOn() ? trRoad(c) : ""}</div>`;
   const svc = `<div class="card" style="margin-top:16px"><h2>Service <span style="display:flex;gap:8px"><button class="btn small" data-act="garSvcStarter" data-id="${esc(c.id)}">Add common service</button><button class="btn small primary" data-act="garSvcEdit" data-id="${esc(c.id)}">+ New</button></span></h2>
-    ${tasks.map(({t, st}) => `<div class="hm-row"><span class="br-i">${icon("car", "i")}</span><div class="br-t"><b>${esc(t.name)}</b><small>${[t.miles ? "every " + Number(t.miles).toLocaleString() + " mi" : "", t.months ? "every " + (t.months >= 24 && t.months % 12 === 0 ? t.months / 12 + " years" : t.months + " mo") : "", t.lastDate ? "last " + shortDate(t.lastDate) + (t.lastOdo !== "" && t.lastOdo != null ? " at " + Number(t.lastOdo).toLocaleString() + " mi" : "") : "", t.note ? esc(t.note) : ""].filter(Boolean).join(" · ")}</small></div><span class="hm-pill ${st.cls}">${esc(st.text)}</span><div class="hm-acts"><button class="btn small primary" data-act="garSvcDone" data-id="${esc(c.id)}|${esc(t.id)}">Done</button><button class="btn small ghost" data-act="garSvcEdit" data-id="${esc(c.id)}|${esc(t.id)}">Edit</button></div></div>`).join("") || `<div class="empty" style="padding:14px 0">Add the services your car needs (oil, tires, filters). Vestige shows what's due by miles or by date, whichever comes first.</div>`}
+    ${tasks.map(({t, st}) => `<div class="hm-row"><span class="br-i">${icon("car", "i")}</span><div class="br-t"><b>${esc(t.name)}</b><small>${[t.miles ? "every " + Number(t.miles).toLocaleString() + " mi" : "", t.months ? "every " + (t.months >= 24 && t.months % 12 === 0 ? t.months / 12 + " years" : t.months + " mo") : "", t.lastDate ? "last " + shortDate(t.lastDate) + (t.lastOdo !== "" && t.lastOdo != null ? " at " + Number(t.lastOdo).toLocaleString() + " mi" : "") : "", t.note ? esc(t.note) : ""].filter(Boolean).join(" · ")}</small></div>${trOn() ? trUse(c, t, st) : ""}<span class="hm-pill ${st.cls}">${esc(st.text)}</span><div class="hm-acts"><button class="btn small ${trOn() && st.cls !== "late" ? "" : "primary"}" data-act="garSvcDone" data-id="${esc(c.id)}|${esc(t.id)}">Done</button><button class="btn small ghost" data-act="garSvcEdit" data-id="${esc(c.id)}|${esc(t.id)}">Edit</button></div></div>`).join("") || `<div class="empty" style="padding:14px 0">Add the services your car needs (oil, tires, filters). Vestige shows what's due by miles or by date, whichever comes first.</div>`}
     ${dates.length ? `<h3 class="pc-sub" style="margin-top:14px">Dates</h3>${dates.map(d => `<div class="hm-row"><span class="br-i">${icon("calendar", "i")}</span><div class="br-t"><b>${d.l}</b><small>${longDate(d.d)}</small></div><span class="hm-pill ${d.n < 0 ? "late" : d.n <= 30 ? "soon" : "ok"}">${d.n < 0 ? `${-d.n} days ago` : d.n === 0 ? "Today" : `in ${d.n} days`}</span></div>`).join("")}` : ""}</div>`;
   const q = o => `<a href="${garSearch(c, o[1])}" target="_blank" rel="noopener noreferrer">${o[0]}</a>`;
   const spec = `<div class="card" style="margin-top:16px"><h2>Specs <span style="display:flex;gap:8px"><button class="btn small" data-act="garPaste" data-id="${esc(c.id)}">Paste car info</button><button class="btn small primary" data-act="garSpecs" data-id="${esc(c.id)}">Edit</button></span></h2>
@@ -13340,7 +13506,7 @@ function pgEven(){
 // 1. A last row that isn't full is spread across the whole width.  2. Parts side by side end level: a loose part moves to the shorter side,
 // then that side's rows get a little taller.  3. If they're still too different to level, they stack at full width instead.
 // Pages don't need their own fix for this. tools/qa/gap_check.py fails if any page has a gap.
-const LV_ROW = 30, LV_SKIP = ".pg-boxes, .cal-grid, .cal-head, .rw-act, .ns-dots, .pp-yr, form, dialog, svg, .drow";
+const LV_ROW = 30, LV_SKIP = ".lpx-top:has(.tr-chart),.tr-road,.pg-boxes, .cal-grid, .cal-head, .rw-act, .ns-dots, .pp-yr, form, dialog, svg, .drow";
 let lvLog = [], lvSize = "", lvQ = 0, lvRO = null, lvTap = 0;
 const lvSet = (el, k, v) => { lvLog.push([el, k, el.style.getPropertyValue(k), el.style.getPropertyPriority(k)]); el.style.setProperty(k, v, "important"); };
 const lvShown = el => el.offsetHeight > 0 && el.offsetWidth > 0 && !/absolute|fixed/.test(getComputedStyle(el).position);
@@ -13394,10 +13560,10 @@ function lvCols(row, keep){
 }
 function lvUndo(to){ while (lvLog.length > to) { const [el, k, v, p] = lvLog.pop(); v ? el.style.setProperty(k, v, p) : el.style.removeProperty(k); } }
 function lvPage(keep){
-  const v = $("#view"), y = window.scrollY; if (!v) return; lvUndo(0); if (innerWidth <= 860) return;
+  const v = $("#view"), y = window.scrollY; if (!v) return; lvUndo(0); if (innerWidth <= 860) { trDraw(); return; }
   const G = [...v.querySelectorAll("*")].filter(g => !g.closest(LV_SKIP) && !g.matches(".pg-row") && getComputedStyle(g).display === "grid" && lvShown(g));
   G.forEach(lvRows); G.reverse().forEach(g => lvCards(g, keep)); v.querySelectorAll(":scope > .pg-row:not(.pg-boxes)").forEach(x => lvCols(x, keep));
-  lvSize = v.offsetWidth + "x" + v.offsetHeight; if (Math.abs(window.scrollY - y) > 1) window.scrollTo({top: y, behavior: "instant"});   // measuring can shorten the page for a moment; stay where you were
+  trDraw(); lvSize = v.offsetWidth + "x" + v.offsetHeight; if (Math.abs(window.scrollY - y) > 1) window.scrollTo({top: y, behavior: "instant"});   // measuring can shorten the page for a moment; stay where you were
   if (!lvRO && window.ResizeObserver) { lvRO = new ResizeObserver(() => { const now = v.offsetWidth + "x" + v.offsetHeight; if (now !== lvSize && !lvQ) lvSoon(Date.now() - lvTap < 700 || (now.split("x")[0] === lvSize.split("x")[0] && !!document.activeElement && document.activeElement.matches("#view input, #view textarea"))); }); lvRO.observe(v); }
 }
 const lvSoon = keep => { cancelAnimationFrame(lvQ); lvQ = requestAnimationFrame(() => { lvQ = 0; try { lvPage(keep); } catch(e) { console.error(e); } }); };
@@ -16885,7 +17051,7 @@ Object.assign(actions, {
   pnLife(){ actions.pnBook("life"); }
 });
 Object.assign(SUBTITLES, {patchnotes: "Everything that's changed, release by release", about: "What Vestige is, who made it, and where your data lives", security: "What protects your data, and how it's tested"});
-function footHTML(){ return `<span>Vestige ${APP_VERSION}${location.hostname === "test.vestige.help" ? ` · test copy ${BUILD_STAMP.slice(0, 5)}` : ""}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
+function footHTML(){ return `<span>Vestige ${APP_VERSION}${TEST_HOST ? ` · test copy ${BUILD_STAMP.slice(0, 5)}` : ""}</span><i>·</i><a href="#" data-act="go" data-id="about">About</a><i>·</i><a href="#" data-act="go" data-id="patchnotes">Patch notes</a><i>·</i><a href="#" data-act="go" data-id="security">Security</a><i>·</i><span class="muted">${footNote()}</span>`; }
 function footNote(){ return typeof syncLive === "function" && syncLive() ? "Synced between your devices, locked before it leaves" : "Your data lives on this device"; }
 // Settings ends with a fuller footer: the logo and version, then What's new, About and Security as an icon over a word. Every other page keeps the one-line footer.
 const FOOT_ICONS = {
@@ -17092,7 +17258,7 @@ const anythingHere = () => { try { const R = rootSnapshot(); return hasData() ||
 // On test.vestige.help every visit starts on the sample household. If someone kept their own data there, it is set aside untouched
 // (the same preview as in Settings). "Start with my own money", "Back to my data" or adding ?blank to the address shows
 // the real thing (or the welcome screen) until that tab is closed. Never runs on the live app.
-const TEST_LINK = location.hostname === "test.vestige.help", TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
+const TEST_LINK = TEST_HOST, TEST_OWN = "vestige-test-own", TEST_DAY = "vestige-test-day";
 const testOwn = () => { if (TEST_LINK) try { sessionStorage.setItem(TEST_OWN, "1"); } catch(e) {} };
 function testLinkStart(){
   if (!TEST_LINK) return;
