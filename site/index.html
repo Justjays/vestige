@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-CNOrAvhBlGLPkMpSwzKqLmLVqBMof2BsXpts1vu6hnM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="bede73a8ba69">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-T+q7XAxbq/tnmeWxxyFhTJwLr9qwD5OZT9fuEPdIzvM=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="e6cf3d9260ca">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3287,7 +3287,7 @@ html[data-tabs=hud] .rp-kind button svg{display:block;width:24px;height:24px;fil
 .plx-need{width:150px;flex:none;text-align:right} .plx-need b{display:block;font-size:16px;font-variant-numeric:tabular-nums} .plx-need small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
 .plx-in{padding:2px 0 18px 86px} .plx-steps{columns:2;column-gap:36px} .plx-steps > button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 0;break-inside:avoid;font-size:15px} .plx-steps > button:focus-visible{outline:2px solid var(--accent);border-radius:8px} .plx-steps .done{color:var(--muted);text-decoration:line-through} .plx-in .d-acts{margin-top:12px;display:flex;gap:8px} .plx-in > p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .plx-stage{width:210px;flex:none} .plx-stage small{display:block;margin-top:7px;font-size:13.5px;color:var(--muted)} .plx-stage .rp-lvl{--c:var(--accent)}
-.plx{container-type:inline-size} @container (max-width:740px){ .plx-hero .lpx-top{gap:26px} .plx-hero .lpx-ring{width:180px;height:180px} .plx-hero .lpx-c b{font-size:33px} .plx-hero .lpx-c b.md{font-size:24px} .plx-top{flex-direction:column;gap:12px} .plx-by{gap:24px} .plx-big{width:196px;height:196px} .plx-big .lpx-c b{font-size:27px} .plx-g{gap:10px} .plx-g small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .plx-tile{padding:14px} .plx-tile .plx-ico{display:none} .plx-days{gap:3px} .plx-day small{font-size:11px} .plx-need{width:112px} .plx-stage{width:140px} .plx-hero .lpx-stats div{padding:12px} .plx-hero .lpx-stats b{font-size:17px} }
+.plx{container-type:inline-size} @container (max-width:740px){ .plx-hero .lpx-top{gap:26px} .plx-hero .lpx-ring{width:180px;height:180px} .plx-hero .lpx-c b{font-size:33px} .plx-hero .lpx-c b.md{font-size:24px} .plx-top{flex-direction:column;gap:12px} .plx-by{gap:24px} .plx-big{width:196px;height:196px} .plx-big .lpx-c b{font-size:27px} .plx-g{gap:10px} .plx-g small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .plx-g small + small{flex:none} .plx-tile{padding:14px} .plx-tile .plx-ico{display:none} .plx-days{gap:3px} .plx-day small{font-size:11px} .plx-need{width:112px} .plx-stage{width:140px} .plx-hero .lpx-stats div{padding:12px} .plx-hero .lpx-stats b{font-size:17px} }
 @media (prefers-reduced-motion:reduce){ .plx-big circle,.plx-hero .lpx-fl{transition:none} }
 
 .hl-bars{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:10px}.hl-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:10.5px;color:var(--muted)}.hl-bars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--accent);min-height:3px}.hl-bars i.low{background:var(--faint)}
@@ -3748,7 +3748,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5133;
+const APP_BUILD = 5134;
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
