@@ -4,7 +4,11 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.67 — testing now · Play picks one game, times it and saves it
+## 0.9.67 — Dec 28, 2026 · A new look: Glass
+- Look: Glass is the default on computers and phones. See-through panels over soft color, the Figtree font, thin rings and no orange glow. It only restyles, so pages, tabs and buttons are the same. Settings, Look switches to Classic per device (`vestige-look`), which brings back its font, color and tab choices.
+- Computers: the icon tabs and the page's buttons share one bar that stays at the top. In narrow windows the main button shrinks to its icon.
+- Home: the ring shows what's free to spend, with about how much that is a day until payday.
+- Transactions: Add transaction opens the quick add form when it's folded. Before, it did nothing.
 - Play, on computers: Tonight suggests one game with a Start button. The ring shows goal progress, then counts down the time. Stop saves the session, and one left running for over 6 hours opens so the minutes can be fixed. A month chart shows every day by game, with its sessions a click away. Games opens with a ring of time by game, this month or all time. Goals and Projects are rows that open in place. Phones keep their page.
 - Home, on computers: the top card's box labels stay on one line in narrow windows.
 - Home: the checking ring is on tablets and phones too, in place of the old card. On tablets Quick add sits under it, as on computers. On phones the ring is on top with the boxes and tiles below.
