@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-94kiEkFOfilXwhEdMLhnCAtjoCKI7oFGF8D52vGjZDA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="6f34b725e970">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fnuP0mwOaOA+uwj16zuxRfoaeE9S4I5enYc0EvfIKOo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="463093efa8d2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3732,7 +3732,7 @@ html.glass.glass.glass .tabbar{background:rgba(17,22,38,.82)!important;border-to
 html.glass.glass.glass .tabbar button:not(.tab-add){color:#AEB9CD!important;font-weight:500} html.glass.glass.glass .tabbar button.on:not(.tab-add),html.glass.glass.glass .tabbar button.on svg.i{color:#F5F7FC!important} html.glass.glass.glass .tabbar button.on:not(.tab-add){font-weight:700}
 html.glass.glass.glass .tabbar .tab-add{background:#F5F7FC!important;color:#0B0F1C!important;box-shadow:none!important}
 html.glass.glass.glass .topbar .sn-tab{box-shadow:none!important} html.glass.glass.glass #subnavM .on,html.glass.glass.glass #subnavP .on{background:rgba(255,255,255,.15)!important;border-color:transparent!important;box-shadow:none!important;color:#F5F7FC!important} html.glass.glass.glass .topbar .sn-tab.on svg{color:#F5F7FC!important}
-html.glass.glass.glass body.slide .sl-cap{background:#141A2A}
+html.glass.glass.glass body.slide .sl-cap{background:rgba(17,22,38,.94);opacity:0;transition:opacity .2s} html.glass.glass.glass body.slide:has(.topbar.stuck) .sl-cap{opacity:1}
 html.glass.glass.glass .gl-hi{font-size:29px;margin:6px 0 14px} html.glass.glass.glass .gl-home.card{padding:26px 18px 24px} html.glass.glass.glass .gl-home .lpx-top{gap:22px} html.glass.glass.glass .gl-home .lpx-ring{width:204px;height:204px} html.glass.glass.glass .gl-home .lpx-info{width:100%;padding:0;text-align:center} html.glass.glass.glass .gl-say{font-size:25px} html.glass.glass.glass .gl-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px} html.glass.glass.glass .gl-st span{justify-content:center;font-size:12.5px;gap:6px;white-space:nowrap} html.glass.glass.glass .gl-st b{font-size:17px} html.glass.glass.glass .gl-up{justify-content:center}
 html.glass.glass.glass main{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important} html.glass.glass.glass #glSwitch,#glSwitch{right:50%;transform:translateX(50%);bottom:calc(62px + env(safe-area-inset-bottom));z-index:34;white-space:nowrap}
 body.wel-on #glSwitch{display:none}
@@ -3816,7 +3816,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5142;
+const APP_BUILD = 5143;
 const TEST_LINK = location.hostname === "test.vestige.help";
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
