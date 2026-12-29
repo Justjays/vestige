@@ -4,6 +4,9 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.68 — Dec 29, 2026 · A new icon to match Glass
+- Look: one new icon, a V in frosted glass, replaces the app's logo everywhere it shows and the Home Screen, browser tab and notification icons. iPhones and iPads keep the old Home Screen icon until Vestige is added again.
+
 ## 0.9.67 — Dec 28, 2026 · A new look: Glass
 - Look: Glass is the default on computers and phones. See-through panels over soft color, the Figtree font, thin rings and no orange glow. It only restyles, so pages, tabs and buttons are the same. Settings, Look switches to Classic per device (`vestige-look`), which brings back its font, color and tab choices.
 - Computers: the icon tabs and the page's buttons share one bar that stays at the top. In narrow windows the main button shrinks to its icon.
