@@ -2,8 +2,8 @@
 <html lang="en" data-theme="dark" data-palette="dark" data-accent="vestige">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6vqTZ/ifd9KkyLCpLiZh6aiVjxnI47lt8Bvjks99Psg=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="vestige-build" content="89b863b3f9fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-94kiEkFOfilXwhEdMLhnCAtjoCKI7oFGF8D52vGjZDA=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="vestige-build" content="6f34b725e970">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0E14">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3692,7 +3692,7 @@ html.glass.glass.glass body #sidenav button{border-color:transparent!important;b
 #glSwitch{position:fixed;right:18px;bottom:16px;z-index:60;display:flex;gap:3px;padding:4px;border-radius:99px;background:#F5F7FC;font:600 12.5px/1 "Glass","Inter",sans-serif} #glSwitch button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;color:#4B556A} #glSwitch button[aria-pressed=true]{background:#0B0F1C;color:#fff} #glSwitch button:focus-visible{outline:2px solid #5DA8FF}
 html.glass.glass.glass #view .pl-chips .on{background:#F5F7FC!important;color:#0B0F1C!important;border-color:transparent!important}
 /* tabs */
-html.glass.glass.glass #view>.seg.act-tabs{justify-content:flex-start!important;margin-bottom:18px!important} html.glass.glass.glass #view>:is(.pg-tabs,.has-pill)::before,html.glass.glass.glass #subnavD::before{background:rgba(13,18,32,.5)!important;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+html.glass.glass.glass #view>.seg.act-tabs{margin-bottom:18px!important} html.glass.glass.glass #view>:is(.pg-tabs,.has-pill)::before,html.glass.glass.glass #subnavD::before{background:rgba(13,18,32,.72)!important;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);left:-24px;right:-24px;-webkit-mask:linear-gradient(#000 72%,transparent),linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 72%,transparent),linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-composite:intersect}
 html.glass.glass.glass #view .seg.act-tabs>button{border-color:transparent!important;box-shadow:none!important;color:var(--muted)} html.glass.glass.glass #view .seg.act-tabs>button.on{background:rgba(255,255,255,.13)!important;color:var(--ink)!important} html.glass.glass.glass #view .seg.act-tabs>button.on .tab-i{color:var(--ink)!important} html.glass.glass.glass #view .tab-pill{background:none!important;border:0!important;box-shadow:none!important}
 /* panels */
 html.glass.glass.glass #view :is(.card,.nw-list,.bcx-list,.acct-card,.dp-main,.t-main,.nw-hero,.quick,.qa,.paynav):not(.card .card){background:var(--gl)!important;border:1px solid var(--gle)!important;box-shadow:none!important;color:var(--ink)}
@@ -3718,6 +3718,13 @@ html.glass.glass.glass #view :is(.lpx-stats b.pos,.pos){color:var(--good)!import
 html.glass.glass.glass #view .gr-card svg circle{stroke-width:7;filter:none!important}
 html.glass.glass.glass #view .chip-name{color:color-mix(in srgb,currentColor 55%,#fff)} html.glass.glass.glass #view .cal-items .chip.bill{color:#C5CEDF} html.glass.glass.glass #view .act-tag.bank{color:#C5CEDF!important;border-color:rgba(255,255,255,.3)!important} html.glass.glass.glass #view .pc-d{color:#C5CEDF} html.glass.glass.glass #view .pchip.past{opacity:.9} html.glass.glass.glass #view .bpl-ic{color:#fff!important}
 @media (min-width:861px){html.glass.glass.glass main{padding-bottom:84px}}
+/* computers: one bar. Icons in the middle, the page's buttons on the right, and all of it stays put while you scroll (glBar). */
+@media (min-width:861px){
+html.glass.gl-one main>header:not(:has(>.updline)){position:sticky!important;top:0;z-index:21;box-sizing:border-box;height:84px;margin:0 0 -84px!important;padding:0!important;align-items:center;justify-content:flex-end;pointer-events:none;background:none!important;border:0!important}
+html.glass.gl-one main>header:not(:has(>.updline))>*{pointer-events:auto} html.glass.gl-one main>header:not(:has(>.updline))>.titlewrap{position:absolute;opacity:0;pointer-events:none} html.glass.gl-one main>header>.month{margin:0 auto 0 0!important}
+html.glass.gl-tight main>header .btn.primary{width:46px;height:46px;padding:0!important;justify-content:center;font-size:0!important;gap:0} html.glass.gl-tight main>header .btn.primary svg{margin:0!important;width:20px;height:20px}
+html.glass.glass.gl-one #view>.seg.act-tabs{padding-inline:var(--glr,0px)!important}
+}
 /* phones: same layout, same finish */
 @media (max-width:860px){
 html.glass.glass.glass body::before{background:radial-gradient(90% 34% at 100% 4%,#2A6480,transparent 72%),radial-gradient(85% 32% at 0% 24%,#6B354E,transparent 72%),radial-gradient(95% 34% at 100% 72%,#1C4957,transparent 72%),radial-gradient(85% 30% at 0% 94%,#37346C,transparent 72%),#0B0F1C}
@@ -3809,7 +3816,7 @@ const BUILD_STATS = {lines: 17198, edits: 340, date: "Dec 23, 2026"}; // non-bla
 
 // A number that only ever goes up, used to tell which copy wrote a save file. It keeps counting from the earlier builds
 // (which used other version numbers), so it never goes down when the visible version does.
-const APP_BUILD = 5141;
+const APP_BUILD = 5142;
 const TEST_LINK = location.hostname === "test.vestige.help";
 const KEY = LEG("vestige-data");
 const $ = s => document.querySelector(s);
@@ -14165,9 +14172,20 @@ const glOn = () => TEST_LINK && glLook === "glass";
 function glApply(){
   if (!TEST_LINK) return; document.documentElement.classList.toggle("glass", glOn()); if (glOn()) { const h = $("main>header"); if (h) h.classList.remove("bare"); }
   if (!$("#glG")) { const d = document.createElement("div"); d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; d.innerHTML = `<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="glG" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="170" y2="170"><stop offset="0" stop-color="#8FF0E0"/><stop offset="1" stop-color="#6BB0FF"/></linearGradient></defs></svg>`; document.body.append(d); }
-  let s = $("#glSwitch"); if (!s) { s = document.createElement("div"); s.id = "glSwitch"; s.setAttribute("role", "group"); s.setAttribute("aria-label", "Look to try"); document.body.append(s); }
+  glBar(); let s = $("#glSwitch"); if (!s) { s = document.createElement("div"); s.id = "glSwitch"; s.setAttribute("role", "group"); s.setAttribute("aria-label", "Look to try"); document.body.append(s); }
   s.innerHTML = [["glass", "Glass"], ["now", "Current look"]].map(([k, l]) => `<button type="button" data-act="glLook" data-id="${k}" aria-pressed="${glLook === k}">${l}</button>`).join("");
 }
+// Computers: put the page's buttons on the icon row when both fit. If they don't, the main button shows just its icon; if that's still too much, it stays two rows.
+function glBar(){
+  const R = document.documentElement, h = $("main>header"), b = $("#view > .act-tabs"); R.classList.remove("gl-one", "gl-tight"); if (!glOn() || innerWidth < 861 || !h || !b) return;
+  const z = b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1, n = b.querySelectorAll(":scope > button").length;
+  const side = () => { const H = h.getBoundingClientRect(), k = [...h.children].filter(c => !c.matches(".titlewrap,.updline") && c.offsetParent), w = l => l.length ? Math.max(...l) : 0;
+    return Math.max(w(k.filter(c => c.matches(".month")).map(c => c.getBoundingClientRect().right - H.left)), w(k.filter(c => !c.matches(".month")).map(c => H.right - c.getBoundingClientRect().left))) / z + 14; };
+  const fits = s => b.offsetWidth - 2 * s >= n * 88;
+  R.classList.add("gl-one"); let s = side(); if (!fits(s)) { R.classList.add("gl-tight"); s = side(); } if (!fits(s)) { R.classList.remove("gl-one", "gl-tight"); return; }
+  b.style.setProperty("--glr", Math.ceil(s) + "px");
+}
+if (TEST_LINK) addEventListener("resize", () => { glBar(); });
 Object.assign(actions, { glLook(k){ glLook = k; try { localStorage.setItem("vestige-test-look", k); } catch(e) {} render(); window.scrollTo(0, 0); } });
 // Home's top card in Glass: what's free to spend in the ring, one plain sentence, three figures. The rest sits underneath.
 function glHome({sts, np, due, net, short, ring, tiles, pend, acct}){
