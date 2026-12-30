@@ -4,7 +4,7 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.69 — on the test link
+## 0.9.69 — Dec 30, 2026 · Your balance first on phones
 - Home, on phones: Quick add sits right under the balance card, above the tiles.
 
 ## 0.9.68 — Dec 29, 2026 · A new icon to match Glass
