@@ -4,8 +4,13 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.69 — Dec 30, 2026 · Your balance first on phones
+## 0.9.69 — Dec 30, 2026 · Your balance first on phones, and small visual fixes
 - Home, on phones: Quick add sits right under the balance card, above the tiles.
+- Bills and Budget, on phones and tablets: the month strip opens centered on the month you're on. It was sent back to its start after being centered.
+- Net worth and Threads: chart labels are a readable size on phones and tablets.
+- Bills, on computers: Subscriptions, Payment plans, Money coming back and Buy now, pay later no longer draw a box inside their box.
+- Phones and tablets: account and car names in the icon row match the other labels when they fit, and aren't cut off.
+- Buttons in Meds, Garage's history and Play's Projects no longer touch, and sleep dates stay on one line.
 
 ## 0.9.68 — Dec 29, 2026 · A new icon to match Glass
 - Look: one new icon, a V in frosted glass, replaces the app's logo everywhere it shows and the Home Screen, browser tab and notification icons. iPhones and iPads keep the old Home Screen icon until Vestige is added again.
