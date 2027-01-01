@@ -4,6 +4,12 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.70 — Dec 31, 2026 · Rings on your lists, and no box in a box
+- Needs you, Net worth, Habits, Your goals and My foods: each row has a small ring with its icon. It shows how close a bill is, which payment of a plan is next, how far past its limit a category is, an item's share of what you own or owe, days done this week, or progress on a goal. Coming up has them on computers.
+- Lists inside a card no longer have a box of their own. Their rows line up with the card's title, with a thin line between them.
+- Needs you, on phones and tablets: Show less sits at the end of the open list, amounts are on the right, and the tip about limits shows when a row is open.
+- Removed code nothing used anymore, including older versions of the Home, Bills and Brief cards.
+
 ## 0.9.69 — Dec 30, 2026 · Your balance first on phones, and small visual fixes
 - Home, on phones: Quick add sits right under the balance card, above the tiles.
 - Bills and Budget, on phones and tablets: the month strip opens centered on the month you're on. It was sent back to its start after being centered.

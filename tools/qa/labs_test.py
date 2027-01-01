@@ -301,16 +301,16 @@ CHECKS = {
   "The three Dec 12 ideas start off, even with sample data": """(() => {
     const off = ['goalmoney', 'pantrycook', 'pricehist'].filter(k => lplOn(k)); view = 'liferecipes'; render(); const strip = /Cook from your pantry/.test(document.querySelector('#view').innerText);
     view = 'lifegoals'; render(); const money = /The money side/.test(document.querySelector('#view').innerText); return [!off.length && !strip && !money, {off, strip, money}]; })()""",
-  # A new goal "Beach trip" with a new $150 savings goal. "No takeout" saves $5 and is checked 2 days this month = $10.
-  # $4 already added this month, so Move offers 10 - 4 = $6, and pressing it adds $6: 4 + 6 = $10 saved.
+  # A new goal "Beach trip" with a new $150 savings goal. "No takeout" saves $5 and is checked today and yesterday = $10
+  # (on the 1st, only today is in this month = $5). $4 already added this month, so Move offers the rest: 10 - 4 = $6.
   "Goals with a money side: new savings goal, habit savings, and Move adds the difference": """(() => {
     LPL().on.goalmoney = true; const td = todayISO(), ym = td.slice(0, 7), h = {id: 'hm', name: 'No takeout', days: [], created: ym + '-01', saves: 5}; LP().habits.push(h); LP().done = {};
-    const days = [0, 1].map(i => addDays(td, -i)).filter(d => d.startsWith(ym)); if (days.length < 2) days.push(ym + '-01'); days.forEach(d => (LP().done[d] = LP().done[d] || []).push('hm'));
+    const days = [0, 1].map(i => addDays(td, -i)).filter(d => d.startsWith(ym)), want = days.length * 5; days.forEach(d => (LP().done[d] = LP().done[d] || []).push('hm'));
     actions.lpgEdit('new:other'); const f = document.querySelector('#mform'); f.elements.name.value = 'Beach trip'; f.elements.h_hm.checked = true; f.elements.lpgm_gid.value = 'new'; f.elements.lpgm_gid.onchange(); f.elements.lpgm_amt.value = '150';
     f.requestSubmit(); const g = lpgList().find(x => x.name === 'Beach trip'), sg = g && S.goals.find(x => x.id === (g.money || {}).gid);
     sg.current = 4; sg.log = [{date: td, amount: 4}]; const st = lpgmState(g);
     actions.lpgmMove(g.id); const amt = document.querySelector('#mform').elements.amount.value; document.querySelector('#mform').requestSubmit();
-    return [sg && sg.target === 150 && st.byHabits === 10 && st.toMove === 6 && amt === '6.00' && sg.current === 10 && st.pct === 3, {target: sg && sg.target, by: st.byHabits, move: st.toMove, amt, cur: sg.current, pct: st.pct}]; })()""",
+    return [sg && sg.target === 150 && st.byHabits === want && st.toMove === want - 4 && amt === (want - 4).toFixed(2) && sg.current === want && st.pct === 3, {target: sg && sg.target, by: st.byHabits, move: st.toMove, amt, cur: sg.current, pct: st.pct}]; })()""",
   # Pantry has olive oil, chicken breast and broccoli. Sheet pan chicken misses only "2 sweet potatoes" (260 g at $1.29/lb = 0.74).
   # A two-line recipe of chicken breast and "salt to taste" is ready (salt to taste doesn't count). Ready ones come first.
   "Cook from the pantry: ready first, missing items and their cost, 'to taste' skipped": """(() => {
