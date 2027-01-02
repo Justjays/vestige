@@ -4,7 +4,8 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
-## 0.9.71 — testing now · Rings for Household and Garage
+## 0.9.71 — testing now · Graphite and Black, and rings for Household and Garage
+- Look: Glass comes in three colors, Original, Graphite (dark gray, silver rings) and Black (true black), under Settings, Look. Yellow, coral and green keep their meaning in each.
 - Household, Maintenance: a ring with one piece per task, colored by overdue, this week, this month or later, replaces the three number boxes. Tasks are split into Coming up and Later, and each row's ring fills as the task gets closer to due.
 - Garage: a gauge for each of the next six services shows how used up it is, by miles or by time, whichever is further along. What it cost is a new chart of the last 12 months. Service and Dates rows have rings.
 - Both, on computers and tablets: tap a row to edit it. Phones keep one line per row.
