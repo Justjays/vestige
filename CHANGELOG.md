@@ -4,6 +4,11 @@ What changed in each Vestige release, from the first build to now. The app shows
 
 Vestige is in pre-release. Versions are 0.x, and 1.0 is saved for when the app is ready for everyone. Money and Life share one version number.
 
+## 0.9.71 — testing now · Rings for Household and Garage
+- Household, Maintenance: a ring with one piece per task, colored by overdue, this week, this month or later, replaces the three number boxes. Tasks are split into Coming up and Later, and each row's ring fills as the task gets closer to due.
+- Garage: a gauge for each of the next six services shows how used up it is, by miles or by time, whichever is further along. What it cost is a new chart of the last 12 months. Service and Dates rows have rings.
+- Both, on computers and tablets: tap a row to edit it. Phones keep one line per row.
+
 ## 0.9.70 — Dec 31, 2026 · Rings on your lists, and no box in a box
 - Needs you, Net worth, Habits, Your goals and My foods: each row has a small ring with its icon. It shows how close a bill is, which payment of a plan is next, how far past its limit a category is, an item's share of what you own or owe, days done this week, or progress on a goal. Coming up has them on computers.
 - Lists inside a card no longer have a box of their own. Their rows line up with the card's title, with a thin line between them.
